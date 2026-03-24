@@ -472,6 +472,29 @@ The primary goal is to create a single, secure user account that makes your **ac
 * **Desktop, Mobile Apps:** **Full Access**. These platforms manage the login/logout process and are the primary clients for the synchronization service.
 
 ---
+## Feature: App Lock & Local Encryption
+This scope defines the security protocols for device-level application access and local data encryption, ensuring maximum privacy against unauthorized physical access or external file browsing.
+
+### 1. Core Principle: Zero-Access Outside the App
+Synapse must enforce a strict physical security boundary. The application UI must be gated by local authentication, and any data residing on the local file system must be cryptographically locked when accessed outside the Synapse application environment.
+
+### 2. App-Level Lock (Biometric & PIN)
+Synapse will require local device authentication to open, resume, or maximize the application, ensuring that an unlocked device does not mean unlocked data.
+* **Authentication Methods:**
+    * **Mobile App (React Native):** Utilizes native device biometrics (FaceID/TouchID) or the device screen lock PIN. 
+    * **Desktop App (Tauri):** Utilizes OS-level biometrics (Windows Hello, macOS Touch ID) or a custom Master PIN.
+* **Auto-Lock Triggers:** Users can configure an auto-lock timeout period in `Settings` (e.g., Immediately, 1 minute, 15 minutes) for when the app is minimized, put to sleep, or loses focus.
+
+### 3. Absolute Local File Encryption (At-Rest)
+To guarantee that data remains unreadable if a bad actor attempts to open your local files using external tools (like a text editor, DB browser, or file explorer):
+* **Encrypted SQLite Database (Desktop):** The local offline database powering the Desktop App will utilize **SQLCipher** (AES-256 encryption). This renders the raw database file completely unreadable without the runtime decryption key.
+* **Encrypted File Attachments:** Any file attachments or media saved to a private `Local Vault` will be encrypted on the disk. 
+* **Secure Key Storage:** The cryptographic keys required to decrypt the SQLite database and local files will be securely stored in the host operating system's native secure enclave (e.g., Windows Credential Manager, macOS Keychain, Android Keystore). These keys are only released to the Synapse app upon successful "App Lock" authentication.
+
+### 4. Integration into Existing Modules
+* **Settings Module:** This feature will live inside the existing `Data, Sync & Privacy` section, providing a dedicated panel for users to toggle App Lock, choose their authentication method, and set timeout durations.
+
+---
 
 # Other Features
 * Option to disable AI features in every module.
