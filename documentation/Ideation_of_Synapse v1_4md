@@ -115,6 +115,43 @@ The foundation of this feature is a **proprietary, cloud-synced event database**
 
 ---
 
+## Feature: Sectograph
+
+scope Definition: Sectograph (Part of Chrono View). This scope defines the `Sectograph` module, which is the primary visual planner for your `Chrono View`. It transforms your schedule into an intuitive, at-a-glance clock face, helping you _see_ your time and how you allocate your focus.
+
+---
+
+### 1. Core Principle: Visualizing Your Day
+
+The Sectograph is a 12 or 24-hour visual planner that displays your day as a clock face or pie chart. It is not a separate calendar; it is a _visual projection_ of the events from your `Calendar View` and other Synapse modules onto this clock interface.
+
+### 2. Core Functionality
+
+- **Event Visualization:** All events from your `Calendar View` (which syncs with Google Calendar) are automatically displayed as colored arcs or sectors on the clock dial.
+- **At-a-Glance Tracking:** The view clearly shows the start and end times of events, the duration of each event, and the idle time in between. It helps you intuitively understand what's next and how much time is left in your current task.
+- **Custom Views:** The user can toggle between a 12-hour and a 24-hour display.
+
+### 3. Event Creation (Time Blocking)
+
+In addition to _displaying_ calendar events, the Sectograph is your primary tool for **personal time blocking**.
+
+- **Direct Creation:** Users can create personal time blocks directly in the Sectograph for activities like "Deep Work," "Reading," or "Exercise".
+- **No Calendar Clutter:** These personal blocks are saved _within Synapse_ and displayed on the Sectograph, but they will **not** be synced back to Google Calendar. This allows you to plan your focus time without cluttering your formal calendar.
+
+### 4. Integrations with other Synapse Modules
+
+- **Calendar View:** This is the _source_ for all calendar events. The Sectograph reads directly from the `Calendar View`.
+- **Quests Integration:** The AI will proactively suggest time blocks based on your `Quests`.
+  - **Example:** "Your `Quest` 'Submit first draft' is due in 3 days. Your Sectograph shows 4 hours of free time tomorrow morning. **Would you like to block 2 hours for 'Deep Work'?"**
+
+
+### 5. Platform Availability
+
+- **Desktop App:** **Full Access** (View and create Sectograph time blocks).
+- **Mobile App:** **Read Access** (View "Chrono Views").
+
+---
+
 ## Feature: Quick Capture
 This scope defines the `Quick Capture` module, which is your single, unified inbox for capturing all internal ideas and external content. This module is **cloud-synced** across all devices.
 
@@ -247,7 +284,6 @@ This connects your knowledge directly to your time.
 ---
 
 ## Feature: Widget
-This scope defines the `Widget Button`, which is a quick-access utility hub located on the main `DashBoard`. Its purpose is to provide small, helpful tools that enhance focus and productivity without requiring the user to leave the Synapse workspace.
 
 ### 1. Core Principle: Quick-Access Utilities
 
