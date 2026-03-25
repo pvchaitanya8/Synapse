@@ -82,7 +82,6 @@ The foundation of this feature is a **proprietary, cloud-synced event database**
 * **Full Event Management:** Users can **create, edit, and manage** all calendar events directly within the Synapse app.
 * **Real-Time Cloud Sync:** Changes made in Synapse are **instantly synchronized** across all devices, with all data stored securely in the internal event database.
 
-
 ### 3. Event Creation Methods
 
 1.  **Direct Creation:** Users can create events using a standard UI (e.g., clicking a time slot, using a "New Event" button).
@@ -119,8 +118,6 @@ The foundation of this feature is a **proprietary, cloud-synced event database**
 
 scope Definition: Sectograph (Part of Chrono View). This scope defines the `Sectograph` module, which is the primary visual planner for your `Chrono View`. It transforms your schedule into an intuitive, at-a-glance clock face, helping you _see_ your time and how you allocate your focus.
 
----
-
 ### 1. Core Principle: Visualizing Your Day
 
 The Sectograph is a 12 or 24-hour visual planner that displays your day as a clock face or pie chart. It is not a separate calendar; it is a _visual projection_ of the events from your `Calendar View` and other Synapse modules onto this clock interface.
@@ -143,7 +140,6 @@ In addition to _displaying_ calendar events, the Sectograph is your primary tool
 - **Calendar View:** This is the _source_ for all calendar events. The Sectograph reads directly from the `Calendar View`.
 - **Quests Integration:** The AI will proactively suggest time blocks based on your `Quests`.
   - **Example:** "Your `Quest` 'Submit first draft' is due in 3 days. Your Sectograph shows 4 hours of free time tomorrow morning. **Would you like to block 2 hours for 'Deep Work'?"**
-
 
 ### 5. Platform Availability
 
@@ -200,8 +196,6 @@ All items, regardless of type, will land in the `Quick Capture` inbox and can be
 ## Feature: Vaults
 Vaults (The Data Bank). This scope defines the `Vaults`, which are the core containers for your unified knowledge base. This is the central "brain" of Synapse, designed to capture, organize, and connect all your work, from simple notes to complex visual mind-maps.
 
----
-
 ### 1. Core Principle: A Hybrid Knowledge Base
 
 Vaults are the primary containers for your work, available in two types:
@@ -220,8 +214,6 @@ Users can organize their Pages and Canvases in three ways:
 1.  **Folders:** Grouping related items into a traditional hierarchical structure.
 2.  **Tags:** Adding tags to any Page or Canvas for easy categorization and retrieval.
 3.  **Knowledge Graph:** An Obsidian-like visual graph that shows the connections *between* your Pages and Canvases.
-
----
 
 ### 4. Key Features of Vaults
 
@@ -273,13 +265,11 @@ This connects your knowledge directly to your time.
 * **Automatic Context Linking:** When you create a `Calendar` event, the AI will scan your `Vaults` for relevant notes and proactively suggest linking them.
     * **Example:** You create an event titled "Meeting with Dr. Smith." The AI will pop up: "Should I link this event to your `Page` 'Notes on Thesis Feedback'?"
 
-
 ### 6. Platform Availability
 
 * **Desktop App:** **Full CRUD** (Create, Read, Update, Delete). This is the "Primary Command Center" and the **only** platform that can create or access private "Local Vaults".
 * **Mobile App:** **Read-Only Access** for "Cloud Vaults".
 * **AI Agent:** The AI has full read/write access to the data in the Vaults to function.
-
 
 ---
 
@@ -309,40 +299,92 @@ The modular design of this feature allows for easily adding other small widgets 
 * **Mobile App:** No Access (Mobile operating systems have their own native widget systems to keep on home screen).
 ---
 
-## Feature: Notifications
-This scope defines the `Notifications` module, which is the centralized, **cloud-synced** system for delivering timely, relevant, and low-noise updates to the user from all parts of the Synapse ecosystem.
+## Feature: Notifications & Resonating Tones
 
-#### 1. Core Principle: Relevant & Low-Noise Updates
+This scope defines the unified `Notifications` and `Resonating Tones` module. It functions as the centralized, **cloud-synced** system for delivering timely, relevant updates paired with a signature audio identity designed to support the "connected mind" philosophy of the Synapse ecosystem.
 
-The notification system is designed to deliver important updates without creating digital noise. It gives the user full control over what triggers an alert and how they receive it.
+### 1. Core Principle: Relevant Updates & Functional Priority
 
-#### 2. Notification Types
+The notification and audio system is designed to deliver important updates without creating digital noise. It balances utility with user comfort by splitting sounds and alerts into two functional layers:
+* **Notification Signatures (Primary):** Necessary, high-priority alerts for time-sensitive updates (e.g., reminders, `Quests`, `Synix` insights). These use universally selected tones but respect strict Do-Not-Disturb (DND) logic.
+* **Dynamic UI Soundscapes (Secondary):** Optional, grouped audio feedback for micro-interactions (e.g., button clicks, navigation). These sounds are designed to be rhythmic to maintain the user's pace, utilizing a single, unified sound signature to ensure a cohesive, non-distracting experience.
 
-* **In-App Notifications:** A "bell" icon or notification center within the Desktop and Web apps that aggregates all alerts.
-* **Push Notifications:** Alerts sent directly to the user's mobile device to deliver time-sensitive information.
+### 2. Audio Profiles (Resonating Tones)
 
-#### 3. Core Functionality
+Users can select a primary profile within **Settings** to apply universally to their system notifications or the UI group:
 
-* **Notification Center:** An in-app view where users can see a history of all their notifications, mark them as read, or take action.
-* **Automatic Categorization:** Notifications will be automatically grouped by type (e.g., "Calendar," "Quests," "Synix Insights") for easy management.
-* **Automatic Read (Cross-Device Sync):** When a user opens the notification center or interacts with a notification on any device (e.g., mobile), the notification is automatically marked as “read” and synchronized across all devices (watch, desktop, etc.), ensuring it is cleared everywhere.
-* **Notification Preferences:** A dedicated area in `Settings` where the user can take full control over their alerts. They can decide exactly which events trigger a notification and how they receive it (in-app, push, or off).
+* **Digital**
+    * **About:** Generated through digitally synthesized piano sampling, emulating the keystroke-triggered sound of a digital piano instrument.
+* **Melodic**
+    * **About:** Produced by striking tuned metal tines, similar to instruments like a kalimba or glockenspiel, creating a soft, bell-like musical tone.
+* **Stringed**
+    * **About:** Created by plucking tensioned nylon strings, resembling the acoustic behavior of instruments such as a cello or harp.
+* **Signal**
+    * **About:** Emitted as a clean, single-frequency electronic pulse, similar to signals generated by sonar or broadcast tone generators. *(Note: This tone is permanently hard-coded to the `Synix AI Agent` to provide a distinct, recognizable AI signature).*
+* **Resonance**
+    * **About:** Formed through sustained vibrational resonance of metal bodies, like a singing bowl or gong, producing deep, lingering harmonic tones.
 
-#### 4. Key Integrations (Triggers)
+### 3. Hierarchical Priority Levels
 
-This module doesn't create content; it *delivers* it from other modules.
+Alerts are automatically categorized into four distinct levels to determine their delivery method, visual prominence, and sensory feedback:
 
-* **`Synix` Integration (Primary):** This is the main purpose of the notification system.
-    * **Proactive Insights:** `Synix` will use notifications to deliver its proactive advice.
-    * **Scheduled Digests:** `Synix` will send its "Weekly Digest" as a scheduled push notification to the user's mobile app.
-    * **"Welcome Back" Briefing:** `Synix` will use the in-app notification center to present its findings when the user re-visits the app.
-* **`Calendar View`:** Sends customizable reminders for upcoming events.
-* **`Quests` (Tasks):** Sends reminders for tasks that are due.
+* **Priority 1: Critical (Interrupt)**
+    * **Triggers:** Critical calendar conflicts, security alerts (App Lock failures), or high-urgency `Synix` insights.
+    * **Behavior:** Overrides Do-Not-Disturb (DND) settings; persists on-screen until explicitly acknowledged.
+    * **Audio/Haptic:** **Signal** tone paired with a continuous, sharp haptic pulse.
+* **Priority 2: Actionable (Standard)**
+    * **Triggers:** Reminders for tasks in `Quests` with immediate deadlines or upcoming `Calendar View` events.
+    * **Behavior:** Delivers via Push Notification on mobile and In-App toast on desktop; respects active DND states.
+    * **Audio/Haptic:** User's universally selected **Resonating Tone** (e.g., Melodic, Stringed) with a standard haptic rhythm.
+* **Priority 3: Contextual (Passive)**
+    * **Triggers:** `Synix` suggestions for tagging, filing, or "Knowledge Graph" connection discoveries.
+    * **Behavior:** Surfaces silently in the In-App Notification Center. Does not trigger immediate push alerts; batched into Scheduled Digests.
+    * **Audio/Haptic:** Silent (or utilizes a subtle visual "breathing" indicator on the desktop tray).
+* **Priority 4: Silent (Invisible)**
+    * **Triggers:** Background updates, Cloud Sync completions, or automatic Version History snapshots.
+    * **Behavior:** Logged silently in the system history without visual or audio alerts.
 
-#### 5. Platform Availability
+### 4. Synchronization & Delivery (Anti-Flood Logic)
 
-* **Desktop App:** **Full Access** (Receive and manage in-app notifications).
-* **Mobile App:** **Full Access** (Receives all **Push Notifications**).
+Leveraging the backend synchronization architecture, the Notification Center seamlessly aggregates alerts across devices while preventing alert fatigue:
+
+* **Automatic Read (Cross-Device Sync):** When a user opens the notification center or interacts with a notification on any device, it is automatically marked as “read” and synchronized across all platforms near-instantly.
+* **Sync Relevancy & Anti-Flood:** If the Desktop App reconnects after being offline, notifications already marked as "read" on the mobile client are silently dismissed. Passive alerts older than 24 hours are routed to the history log without triggering new audio alerts.
+* **Scheduled Digests:** `Synix` curates low-priority insights and sends a "Weekly Digest" via push notification to the mobile app, alongside a "Welcome Back" briefing in the desktop Notification Center when the user re-visits the app.
+
+### 5. Interactive Quick Actions
+
+To maintain a "Flow State," notifications are actionable directly from the OS level:
+
+* **Direct Interaction:** Users can swipe or click notifications to "Snooze," "Mark as Done" (for `Quests`), or "Archive" an insight without fully opening the application.
+* **Snooze to My Day:** Moves a task reminder directly into the user's focus list for today.
+* **Synix Quick-Reply:** Allows direct contextual replies to proactive agent insights directly from the notification banner.
+
+### 6. Dynamic UI Sound Logic (Adaptive Navigation)
+
+To prevent audio fatigue during high-speed navigation across the workspace, the Dynamic UI Soundscapes group utilizes adaptive logic:
+
+* **Unified Signature:** All UI interactions share one consistent sound signature to maintain a rhythmic flow.
+* **Velocity Throttling:** If navigation speed exceeds a specific threshold (e.g., rapid switching between multiple `Pages` or `Canvases` within seconds), UI sounds are automatically dampened or silenced until navigation speed stabilizes.
+* **Group Toggle:** Users can disable the entire UI Soundscape group with a single toggle in **Settings**, keeping essential Notification Signatures active.
+
+### 7. Focus Management & Privacy
+
+The system strictly adheres to the user's concentration requirements and data security:
+
+* **Intelligent Do-Not-Disturb (DND):**
+    * *Deep Work Integration:* Activating a "Pomodoro Timer" or "Deep Work" block via the `Widget` module automatically suppresses Priority 2 and 3 notifications and silences UI interaction sounds.
+    * *Contextual Auto-DND:* `Synix` can detect high-intensity activity (e.g., rapid editing on an infinite canvas) and automatically suppress non-Critical notifications.
+    * *Manual DND:* Configurable schedules in **Settings** where only Priority 1 alerts are permitted.
+* **Notification Privacy (Content Redaction):**
+    * Alerts originating from Private Pages (🔒) automatically redact sensitive content on lock screens, displaying generic text such as *"Update in Private Note"*.
+    * If local App Lock is active, mobile push notifications require biometric/PIN authentication before revealing the payload.
+
+### 8. Platform Availability
+
+* **Desktop App:** **Full Access**. Houses the primary Notification Center, manages granular Notification Preferences (including velocity throttling thresholds), and displays in-app toasts.
+* **Mobile App:** **Full Access**. Receives Push Notifications, executes corresponding haptic patterns, and provides on-the-go quick actions.
+* **Synix AI Agent:** **Full Access**. Uses notifications to deliver advice and can modify audio/DND settings via user voice commands.
 
 ---
 
@@ -396,8 +438,6 @@ Synix is not a chatbot. It is an **autonomous agent** with **agency**. It can un
 * **Dual Modality:** A dedicated interface to switch between **typing** and a hands-free **voice agent**.
 * **Proactive Notifications:** Synix will push its digested insights to you via the (cloud-synced) **Notification** center, the "My Day" view, and **push notifications** to your mobile app at scheduled times.
 
----
-
 ### 3. Core Capabilities (The "Jarvis" Layer)
 
 This is how Synix "traverses" the app to "do what you say".
@@ -412,8 +452,6 @@ This is how Synix "traverses" the app to "do what you say".
     * **NLP Capture:** "Create a high-priority Quest to 'Submit the first draft' for next Monday and remind me on Sunday evening".
 * **`Calendar` Control (Cloud-Enabled):**
     * **NLP Management:** "Schedule 'Thesis Defense Review' for Friday at 2 pm with Dr. Smith".
-
----
 
 ### 4. The Proactive Intelligence Layer
 
@@ -434,8 +472,6 @@ This is the new, cutting-edge feature. Synix runs scheduled background tasks to 
 * **The "Synix Digest" (Cloud-Enabled):** A scheduled push notification to your mobile app (e.g., every Sunday evening) that summarizes your week based on **synced data**.
     * **Example:** "Here's your weekly digest: You added 7 notes to `Quick Capture`, with your main theme being 'Market Analysis.' You completed 80% of your 'Deep Work' `Quests`."
 
----
-
 ### 5. Core Technology Principles
 
 * **Trust Through Citation (Desktop-Only):** Every answer Synix provides is accompanied by footnotes with clickable links to your source notes.
@@ -445,6 +481,52 @@ This is the new, cutting-edge feature. Synix runs scheduled background tasks to 
 
 * **Desktop, Mobile Apps:** **Full Access**. (The interface is available on all platforms, but local-only AI features are disabled when not on desktop).
 
+---
+
+## Feature: Open Cortex (Modular AI Integrations)
+Bring Your AI into the application & Open Integrations
+
+This scope defines the `AI Engine Hub` and `Open Integrations` module. Rather than locking users into a single AI provider, Synapse transforms `Synix` into an autonomous agentic framework  powered by the user's LLM of choice. It also turns Synapse into an interoperable platform by acting as a secure Model Context Protocol (MCP) Server for external applications.
+
+### 1. Core Principle: The Extensible AI Framework
+
+`Synix` provides the "brain structure"
+the prompts, RAG pipelines, conversational memory, and database access tools—but the user selects the "engine" (the LLM) that processes the data. This guarantees ultimate flexibility, future-proofing, and absolute privacy control over your connected mind.
+
+### 2. The AI Engine Hub (Connection Endpoints)
+
+Within the `Settings` module, users can configure the active intelligence powering their workspace through four distinct connection pathways:
+
+* **Synapse Cloud (Default):** A frictionless, out-of-the-box hosted option for users who do not want to configure their own APIs or local servers.
+* **Direct Cloud APIs:** Direct connection via API keys to frontier models (e.g., OpenAI, Anthropic, Gemini, Groq) for maximum reasoning capabilities.
+* **Local Inference (Ollama / LM Studio):** A local host port connection (e.g., `http://localhost:11434`) ensuring zero data ever leaves the user's machine.
+* **Custom / API-Compatible Endpoints:** A generic endpoint configuration supporting standard REST structures, allowing users to connect to private remote servers or bespoke enterprise solutions.
+
+### 3. "Test My LLMs" Benchmark & Auto-Configuration
+
+To ensure transparency and put the user in complete control of their AI ecosystem, Synapse provides a diagnostic benchmarking tool directly within the `Settings` module. 
+
+* **The Trigger:** After configuring one or multiple new endpoints, the user manually clicks the **"Test My LLMs"** action button.
+* **The Benchmark Suite:** Synapse runs a rapid gauntlet of standardized, hidden prompts against the connected models to measure critical metrics: Schema Adherence (strict JSON output for tool calling), Latency (Time to First Token), and Context Comprehension (accurate data extraction).
+* **The Scorecard:** The UI presents a visual scorecard displaying the performance metrics for each tested model, categorizing them into capability tiers (e.g., Tier 1: Agentic Framework capable of managing `Quests`, Tier 2: Conversational RAG limited to chatting and summarizing).
+* **Smart Recommendations:** Based on the scorecard, Synapse automatically recommends a preferred configuration for the workspace (e.g., suggesting a Cloud API for background digestion and a Local Model for private RAG).
+* **The User Override:** The user maintains ultimate authority. If they prefer to force a specific model to handle all tasks regardless of its benchmark score for absolute privacy, they can click "Override & Apply Custom Configuration."
+
+### 4. Synapse as an MCP Server (Outbound Integration)
+
+To further eliminate vendor lock-in, the Synapse Desktop App runs a local Model Context Protocol (MCP) Server. This allows users to expose their Synapse ecosystem to external, third-party AI interfaces.
+
+* **Functionality:** Users can open external desktop clients (like Claude Desktop or Cursor) and point them at the local Synapse MCP port.
+* **Exposed Tools:** Synapse securely broadcasts its internal logic as standardized MCP tools, allowing external agents to read specific pages, query the visual Knowledge Graph , or create actionable items in `Quests`.
+* **Decryption Bridge:** The MCP server securely bridges the gap between Synapse's encrypted `Local Vaults`  and the external agent, handling SQLCipher decryption  in-memory via the user's active session keys.
+
+### 5. Privacy Boundary Management
+
+Introducing external Cloud APIs to highly secure `Local Vaults`  introduces necessary friction. Synapse manages this through visual UI indicators and explicit consent mechanisms:
+
+* **Dynamic Visual Indicators:** The `Synix` UI icon dynamically changes state based on the active engine. A distinct color or badge clearly signals whether the system is operating on "100% Local Inference" or if a "Cloud API" is active.
+* **The Vault Consent Wall:** If a user is operating on a Cloud API and asks `Synix` to analyze a private `Local Vault`, `Synix` will halt the execution and display a standard confirmation toast warning that the action requires sending encrypted local data to a third-party server.
+* **MCP Auto-Suspend:** If the Synapse `App Lock` triggers  due to inactivity or screen sleep, the local MCP server instantly suspends all connections, preventing external apps from polling data while the user is away.
 ---
 
 ## Feature: User Management & Synchronization
@@ -472,6 +554,7 @@ The primary goal is to create a single, secure user account that makes your **ac
 * **Desktop, Mobile Apps:** **Full Access**. These platforms manage the login/logout process and are the primary clients for the synchronization service.
 
 ---
+
 ## Feature: App Lock & Local Encryption
 This scope defines the security protocols for device-level application access and local data encryption, ensuring maximum privacy against unauthorized physical access or external file browsing.
 
@@ -493,8 +576,6 @@ To guarantee that data remains unreadable if a bad actor attempts to open your l
 
 ### 4. Integration into Existing Modules
 * **Settings Module:** This feature will live inside the existing `Data, Sync & Privacy` section, providing a dedicated panel for users to toggle App Lock, choose their authentication method, and set timeout durations.
-
----
 
 # Other Features
 * Option to disable AI features in every module.
@@ -521,15 +602,11 @@ The backend is designed as a Python-based Modular Monolith, serving as the centr
 * **API Framework: FastAPI**
 Serves as the high-performance, asynchronous REST API. It handles the Backend-For-Frontend (BFF) routing , ensuring changes made on one device are reflected across all devices near-instantly.
 
-
 * **Task Queue: Celery + Redis**
 Manages asynchronous background processing. This is critical for Synix's "Proactive Intelligence Layer," running scheduled background tasks for "Automated Knowledge Digestion" without blocking the main API thread.
 
-
 * **Authentication: Google OAuth2**
 The primary method for user sign-up, login, and secure session management via JWT tokens across both Desktop and Mobile apps.
-
-
 
 ## 2. Data & Storage Layer
 
@@ -538,10 +615,8 @@ The database strategy strictly separates cloud-synced actionable data from priva
 * **Cloud Database: PostgreSQL**
 The primary source of truth for all cloud-synced modules, specifically `Quests`, `Calendar View`, `Quick Capture`, and `Notifications`.
 
-
 * **Local Database: SQLite**
 Provides the offline-first storage engine for the Desktop App. It is used exclusively for private "Local Vaults," which the cloud sync service is explicitly forbidden from accessing.
-
 
 * **Vector Database: pgvector & ChromaDB**
 Stores mathematical embeddings of text to support rapid semantic search and AI retrieval. **pgvector** is used for cloud-synced modules, while **ChromaDB** provides a high-performance, on-device vector store for private "Local Vaults."
@@ -555,72 +630,41 @@ Provides a unified ORM (Object-Relational Mapping) layer to define data schemas 
 * **Object Storage: Cloudflare R2 / AWS S3**
 Required to store user file attachments (up to 10 MB) and photos captured via the Quick Capture module.
 
-
-
 ## 3. Artificial Intelligence (AI) Stack
 
-Synix operates as an autonomous agent capable of multi-step execution across all modules.
+Synix operates as an autonomous agentic framework. Rather than a hardcoded chatbot, Synapse acts as the intelligence orchestrator, allowing users to plug in their preferred models via an open architecture. 
 
-* **AI Orchestration:**
-* 
-**LangGraph:** Powers the stateful, multi-agent workflows, allowing Synix to execute complex, chained commands that span multiple modules.
+* **AI Orchestration & Routing:**
+    * **LangGraph:** Powers the stateful, multi-agent workflows, allowing `Synix` to execute complex, chained commands that span multiple modules.
+    * **LiteLLM:** Acts as the universal dynamic routing layer. It standardizes API calls, allowing the backend to instantly switch between the user's configured endpoints (e.g., local Ollama port, direct OpenAI keys, or custom enterprise URLs) without altering the core codebase.
+    * **Instructor:** Enforces strict structured outputs (JSON) from the LLMs. This is critically used during the **"Test My LLMs"** auto-calibration sequence to stress-test a connected model and determine if it is capable of Agentic tool-calling (Tier 1) or limited to Conversational RAG (Tier 2).
 
-
-* **LiteLLM:** Acts as the universal routing layer to dynamically switch between cloud and local LLMs based on task privacy requirements.
-* **Instructor:** Enforces strict structured outputs (JSON) from the LLMs to ensure AI-generated data (like Quest creation) perfectly matches the database schema.
-
+* **Open Integrations & Protocols:**
+    * **Model Context Protocol (MCP) Python SDK:** Embedded within the FastAPI sidecar to spin up a secure, local MCP server. This safely exposes Synapse's internal tools (e.g., `read_vault_page`, `create_quest`) to external desktop clients like Claude Desktop or Cursor, handling SQLCipher decryption entirely in-memory.
 
 * **Knowledge Retrieval & Memory:**
-* **LlamaIndex:** Manages the ingestion and indexing of complex documents and hierarchical data within the Vaults.
-* 
-**GraphRAG:** Builds a visual Knowledge Graph that shows connections between Pages and Canvases.
+    * **LlamaIndex:** Manages the ingestion and indexing of complex documents and hierarchical data within the `Vaults`.
+    * **GraphRAG:** Builds a visual Knowledge Graph that shows connections between `Pages` and `Canvases`.
 
-
-
-
-* **Local AI Engine (Desktop Only):**
-* **Ollama / llama.cpp:** A local inference and acceleration layer running as a sidecar service. It enables Synix to leverage the host machine’s GPU for automated deployment and execution of local LLMs, advanced RAG pipelines, and analytical workloads, ensuring all data processing remains on-device without cloud transmission.
-
-* **Models:** Uses Small Language Models (SLMs) like **Gemma 3 (4B)** and **Phi-4 (14B Quantized)** optimized for consumer GPUs (e.g., RTX 4050).
-
-
-* **Cloud AI Engine:**
-* 
-**Gemini / OpenAI / Anthropic:** Heavyweight models used for processing cloud-synced modules (`Quests`, `Calendar`, `Quick Capture`) to act as a convenience layer.
-
-
-
+* **The AI Engines (User-Defined Configuration):**
+    * **Ollama / llama.cpp:** A local inference and acceleration layer running as a sidecar service. It enables users to leverage their host machine’s GPU for 100% private, on-device data processing (e.g., running Gemma 3 or Phi-4).
+    * **Direct Cloud APIs:** Support for heavyweight frontier models (Gemini, Claude, GPT-4o) via user-provided API keys for maximum reasoning capabilities on non-sensitive tasks.
 
 * **Traditional NLP & Utilities:**
-* **spaCy:** Handles lightweight text parsing, keyword extraction, and intent recognition.
-* 
-**Whisper.cpp:** Provides fast, local auto-transcription for voice memos captured in the Quick Capture module.
+    * **spaCy:** Handles lightweight text parsing, keyword extraction, and intent recognition to save LLM tokens on simple tasks.
+    * **Whisper.cpp:** Provides fast, local auto-transcription for voice memos captured in the `Quick Capture` module.
+    * **PaddleOCR:** Powers the Image-to-Text extraction from photos and captured images.
 
-
-* 
-**PaddleOCR:** Powers the Image-to-Text extraction from photos and captured images.
-
-
-
-
-* **Guardrails:**
-* 
-**Guardrails Rules & Agent:** Ensures the AI outputs remain safe, deterministic, and strictly within the user's defined privacy settings (respecting the "Exclude from AI" toggle).
-
-
-
-
+* **Guardrails & Privacy:**
+    * **Guardrails Rules & Agent:** Ensures AI outputs remain safe, deterministic, and strictly within the user's defined privacy settings (respecting the "Exclude from AI" 🔒 toggle and the Vault consent wall).
 
 ## 4. Frontend Client Architecture
 
 * **Desktop App: Tauri + React**
 Acts as the "Primary Command Center" with Full CRUD access. Tauri bundles the React UI with the local Python AI sidecar and SQLite database for a native, offline-first experience.
 
-
 * **Mobile App: React Native**
 Operates strictly as a "Thin Client" (online-only, reading/writing directly to the Cloud REST API). It provides full access to Quests, Calendar, and Quick Capture , but read-only access to Cloud Vaults.
-
-
 
 ## 5. Quality Assurance (QA)
 
@@ -640,13 +684,9 @@ Packages the Python backend into standardized containers to ensure environmental
 * **Cloud Security & Privacy:**
 * All synced user data utilizes Encryption in Transit (HTTPS/TLS) and Encryption at Rest.
 
-
 * Google OAuth2 for secure identity verification.
 
-
 * **Row Level Security (RLS):** Configured at the database level to physically isolate user data, ensuring cross-account data breaches are structurally impossible.
-
-
 
 ## 7. Planning, Documentation & Development Environment
 
