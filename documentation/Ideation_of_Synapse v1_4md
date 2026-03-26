@@ -659,6 +659,75 @@ Synix operates as an autonomous agentic framework. Rather than a hardcoded chatb
 * **Guardrails & Privacy:**
     * **Guardrails Rules & Agent:** Ensures AI outputs remain safe, deterministic, and strictly within the user's defined privacy settings (respecting the "Exclude from AI" 🔒 toggle and the Vault consent wall).
 
+### Matrix formate of AI Approaches:
+Link to the Excel sheet for the matrix below: https://docs.google.com/spreadsheets/d/11KdeNipR_5kR_PhKloUdqhbxHgjcqeJpMBLUkXJHEts/edit?usp=sharing
+
+### Generative Brains Models
+| Model Category | Core Capability & Behavior | Underlying Technique / Architecture | Sample Examples | Best Use Case in Synapse |
+| --- | --- | --- | --- | --- |
+| Type 1: Ultra-Lightweight SLMs | < 3B Parameters. Extremely fast, runs on edge/CPU. Low reasoning, high hallucination risk if context is long. | Sparse Attention, Highly Quantized Transformers (GGUF/INT4) | Qwen 2.5 (0.5B/1.5B), Llama 3.2 (1B), Gemma 2 (2B) | Fast conversational filler, basic intent routing, offline mobile fallback. |
+| Type 2: Function-Calling SLMs | 1B - 7B Parameters. Hyper-specialized. Terrible at chatting, but perfect at outputting exact JSON tool commands. | Supervised Fine-Tuning (SFT) specifically on API documentations. | Gorilla, NexusRaven-V2, Hermes 3 | Deciding which tool to use (e.g., parsing a user query into a Calendar JSON). |
+| Type 3: Lightweight / Structured LLM | 7B - 14B Parameters. Fast, capable of following strict JSON schemas and handling moderate RAG context. | Dense Transformers, Fine-tuned for Instruction Following | Llama 3.1 (8B), Phi-4, Mistral v0.3, Claude 3.5 Haiku | Action item extraction, basic tool calling, single-document Q&A. |
+| Type 4: Heavyweight / Reasoning | 70B+ Parameters. Elite reasoning, multi-step logic, and deep context windows. Slow and compute-heavy. | Mixture of Experts (MoE), Massive Dense Transformers | GPT-4o, Claude 3.5 Sonnet, Llama 3.1 (70B) | Multi-agent orchestration, complex code generation, resolving conflicting vault data. |
+| Type 5: Vision-Language Models (VLMs) | Can "see" an image and reason about it in natural language. | Multimodal Transformers (Image Patches + Text Tokens) | LLaVA, Qwen-VL, GPT-4o Vision | Summarizing screenshots of charts, understanding complex whiteboard diagrams. |
+
+### The Bridge Models
+| Model Category | Core Capability & Behavior | Underlying Technique / Architecture | Sample Examples | Best Use Case in Synapse |
+| --- | --- | --- | --- | --- |
+| Embedding Models (Dense) | Converts text/images into high-dimensional vectors. Captures semantic meaning rather than exact words. | Contrastive Learning, Bi-Encoders | text-embedding-3-small, nomic-embed-text | Powering the "Related Notes" panel and initial vector database semantic search. |
+| Re-Rankers (Cross-Encoders) | Takes the top 20 results from vector search and re-scores them against the exact prompt with extreme accuracy. | Cross-Attention (Query and Document are processed together) | bge-reranker-v2-m3, Cohere Rerank | Filtering out bad search results before sending them to the LLM to save tokens. |
+| Lexical Search (Sparse) | The traditional "keyword" search. Blazing fast, zero AI compute required. | BM25, TF-IDF (Mathematical frequency algorithms) | Elasticsearch, PostgreSQL Full-Text Search | Finding exact IDs, names, or specific error codes where semantic search fails. |
+
+### low Latency Models
+| Model Category | Core Capability & Behavior | Underlying Technique / Architecture | Sample Examples | Best Use Case in Synapse |
+| --- | --- | --- | --- | --- |
+| Object Detection | Draws bounding boxes around objects in real-time video feeds at high frame rates (60+ FPS). | Convolutional Neural Networks (CNNs), YOLO architecture | YOLOv10, MobileNet SSD | Robot navigation, avoiding obstacles, detecting if the user is in the room. |
+| Pose Estimation | Detects human joints (shoulders, knees, elbows) to map body movement mathematically. | Heatmap Regression, CNNs | MediaPipe, OpenPose, YOLO-Pose | Tracking the user's physical form during calisthenics (squats/push-ups) for Health Stats. |
+| Optical Character Recognition (OCR) | Extracts raw, unstructured text from images instantly. | CRNN (Convolutional Recurrent Neural Network) | PaddleOCR, Tesseract, Apple Vision Framework | Extracting text from Quick Capture photos without paying for expensive VLM tokens. |
+| Speech-to-Text (ASR) | Converts raw audio waveforms into highly accurate text transcripts. | Encoder-Decoder Transformers | Whisper.cpp, Canary, Deepgram | Auto-transcribing Quick Capture voice memos instantly on local hardware. |
+| Speaker Diarization | Identifies who is speaking in an audio file (Speaker A, Speaker B). | Clustering embeddings of audio segments | Pyannote.audio | Separating a recorded meeting into individual speaker notes before summarizing. |
+| Text-to-Speech (TTS) | Synthesizes natural, human-sounding voice from text with emotional inflection. | VITS, Diffusion Models | Kokoro, ElevenLabs, Piper (Local), XTTS | Giving the Synix Agent its spoken voice for hands-free interactions and Synapse Lens. |
+| Named Entity Recognition (NER) | Identifies specific categories of words (Dates, Names, Locations, Currency) in text. | Statistical NLP, Rule-based matching | spaCy, NLTK | Extracting "5 PM tomorrow" from a task input without needing an LLM. |
+| Graph Algorithms | Analyzes the relationships and networks between data points. | Mathematical Graph Theory | PageRank, Louvain Community Detection | Finding the most "central" note in the Vault, or automatically clustering related tags. |
+| Gradient Boosting (Tabular ML) | Highly accurate predictions based on structured spreadsheet data. | Decision Trees (XGBoost, Random Forest) | XGBoost, LightGBM | Predicting which folder a user will save a note into based on past metadata/habits. |
+| Regular Expressions (Regex) | Hardcoded pattern matching. | Finite State Machines | Python re module | Detecting specific triggers like !important or /[]: to launch quick actions instantly. |
+
+#### AI Features Map
+| Module | AI Feature Name | Description | Tech Used |
+| --- | --- | --- | --- |
+| Quests | NLP Capture | Parses typed "Quick Add" inputs to automatically set task properties like deadlines and priority. | Regex + Named Entity Recognition (NER) |
+| Quests | Proactive Planning | Suggests tasks to add to the "My Day" view based on upcoming deadlines and recent user activity. | Gradient Boosting (Tabular ML) / Rule-based |
+| Quests | Action Item Extraction | Scans a notes page to find actionable items and presents a list of suggested tasks for creation. | Type 3: Lightweight / Structured LLM |
+| Quests | Voice Management | Allows the Synix AI Agent to create, update, and manage tasks using voice commands. | Speech-to-Text (ASR) + Type 4: Heavyweight / Reasoning + Text-to-Speech (TTS) |
+| Quests | Cheering Section | Gamified micro-messages on habit completion, powered by a local CPU embedding model with random fallback. | Embedding Models |
+| Calendar / Chrono | NLP Event Creation | Allows users to create calendar events by typing natural language commands to the Synix AI Agent. | Type 4: Heavyweight / Reasoning |
+| Calendar / Chrono | Proactive Task Scheduling | Scans high-priority Quests and proactively suggests booking time blocks in the Calendar or Sectograph to complete them. | Rule-based Heuristics |
+| Calendar / Chrono | Conversational Schedule Management | Enables users to ask the AI about their schedule or instruct it to move specific meetings. | Type 2: Function-Calling SLMs / Type 3: Lightweight |
+| Quick Capture | Image-to-Text (OCR) | Extracts text from captured images or photos , powered locally by PaddleOCR. | Optical Character Recognition (OCR) (PaddleOCR) |
+| Quick Capture | "Smart Memo" Processing | Parses transcribed voice memos to automatically create tasks, calendar events, or notes based on the spoken intent. Uses Whisper.cpp for local transcription. | Speech-to-Text (ASR) + Type 3: Lightweight |
+| Quick Capture | Text-to-Speech | Reads saved text content aloud using natural-sounding voices. | Text-to-Speech (TTS) |
+| Vaults (Data Bank) | Conversational RAG | Reads, summarizes, and analyzes content across the Vaults to answer complex user questions. | Embedding Models + Re-Rankers + Type 4: Heavyweight / Type 3 |
+| Vaults (Data Bank) | Trust Through Citation | Appends footnotes to AI answers with clickable links back to the specific source Pages or Canvases used. | Embedding Models + Re-Rankers + Type 4: Heavyweight / Type 4 |
+| Vaults (Data Bank) | Writer's Assistant | Rephrases text, checks for clarity, and makes corrections on any given Page. | Type 3: Lightweight / Structured LLM |
+| Vaults (Data Bank) | Fact Check | Verifies the accuracy of highlighted text by cross-referencing it against the user's notes or the broader web. | Embedding Models + Re-Rankers + Type 4: Heavyweight |
+| Vaults (Data Bank) | Smart-Filing & Tagging | Reads the content of newly created Pages and proactively suggests the correct Folder and relevant Tags. | Embedding Models (KNN / ChromaDB) |
+| Vaults (Data Bank) | Proactive Connection Surfacing | Scans the Vault while writing and displays a "Related Notes" panel with semantically similar Pages, even if they lack shared keywords. | Embedding Models (Dense) |
+| Vaults (Data Bank) | AI-Suggested Milestones | Automatically detects significant text additions or changes to a Page/Canvas and suggests saving a "Named Milestone" for Version History. | Type 1: Ultra-Lightweight SLMs / Hashing |
+| Vaults (Data Bank) | Proactive Action Item Detection | Scans a Page after editing (especially meeting notes) and presents suggested tasks for the user to approve with one click. | Type 3: Lightweight / Structured LLM |
+| Vaults (Data Bank) | Automatic Context Linking | Suggests linking newly created calendar events to relevant notes found within the Vaults. | Embedding Models + Type 3: Lightweight |
+| Synix Agent | Multi-Step Agency | Understands and executes chained, complex commands that span across multiple modules simultaneously. | Type 4: Heavyweight / Reasoning + LangGraph |
+| Synix Agent | Connection Discovery | Analyzes notes to answer deep relational questions, such as identifying conflicts between different theories or papers. | Graph Algorithms + Type 4: Heavyweight |
+| Synix Agent | "Welcome Back" Briefing | Presents a popup containing new insights, connections, or summaries found in local Vaults while the user was away from the app. | Type 3: Lightweight / Structured LLM (Batch API) |
+| Synix Agent | Proactive Knowledge Curation | Constantly scans Vaults in the background to identify conflicting information, duplicates, or outdated notes, suggesting ways to clean the database. | Graph Algorithms + Embedding Models + Type 3: Lightweight |
+| Synix Agent | The "Synix Digest" | Generates a scheduled weekly push notification summarizing the user's week based on their synced data. | Type 3: Lightweight (Summarization) |
+| Open Cortex | "Test My LLMs" Benchmark | Runs a rapid, hidden gauntlet of prompts against connected models to score them on Schema Adherence, Latency, and Context Comprehension. | Instructor (JSON Schema validation) |
+| Open Cortex | Smart Recommendations | Recommends specific workspace configurations (e.g., assigning specific tasks to specific models) based on the benchmark scorecard. | Rule-based Logic |
+| Open Cortex | MCP Server Outbound Integration | Securely exposes internal Synapse tools to external third-party AI interfaces (like Claude Desktop). | Backend Routing (FastAPI / MCP Protocol) |
+| Open Cortex | Dynamic Visual Indicators | Changes the UI icon state dynamically to signal whether the system is using local inference or a cloud API. | Frontend UI State Logic |
+| Open Cortex | The Vault Consent Wall | Halts execution and displays a warning toast if a user attempts to use a Cloud API to analyze a private Local Vault. | Security Middleware / Route Interception |
+| Infrastructure | Traditional NLP Fallback (spaCy) | Handles lightweight text parsing and intent recognition to save LLM tokens on simple operations. | Named Entity Recognition (NER) + Regex (spaCy) |
+| Infrastructure | Guardrails Output Validation | Ensures AI outputs are safe, deterministic, and respect the "Exclude from AI" privacy toggles. | Guardrails Library / JSON Validation |
+
 ## 4. Frontend Client Architecture
 
 * **Desktop App: Tauri + React**
