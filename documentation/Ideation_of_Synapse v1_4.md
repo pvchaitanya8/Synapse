@@ -168,6 +168,7 @@ The goal is to provide a single, frictionless "inbox" for all captured informati
     * Photos & File attachments
 * **AI Feature:** **Image-to-Text (OCR)** for extracting text from captured images.
 * **AI Feature:** **"Smart Memo" Processing** to auto-create tasks, calendar events, or notes from a single voice memo.
+* *Processing Note:* To ensure privacy, OCR and Voice Transcription utilize local, on-device models. Short memos and single images process instantly. For massive payloads (e.g., a 1-hour recorded lecture), the system instantly queues the task in the background, displaying a "Processing locally..." indicator so the user's UI never freezes.
 
 **B. External Content (Clipping)**
 * **Trigger:** Pasting a URL directly into the Desktop App, or using the native "Share" menu on the Mobile App.
@@ -238,8 +239,8 @@ This section defines how the `Vaults` module interoperates with the `Synapse AI 
 #### A. Synapse AI Agent Integration
 This defines the AI's core abilities when interacting with `Vault` content.
 
-* **RAG & Conversational Search:** The AI can read, summarize, and analyze all content within your Vaults to answer your questions.
-* **Trust Through Citation:** Every AI answer is accompanied by footnotes with clickable links back to the source `Pages` or `Canvases` it used.
+* **Deterministic Conversational RAG:** The AI can read, summarize, and analyze all content within your Vaults to answer your questions. **To maintain academic rigor, the AI is strictly prompted to prioritize deterministic retrieval (extracting direct quotes and facts) over generative summarization.**
+* **Trust Through Citation (Mandatory):** Every AI answer MUST be accompanied by footnotes with clickable links back to the source `Pages` or `Canvases`. Uncited claims are treated as hallucinations and flagged.
 * **Writer's Assistant:** The AI can rephrase text, check clarity, and make corrections on any `Page`.
 * **Fact Check:** An AI tool to verify the accuracy of highlighted text against your notes or the web.
 * **Private Pages:** A toggle for sensitive notes (marked with a 🔒) that will "Exclude from AI" analysis.
@@ -247,17 +248,16 @@ This defines the AI's core abilities when interacting with `Vault` content.
 #### B. Vault-Native AI (Automated Organization)
 These are proactive AI features that work in the background to manage your `Vaults` automatically.
 
-* **Smart-Filing & Tagging:** When you create a new `Page` (especially from `Quick Capture`), the AI will read the content and proactively suggest a `Folder` and relevant `Tags`.
-    * **Example:** "This note looks like it's about 'Neuroplasticity.' Should I file it in your 'Thesis/Chapter 2' folder?"
-* **Proactive Connection Surfacing:** As you are *writing* a `Page`, the AI will have a "Related Notes" panel. It will automatically scan your entire `Vault` and surface links to other `Pages` that are semantically similar, even if they don't share keywords. This enhances the "Discover Hidden Connections" feature by making it proactive.
-* **AI-Suggested Milestones:** The AI will automatically detect significant changes to a `Page` or `Canvas`.
-    * **Example:** "You've added over 500 words to this `Page`. Would you like to save this as a 'Named Milestone'?" This automates the Version History feature.
+These are proactive AI features that work in the background to manage your `Vaults`. **Crucially, to protect the user's focus state, these suggestions appear as subtle, dismissible UI hints (e.g., a muted icon or a small side-panel), never as intrusive popups.**
+* **Smart-Filing & Tagging:** When you create a new `Page` (especially from `Quick Capture`), the AI will read the content and proactively suggest a `Folder` and relevant `Tags` via a passive one-click approval button.
+* **Proactive Connection Surfacing:** As you are *writing* a `Page`, the AI will have a "Related Notes" side-panel. It will asynchronously scan your entire `Vault` and surface links to other `Pages` that are semantically similar.
+* **AI-Suggested Milestones:** The AI will automatically detect significant changes to a `Page` or `Canvas` and passively display a "Save as Milestone?" hint.
 
 #### C. Quests Integration
 This connects your knowledge directly to your actions.
 
 * **Manual Task Creation:** Tasks created with the `/[]` trigger inside a `Page` will permanently link back to that `Page`, providing full context.
-* **Proactive Action Item Detection:** After you finish editing a `Page` (especially one tagged "Meeting Notes"), the AI will scan the text and present a list of suggested tasks, which you can approve with a single click.
+* **Proactive Action Item Detection:** After you finish editing a `Page` (especially one tagged "Meeting Notes"), the AI will scan the text. If actionable items are found, a subtle "Tasks Detected" indicator will appear, allowing the user to review and approve them into `Quests` with a single click.
 
 #### D. Calendar Integration
 This connects your knowledge directly to your time.
@@ -465,13 +465,9 @@ These are *instant* reactions to your actions.
 * **Automated Organization (Desktop-Only):** When you save a new `Page`, Synix *instantly* suggests the correct `Folder` and `Tags`.
 
 #### B. Automated Knowledge Digestion (Scheduled Actions)
-This is the new, cutting-edge feature. Synix runs scheduled background tasks to "digest" your knowledge and provide high-level insights.
-
-* **"Welcome Back" Briefing (Desktop-Only):** When you re-visit the app, Synix will greet you with a popup of insights it found in your local `Vaults` while you were away.
-    * **Example:** "Welcome back. While you were gone, I analyzed your new notes and found a deep connection between 'Project X' and your 'Old Thesis Idea' from 6 months ago. They share the same core principle. Would you like me to link them?"
-* **Proactive Knowledge Curation (Desktop-Only):** Synix will constantly scan your `Vaults` to find conflicting information, outdated notes, or duplicates and suggest ways to clean up your knowledge base.
-* **The "Synix Digest" (Cloud-Enabled):** A scheduled push notification to your mobile app (e.g., every Sunday evening) that summarizes your week based on **synced data**.
-    * **Example:** "Here's your weekly digest: You added 7 notes to `Quick Capture`, with your main theme being 'Market Analysis.' You completed 80% of your 'Deep Work' `Quests`."
+Synix runs scheduled background tasks to "digest" your knowledge. **To preserve system performance and battery life, these are executed as low-priority batch jobs during system idle time or scheduled overnight windows, never continuously.**
+* **"Welcome Back" Briefing:** When you re-visit the app, Synix will greet you with an optional panel of insights it computed during its last batch run.
+* **Proactive Knowledge Curation:** Synix will run scheduled nightly/weekly scans across your `Vaults` to find conflicting information, outdated notes, or duplicates, dropping a curated cleanup report into your Notification center.
 
 ### 5. Core Technology Principles
 
@@ -663,7 +659,7 @@ Synix operates as an autonomous agentic framework. Rather than a hardcoded chatb
 Link to the Excel sheet for the matrix below: https://docs.google.com/spreadsheets/d/11KdeNipR_5kR_PhKloUdqhbxHgjcqeJpMBLUkXJHEts/edit?usp=sharing
 
 ### Generative Brains Models
-| Model Category | Core Capability & Behavior | Underlying Technique / Architecture | Sample Examples | Best Use Case in Synapse |
+| Model Category | Core Capability & Behavior | Underlying Technique / Architecture | General Sample Examples | Best Use Case in Synapse |
 | --- | --- | --- | --- | --- |
 | Type 1: Ultra-Lightweight SLMs | < 3B Parameters. Extremely fast, runs on edge/CPU. Low reasoning, high hallucination risk if context is long. | Sparse Attention, Highly Quantized Transformers (GGUF/INT4) | Qwen 2.5 (0.5B/1.5B), Llama 3.2 (1B), Gemma 2 (2B) | Fast conversational filler, basic intent routing, offline mobile fallback. |
 | Type 2: Function-Calling SLMs | 1B - 7B Parameters. Hyper-specialized. Terrible at chatting, but perfect at outputting exact JSON tool commands. | Supervised Fine-Tuning (SFT) specifically on API documentations. | Gorilla, NexusRaven-V2, Hermes 3 | Deciding which tool to use (e.g., parsing a user query into a Calendar JSON). |
@@ -672,17 +668,17 @@ Link to the Excel sheet for the matrix below: https://docs.google.com/spreadshee
 | Type 5: Vision-Language Models (VLMs) | Can "see" an image and reason about it in natural language. | Multimodal Transformers (Image Patches + Text Tokens) | LLaVA, Qwen-VL, GPT-4o Vision | Summarizing screenshots of charts, understanding complex whiteboard diagrams. |
 
 ### The Bridge Models
-| Model Category | Core Capability & Behavior | Underlying Technique / Architecture | Sample Examples | Best Use Case in Synapse |
+| Model Category | Core Capability & Behavior | Underlying Technique / Architecture | General Sample Examples | Best Use Case in Synapse |
 | --- | --- | --- | --- | --- |
 | Embedding Models (Dense) | Converts text/images into high-dimensional vectors. Captures semantic meaning rather than exact words. | Contrastive Learning, Bi-Encoders | text-embedding-3-small, nomic-embed-text | Powering the "Related Notes" panel and initial vector database semantic search. |
 | Re-Rankers (Cross-Encoders) | Takes the top 20 results from vector search and re-scores them against the exact prompt with extreme accuracy. | Cross-Attention (Query and Document are processed together) | bge-reranker-v2-m3, Cohere Rerank | Filtering out bad search results before sending them to the LLM to save tokens. |
 | Lexical Search (Sparse) | The traditional "keyword" search. Blazing fast, zero AI compute required. | BM25, TF-IDF (Mathematical frequency algorithms) | Elasticsearch, PostgreSQL Full-Text Search | Finding exact IDs, names, or specific error codes where semantic search fails. |
 
 ### low Latency Models
-| Model Category | Core Capability & Behavior | Underlying Technique / Architecture | Sample Examples | Best Use Case in Synapse |
+| Model Category | Core Capability & Behavior | Underlying Technique / Architecture | General Sample Examples | Best Use Case in Synapse |
 | --- | --- | --- | --- | --- |
 | Object Detection | Draws bounding boxes around objects in real-time video feeds at high frame rates (60+ FPS). | Convolutional Neural Networks (CNNs), YOLO architecture | YOLOv10, MobileNet SSD | Robot navigation, avoiding obstacles, detecting if the user is in the room. |
-| Pose Estimation | Detects human joints (shoulders, knees, elbows) to map body movement mathematically. | Heatmap Regression, CNNs | MediaPipe, OpenPose, YOLO-Pose | Tracking the user's physical form during calisthenics (squats/push-ups) for Health Stats. |
+| Pose Estimation | Detects human joints (shoulders, knees, elbows) to map body movement mathematically. | Heatmap Regression, CNNs | MediaPipe, OpenPose, YOLO-Pose | Tracking the user's physical form. |
 | Optical Character Recognition (OCR) | Extracts raw, unstructured text from images instantly. | CRNN (Convolutional Recurrent Neural Network) | PaddleOCR, Tesseract, Apple Vision Framework | Extracting text from Quick Capture photos without paying for expensive VLM tokens. |
 | Speech-to-Text (ASR) | Converts raw audio waveforms into highly accurate text transcripts. | Encoder-Decoder Transformers | Whisper.cpp, Canary, Deepgram | Auto-transcribing Quick Capture voice memos instantly on local hardware. |
 | Speaker Diarization | Identifies who is speaking in an audio file (Speaker A, Speaker B). | Clustering embeddings of audio segments | Pyannote.audio | Separating a recorded meeting into individual speaker notes before summarizing. |
