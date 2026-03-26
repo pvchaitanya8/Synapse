@@ -390,36 +390,49 @@ The system strictly adheres to the user's concentration requirements and data se
 ---
 
 ## Feature: Settings
-This scope defines the `Settings` module, which is the centralized hub for configuring your account, managing data, customizing the application, and controlling all integrations.
+This scope defines the `Settings` module, which is the centralized hub for configuring your account, managing data, customizing the application, ensuring accessibility, and controlling all integrations.
 
-#### 1. Core Principle: Full User Control
+### 1. Core Principle: Full User Control & Transparency
+The Settings module provides a single, organized location for the user to manage every aspect of their Synapse experience. It is built on the principle of absolute transparency, giving users granular control over their data, their privacy, and exactly how the application looks, sounds, and functions. 
 
-The Settings module provides a single, organized location for the user to manage every aspect of their Synapse experience, from appearance to data privacy and hardware connections.
+### 2. Key Setting Categories
 
-#### 2. Key Setting Categories
+The Settings module will be organized into the following distinct sections:
 
-The Settings module will be organized into several key sections:
+* **Account & Security**
+    * Manage your user profile and Google Authentication connection.
+    * **App Lock Configuration:** Manage your Master PIN/Password and auto-lock timeout durations.
+    * **Log Out:** Securely terminate the active session.
+    * **Danger Zone (Delete Account):** A highly secure, PIN-protected flow to permanently delete your Synapse account. This triggers a strict "Right to be Forgotten" protocol, instantly wiping all cloud-synced database records and cloud-hosted file attachments. *(Note: The UI will explicitly warn users that encrypted `Local Vaults` must still be manually deleted from their physical hard drive).*
 
-* **Account**
-    * Manage your user profile.
-    * Manage your Google Authentication connection.
-    * **Option to log out**.
 * **Appearance**
-    * **Option to change the app's accent color**.
-    * Toggle between Light, Dark, and System theme.
+    * Toggle between Light, Dark, and System themes.
+    * Option to change the application's primary accent color.
+
+* **Accessibility**
+    * **Visual:** Toggles for High-Contrast mode and dynamic text sizing for better readability.
+    * **Motion:** A "Reduce Motion" toggle to disable UI animations (this will automatically inherit OS-level preferences by default).
+    * **Navigation:** A global keyboard shortcut cheatsheet and explicit support for screen reader compatibility (ARIA optimizations).
+    * **Audio Controls:** Dedicated volume sliders and toggles for `Resonating Tones` and dynamic UI soundscapes.
+
 * **Notifications**
     * A dedicated panel for **Notification Preferences**.
-    * Provides granular control to decide exactly which events (from `Quests`, `Calendar`, `Synix`, etc.) trigger an alert and how (in-app, push, or off).
-* **Data, Sync & Privacy**
-    * Manage cloud synchronization status (for `Quests`, `Calendar`, `Quick Capture`).
-    * Manage "Local Vaults" (Desktop only; e.g., set file path, re-index for AI).
-    * **Option to export all of your user data** (both cloud-synced and local).
-    * Manage **Privacy Settings**, such as setting the default for the "Exclude from AI" 🔒 toggle on new notes.
+    * Provides granular control to decide exactly which events (from `Quests`, `Calendar`, `Synix`, etc.) trigger an alert and how (in-app, push, or completely silent).
 
-#### 3. Platform Availability
+* **Data, Sync, Backup & Privacy**
+    * **Sync Status:** Monitor and manage the real-time cloud synchronization status for `Quests`, `Calendar`, and `Quick Capture`.
+    * **Local Vaults (Desktop Only):** Manage your local directory paths and trigger manual re-indexing for the local AI engine.
+    * **Backup, Export & Recovery:** Options to export your entire workspace (cloud-synced and local data) into portable, non-proprietary formats (e.g., Markdown bundles, JSON, CSV) to guarantee data portability and provide manual recovery fallbacks.
+    * **Privacy Defaults:** Set your default security posture, such as forcing the "Exclude from AI" 🔒 toggle to be ON by default for all newly created pages.
 
-* **Desktop App:** **Full Access**.
-* **Mobile App:** **Partial Access**. Will include essential settings like Notifications, Account, and data sync, but will omit desktop-only settings like `Local Vaults` configuration.
+* **Open Cortex (AI Hub)**
+    * Configure your active AI Engines (Local Inference, Cloud APIs, etc.).
+    * Run the "Test My LLMs" diagnostic benchmark.
+
+### 3. Platform Availability
+
+* **Desktop App:** **Full Access**. 
+* **Mobile App:** **Partial Access**. Will include essential settings like Notifications, Account Management, and Data Sync, but will omit desktop-only hardware settings like `Local Vaults` configuration and Local AI port mapping.
 
 ---
 
@@ -527,17 +540,19 @@ Introducing external Cloud APIs to highly secure `Local Vaults`  introduces nece
 ---
 
 ## Feature: User Management & Synchronization
-This scope defines the foundational backend service responsible for user identity, authentication, and the seamless synchronization of **specific, cloud-enabled** modules.
+This scope defines the foundational backend service responsible for user identity, authentication, the initialization of new workspaces, and the seamless synchronization of **specific, cloud-enabled** modules.
 
 #### 1. Core Principle: A Single, Secure, & Seamless Identity
 
-The primary goal is to create a single, secure user account that makes your **actionable data** (`Quests`, `Calendar`, `Quick Capture`) available on all your devices, with an "offline-first" architecture to ensure the app is always functional.
+The primary goal is to create a single, secure user account that makes your **actionable data** (`Quests`, `Calendar`, `Quick Capture`) available on all your devices, with an "offline-first" architecture to ensure the app is always functional. It serves as the gateway to the user's connected mind, guiding them from an uninitialized state to a fully secure, personalized workspace.
 
 #### 2. Core Functionality
 
-* **Authentication:**
+* **Authentication & Workspace Initialization:**
     * **Primary Method:** **Google Authentication** will be the method for user sign-up and login.
     * **Session Management:** Securely manage user sessions across the Desktop and Mobile apps via OAuth2 JWT tokens.
+    * **First-Time Onboarding:** New users will be routed through a personalized onboarding flow, presenting questions to understand their specific thesis goals, timelines, and fields of study.
+    * **Security Setup:** To establish the App-Level Lock, new users must formulate a mandatory Custom Master PIN or Password immediately following Google Authentication.
 * **Synchronization Service:**
     * **Backend-For-Frontend (BFF) Architecture:** This is a core requirement. The **Desktop App** operates strictly offline-first (saving locally to SQLite and syncing in the background). The **Mobile App** operates strictly as a "Thin Client" (online-only, reading/writing directly to the Cloud REST API without a local database).
     * **Real-time Cloud Sync:** A central cloud backend that ensures changes made on one device are reflected on all other devices near-instantly.
@@ -574,7 +589,47 @@ To guarantee that data remains unreadable if a bad actor attempts to open your l
 ### 4. Integration into Existing Modules
 * **Settings Module:** This feature will live inside the existing `Data, Sync & Privacy` section, providing a dedicated panel for users to toggle App Lock, choose their authentication method, and set timeout durations.
 
-# Other Features
+### Feature: Operating Modes
+This scope defines the global performance states of the Synapse application. To accommodate different hardware capabilities and battery requirements, the application operates in two distinct modes.
+
+**1. Full Mode (Default)**
+* **Description:** The complete, intelligent Synapse experience. 
+* **Capabilities:** All system features are active. `Synix` runs background knowledge digestion, proactive UI panels (like related notes) are visible, and the application utilizes the configured AI Engine (Local or Cloud) to its full extent.
+
+**2. Minimal Mode (Generic Workspace)**
+* **Description:** A lightweight, highly performant, and battery-saving state. 
+* **Capabilities:** Acts as a global "Kill Switch" for all Artificial Intelligence. 
+    * All AI features across every module (`Vaults`, `Quests`, `Quick Capture`, `Calendar`) are completely disabled. 
+    * Local AI sidecars (e.g., Ollama) are suspended to free up CPU/VRAM.
+    * Synapse operates strictly as a traditional, fast, and manual note-taking and task-management application. 
+
+## Feature: User Onboarding & Offboarding Flows
+
+### How to Onboard a New User
+
+When a new user launches Synapse, the system will execute the following step-by-step onboarding protocol to transition them from an uninitialized state to a fully secure, personalized workspace:
+
+1.  **Authentication Handshake:** The user authenticates via the Google OAuth2 flow. The API backend verifies the credentials, creates a new entry in the PostgreSQL `User` table, and issues the initial OAuth2 JWT tokens.
+2.  **Terms & Privacy Consent (New):** The user is presented with the application's End User License Agreement (EULA) and Privacy Policy. They must explicitly accept these policies, acknowledging the hybrid nature of their data (cloud-synced actionable data vs. local-only Vaults).
+3.  **The "Getting to Know You" Flow:** The app presents a tailored questionnaire to capture metadata regarding their academic journey (e.g., thesis topic, primary academic field, target defense date).
+4.  **AI Engine Configuration & Consent (New):** The user is introduced to the `Open Cortex` AI hub. They are given the choice to configure their intelligence engine (Cloud API or Local Inference). **Crucially, an explicit "Opt-Out" path is provided. If the user does not want to use AI, they can select "Disable AI," which will permanently set their workspace to `Minimal Mode`**. In this mode, Synapse operates strictly as a traditional, highly performant manual workspace with all AI features globally disabled.
+5.  **Local Cryptographic Setup:** The user formulates their mandatory Custom Master PIN or Password. This generates the local runtime decryption keys required to unlock SQLCipher and local file encryption.
+6.  **Workspace Provisioning:** The backend utilizes the gathered user data to initialize the ecosystem. It automatically generates a default "Welcome to Synapse" `Page` or `Canvas` user guide, placing it securely inside the user's `Cloud Vault`.
+
+---
+
+### How to Handle the Exit of an Existing User (Account Deletion)
+
+The account deletion process is designed to be secure, empathetic, and strictly adhere to privacy standards (the "Right to be Forgotten"):
+
+1.  **The Trigger:** The user navigates to the `Settings` module and clicks the "Danger Zone (Delete Account)" interface.
+2.  **Data Export Prompt (Safety Net):** Before proceeding, the UI strongly recommends that the user utilizes the built-in "Backup, Export & Recovery" tools and agreeing to the terms. This ensures they can export their thesis drafts and `Vault` contents into portable formats (like Markdown) before the destructive action occurs.
+3.  **Cryptographic Verification:** Because this is a destructive action, it triggers a highly secure, PIN-protected authentication flow. The user must correctly enter their Master PIN/Password to proceed.
+4.  **Exit Survey & Emotional UX (New):** The UI transitions to a brief exit screen featuring a subtle, empathetic "sad face" animation. The user is presented with an optional, multiple-choice survey asking for their primary reason for leaving (e.g., "Graduated/Finished Thesis," "Too Complex," "Prefer another tool"). 
+5.  **Cloud Wipe (The "Right to be Forgotten"):** Upon final confirmation, the Synapse backend executes a hard delete. It instantly wipes all cloud-synced database records in PostgreSQL (e.g., `Quests`, `Calendar`, `Quick Capture`) and permanently deletes any cloud-hosted file attachments from the object storage.
+6.  **The Local Data Warning:** Because `Local Vaults` are strictly governed by offline, zero-access encryption, the cloud server cannot physically wipe the user's host machine. The final UI state must prominently display an explicit warning informing the user that their encrypted `Local Vaults` (SQLite databases and local files) must be manually deleted from their physical hard drive to complete the process.
+
+## Other Features
 * Option to disable AI features in every module.
 * Also option to disable AI features for specific vaults, pages, or collections.
 
