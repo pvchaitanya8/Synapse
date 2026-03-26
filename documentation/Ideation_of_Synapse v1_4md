@@ -52,6 +52,7 @@ These are the main app views for managing your tasks:
 * **My Day:** The focus list for today. It will show tasks due today and tasks you manually add to it.
 * **Priority view:** A view of all tasks marked with high priority.
 * **Default Collection (Inbox):** This list holds all tasks that have been collected (e.g., via Smart Trigger) but are **not yet mapped to a specific collection**. This serves as the triaging area.
+* **Habits Tracker:** A dedicated module for defining habits and tracking streaks.
 
 ### 5. AI-Powered Enhancements
 
@@ -60,7 +61,7 @@ The Quests module will be enhanced with intelligence:
 * **Natural Language Processing (NLP) Capture:** Use a "Quick Add" feature to type `Submit Q3 report by 5pm tomorrow !important`, and have the AI parse and set all properties automatically.
 * **Proactive Planning:** The "My Day" view will feature the AI Assistant suggesting which tasks to add to your day based on deadlines and your recent activity.
 * **Action Item Extraction:** An optional AI function to scan a notes page and present a list of suggested tasks to be created.
-* **Habits Tracker:** A dedicated module for defining habits and tracking streaks.
+* **Cheering Section:** Displays short, gamified micro-messages (e.g., “XP +10”, “Streak secured”) when a habit is completed. Powered by a small local embedding model like all-MiniLM-L6-v2, running entirely on CPU for fast, offline, and privacy-safe feedback. Falls back to simple random selection if embeddings are unavailable.
 
 ### 6. Platform Availability
 
@@ -561,18 +562,18 @@ This scope defines the security protocols for device-level application access an
 ### 1. Core Principle: Zero-Access Outside the App
 Synapse must enforce a strict physical security boundary. The application UI must be gated by local authentication, and any data residing on the local file system must be cryptographically locked when accessed outside the Synapse application environment.
 
-### 2. App-Level Lock (Biometric & PIN)
-Synapse will require local device authentication to open, resume, or maximize the application, ensuring that an unlocked device does not mean unlocked data.
+### 2. App-Level Lock (Custom PIN & Password)
+Synapse requires local authentication to access the application UI and decrypt local data. An unlocked host device does not mean unlocked Synapse data.
 * **Authentication Methods:**
-    * **Mobile App (React Native):** Utilizes native device biometrics (FaceID/TouchID) or the device screen lock PIN. 
-    * **Desktop App (Tauri):** Utilizes OS-level biometrics (Windows Hello, macOS Touch ID) or a custom Master PIN.
-* **Auto-Lock Triggers:** Users can configure an auto-lock timeout period in `Settings` (e.g., Immediately, 1 minute, 15 minutes) for when the app is minimized, put to sleep, or loses focus.
+    * **Desktop & Mobile App:** Utilizes a user-defined Custom Master PIN or Password. 
+* **Recovery Flow (Gmail OTP):** If a user forgets their Master PIN/Password, they can trigger a "Reset PIN" flow. Synapse will send a secure One-Time Password (OTP) to the user's registered Google Authentication Gmail address. Verifying this OTP allows the user to set a new Master PIN.
+* **Auto-Lock Triggers:** The application will **instantly and automatically lock when the app is closed**. Users can additionally configure an auto-lock timeout period in `Settings` (e.g., Immediately, 1 minute, 15 minutes) for when the app is minimized, put to sleep, or loses focus.
 
 ### 3. Absolute Local File Encryption (At-Rest)
-To guarantee that data remains unreadable if a bad actor attempts to open your local files using external tools (like a text editor, DB browser, or file explorer):
-* **Encrypted SQLite Database (Desktop):** The local offline database powering the Desktop App will utilize **SQLCipher** (AES-256 encryption). This renders the raw database file completely unreadable without the runtime decryption key.
-* **Encrypted File Attachments:** Any file attachments or media saved to a private `Local Vault` will be encrypted on the disk. 
-* **Secure Key Storage:** The cryptographic keys required to decrypt the SQLite database and local files will be securely stored in the host operating system's native secure enclave (e.g., Windows Credential Manager, macOS Keychain, Android Keystore). These keys are only released to the Synapse app upon successful "App Lock" authentication.
+To guarantee that data remains unreadable if a bad actor attempts to open your local files using external tools:
+* **Encrypted SQLite Database:** The local offline database utilizes **SQLCipher** (AES-256 encryption). This renders the raw database file completely unreadable without the runtime decryption key.
+* **Encrypted File Attachments:** Any file attachments saved to a private `Local Vault` will be encrypted on the disk.
+* **Key Lifecycle & Memory Purging:** The cryptographic key required to decrypt the database and files is generated/unlocked via the user's Master PIN. **Crucially, the moment the app is closed or the Auto-Lock is triggered, this runtime decryption key is immediately purged from the system's active memory.** The data returns to an absolute "At-Rest" encrypted state until the PIN is entered again.
 
 ### 4. Integration into Existing Modules
 * **Settings Module:** This feature will live inside the existing `Data, Sync & Privacy` section, providing a dedicated panel for users to toggle App Lock, choose their authentication method, and set timeout durations.
