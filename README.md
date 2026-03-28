@@ -14,5 +14,20 @@ The AI isn’t just a feature, it’s the intelligent fabric that weaves all you
 
 ---
 
-## 📝 License
-This project is licensed under the **Apache License, Version 2.0**.
+## ⚖️ License & Usage (PolyForm Noncommercial)
+
+Synapse is built with transparency in mind, but it is **not** standard Open Source software. We use the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). 
+
+Our philosophy is simple: we want developers to learn from our code, audit it, and use it for personal projects, but we aggressively protect our business from commercial cloning.
+
+**✅ You CAN:**
+* Read, download, and modify the source code.
+* Run Synapse locally for personal, hobby, or educational purposes.
+* Use it within academic research, non-profits organizations.
+
+**❌ You CANNOT:**
+* Use Synapse (or modified versions of it) to generate revenue.
+* Offer Synapse as a hosted commercial service (SaaS) or integrate it into a paid product.
+* Use it internally to power a for-profit commercial business without a separate enterprise agreement.
+
+If you are interested in a commercial or enterprise license, please reach out at venkatachaitanya373@gmail.com.

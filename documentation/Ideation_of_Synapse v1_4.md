@@ -1,3 +1,8 @@
+Copyright (c) 2025 Pennada Venkata Chaitanya
+This software is licensed under the PolyForm Noncommercial License 1.0.0.
+You may not use this file for commercial purposes. 
+See the LICENSE file in the project root for full terms.
+
 # Project: Synapse
 > From Scattered Notes to Connected Mind
 
