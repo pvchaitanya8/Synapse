@@ -710,9 +710,6 @@ Synix operates as an autonomous agentic framework. Rather than a hardcoded chatb
 * **Guardrails & Privacy:**
     * **Guardrails Rules & Agent:** Ensures AI outputs remain safe, deterministic, and strictly within the user's defined privacy settings (respecting the "Exclude from AI" 🔒 toggle and the Vault consent wall).
 
-### Matrix formate of AI Approaches:
-Link to the Excel sheet for the matrix below: https://docs.google.com/spreadsheets/d/11KdeNipR_5kR_PhKloUdqhbxHgjcqeJpMBLUkXJHEts/edit?usp=sharing
-
 ### Generative Brains Models
 | Model Category | Core Capability & Behavior | Underlying Technique / Architecture | General Sample Examples | Best Use Case in Synapse |
 | --- | --- | --- | --- | --- |

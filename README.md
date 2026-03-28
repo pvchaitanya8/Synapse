@@ -10,6 +10,7 @@ The AI isn’t just a feature, it’s the intelligent fabric that weaves all you
 ## 🔗 Quick Links
 - [Figma](https://www.figma.com/team_invite/redeem/zaclAz4JqKbOlBD4FGoVGt)  
 - [Notion](https://www.notion.so/253b87d93afa804ba5c9f3e47b156f86?v=253b87d93afa8009b6a5000cc093c9c5&source=copy_link)
+- [Tabular Data Sheet](https://docs.google.com/spreadsheets/d/11KdeNipR_5kR_PhKloUdqhbxHgjcqeJpMBLUkXJHEts/edit?usp=sharing)
 
 ---
 
