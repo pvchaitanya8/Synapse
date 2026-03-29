@@ -749,7 +749,7 @@ Synix operates as an autonomous agentic framework. Rather than a hardcoded chatb
 | Calendar / Chrono | NLP Event Creation | Allows users to create calendar events by typing natural language commands to the Synix AI Agent. | Type 4: Heavyweight / Reasoning |
 | Calendar / Chrono | Proactive Task Scheduling | Scans high-priority Quests and proactively suggests booking time blocks in the Calendar or Sectograph to complete them. | Rule-based Heuristics |
 | Calendar / Chrono | Conversational Schedule Management | Enables users to ask the AI about their schedule or instruct it to move specific meetings. | Type 2: Function-Calling SLMs / Type 3: Lightweight |
-| Quick Capture | Image-to-Text (OCR) | Extracts text from captured images or photos , powered locally by PaddleOCR. | Optical Character Recognition (OCR) (PaddleOCR) |
+| Quick Capture | Image-to-Text (OCR) | Extracts text from captured images or photos, powered locally by PaddleOCR. | Optical Character Recognition (OCR) (PaddleOCR) |
 | Quick Capture | "Smart Memo" Processing | Parses transcribed voice memos to automatically create tasks, calendar events, or notes based on the spoken intent. Uses Whisper.cpp for local transcription. | Speech-to-Text (ASR) + Type 3: Lightweight |
 | Quick Capture | Text-to-Speech | Reads saved text content aloud using natural-sounding voices. | Text-to-Speech (TTS) |
 | Vaults (Data Bank) | Conversational RAG | Reads, summarizes, and analyzes content across the Vaults to answer complex user questions. | Embedding Models + Re-Rankers + Type 4: Heavyweight / Type 3 |
@@ -763,9 +763,6 @@ Synix operates as an autonomous agentic framework. Rather than a hardcoded chatb
 | Vaults (Data Bank) | Automatic Context Linking | Suggests linking newly created calendar events to relevant notes found within the Vaults. | Embedding Models + Type 3: Lightweight |
 | Synix Agent | Multi-Step Agency | Understands and executes chained, complex commands that span across multiple modules simultaneously. | Type 4: Heavyweight / Reasoning + LangGraph |
 | Synix Agent | Connection Discovery | Analyzes notes to answer deep relational questions, such as identifying conflicts between different theories or papers. | Graph Algorithms + Type 4: Heavyweight |
-| Synix Agent | "Welcome Back" Briefing | Presents a popup containing new insights, connections, or summaries found in local Vaults while the user was away from the app. | Type 3: Lightweight / Structured LLM (Batch API) |
-| Synix Agent | Proactive Knowledge Curation | Constantly scans Vaults in the background to identify conflicting information, duplicates, or outdated notes, suggesting ways to clean the database. | Graph Algorithms + Embedding Models + Type 3: Lightweight |
-| Synix Agent | The "Synix Digest" | Generates a scheduled weekly push notification summarizing the user's week based on their synced data. | Type 3: Lightweight (Summarization) |
 | Open Cortex | "Test My LLMs" Benchmark | Runs a rapid, hidden gauntlet of prompts against connected models to score them on Schema Adherence, Latency, and Context Comprehension. | Instructor (JSON Schema validation) |
 | Open Cortex | Smart Recommendations | Recommends specific workspace configurations (e.g., assigning specific tasks to specific models) based on the benchmark scorecard. | Rule-based Logic |
 | Open Cortex | MCP Server Outbound Integration | Securely exposes internal Synapse tools to external third-party AI interfaces (like Claude Desktop). | Backend Routing (FastAPI / MCP Protocol) |
