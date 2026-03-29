@@ -18,15 +18,13 @@ This scope defines the "Quests" module, which functions as the central, intellig
 The foundational concept of Quests is that tasks are not just separate items in a list. They are actionable items that live within the fabric of your notes and canvases.
 
 ### 2. Task Creation (Input Methods)
-
 Users can create tasks in two primary ways:
 * **Direct Entry:** A user can create a task directly inside the Quests module.
-* **Contextual Capture (Smart Trigger):**
-    * While in any `Page` or `canvas` (note) on the **Desktop App**, the user can type a trigger like `/[]: do research on this`.
-    * This action automatically captures the task.
-    * The app will then prompt the user for additional details (like deadline, collection, etc.).
-    * Upon confirmation, the task is added to the central Quests list and synced.
-    * Crucially, this task will retain a permanent, non-editable **"Link to Origin"**, allowing you to click it (on desktop) and instantly navigate back to the exact line in the note where it was created.
+* **Contextual Capture (Smart Trigger - Cloud Vaults Only):**
+    * While in any `Page` or `canvas` within a **Cloud Vault**, the user can type a trigger like `/[]: do research on this`.
+    * This action automatically captures the task and prompts the user for details (deadline, collection).
+    * Upon confirmation, the task is added to the central Quests list and synced. 
+    * *Crucially, this smart trigger is disabled inside Local Vaults to guarantee data privacy and prevent local data from leaking into the cloud-synced Quests database.*
 
 ### 3. Anatomy of a Quest (Task Properties)
 
@@ -126,7 +124,7 @@ scope Definition: Sectograph (Part of Chrono View). This scope defines the `Sect
 
 ### 1. Core Principle: Visualizing Your Day
 
-The Sectograph is a 12 or 24-hour visual planner that displays your day as a clock face or pie chart. It is not a separate calendar; it is a _visual projection_ of the events from your `Calendar View` and other Synapse modules onto this clock interface.
+The Sectograph is a 12 or 24-hour visual planner that displays your day as a clock face or pie chart. It is not a separate calendar. it is a _visual projection_ of the events from your `Calendar View` and other Synapse modules onto this clock interface.
 
 ### 2. Core Functionality
 
@@ -203,10 +201,11 @@ All items, regardless of type, will land in the `Quick Capture` inbox and can be
 ## Feature: Vaults
 Vaults (The Data Bank). This scope defines the `Vaults`, which are the core containers for your unified knowledge base. This is the central "brain" of Synapse, designed to capture, organize, and connect all your work, from simple notes to complex visual mind-maps.
 
-### 1. Core Principle: A Hybrid Knowledge Base
-Vaults are the primary containers for your work. To balance modern convenience with absolute privacy, Synapse strictly separates Vaults into two distinct pipelines:
-* **Cloud Vaults:** Cloud-synced folders. Data is encrypted in transit and at rest in the cloud database. These are ideal for general notes, reading lists, and cross-device access.
-* **Local Vaults:** Private, offline-only folders. Data is encrypted locally on the device's hard drive and is explicitly **invisible** to the cloud sync service. These are designed for highly sensitive, proprietary thesis data.
+### 1. Core Principle: The Absolute Privacy Boundary
+Vaults are the primary containers for your work. To solve the complex intersection of AI and absolute privacy, Synapse strictly enforces a functional boundary between its two Vault types:
+* **Cloud Vaults (The Connected Mind):** End-to-end synced folders. These are fully integrated with the Synix AI Agent, Quests, Calendar, and Quick Capture. Data is encrypted in transit and at rest in the cloud database.
+* **Local Vaults (The Air-Gapped Safe):** 100% offline, encrypted exclusively on the device's hard drive. To guarantee complete privacy, **all cloud-enabled features are strictly disabled inside a Local Vault.** This means no Synix AI access, no `/[]` Quest triggers, no Calendar linking, and no Cloud sync. When a user opens a Local Vault, they are explicitly informed that they are in a completely private, offline editing environment.
+
 
 ### 2. Content Types (Entities)
 
@@ -237,10 +236,11 @@ These are the powerful features that make Vaults more than just folders.
     * **Offline First:** Full offline access is built-in. All changes are saved locally and synced seamlessly when you're back online.
 
 ### 5. AI & Module Integrations
+**CRITICAL RULE: All integrations listed below (Synix AI, Quests, Calendar) apply EXCLUSIVELY to Cloud Vaults. Local Vaults do not participate in these integrations.**
 
 This section defines how the `Vaults` module interoperates with the `Synapse AI Agent` and other modules to create an intelligent, automated workspace.
 
-#### A. Synapse AI Agent Integration
+#### A. Synapse AI Agent Integration (Cloud Vaults Only)
 This defines the AI's core abilities when interacting with `Vault` content.
 
 * **Deterministic Conversational RAG:** The AI can read, summarize, and analyze all content within your Vaults to answer your questions. **To maintain academic rigor, the AI is strictly prompted to prioritize deterministic retrieval (extracting direct quotes and facts) over generative summarization.**
@@ -273,7 +273,7 @@ This connects your knowledge directly to your time.
 ### 6. Platform Availability
 * **Desktop App:** **Full CRUD** (Create, Read, Update, Delete) for both Cloud Vaults and Local Vaults. The desktop is the only platform capable of creating or accessing Local Vaults.
 * **Mobile App:** **Full Access** for Cloud Vaults only. The mobile app has zero access to Local Vaults by design.
-* **AI Agent:** The AI has read/write access to Vaults, restricted by its operating mode (Cloud AI processes Cloud Vaults; Local AI processes Local Vaults).
+* **AI Agent:** The AI has read/write access EXCLUSIVELY to Cloud Vaults. Local Vaults are completely air-gapped from the AI Agent.
 
 
 ---
@@ -335,15 +335,15 @@ Alerts are automatically categorized into four distinct levels to determine thei
 
 * **Priority 1: Critical (Interrupt)**
     * **Triggers:** Critical calendar conflicts, security alerts (App Lock failures), or high-urgency `Synix` insights.
-    * **Behavior:** Overrides Do-Not-Disturb (DND) settings; persists on-screen until explicitly acknowledged.
+    * **Behavior:** Overrides Do-Not-Disturb (DND) settings. persists on-screen until explicitly acknowledged.
     * **Audio/Haptic:** **Signal** tone paired with a continuous, sharp haptic pulse.
 * **Priority 2: Actionable (Standard)**
     * **Triggers:** Reminders for tasks in `Quests` with immediate deadlines or upcoming `Calendar View` events.
-    * **Behavior:** Delivers via Push Notification on mobile and In-App toast on desktop; respects active DND states.
+    * **Behavior:** Delivers via Push Notification on mobile and In-App toast on desktop. respects active DND states.
     * **Audio/Haptic:** User's universally selected **Resonating Tone** (e.g., Melodic, Stringed) with a standard haptic rhythm.
 * **Priority 3: Contextual (Passive)**
     * **Triggers:** `Synix` suggestions for tagging, filing, or "Knowledge Graph" connection discoveries.
-    * **Behavior:** Surfaces silently in the In-App Notification Center. Does not trigger immediate push alerts; batched into Scheduled Digests.
+    * **Behavior:** Surfaces silently in the In-App Notification Center. Does not trigger immediate push alerts. batched into Scheduled Digests.
     * **Audio/Haptic:** Silent (or utilizes a subtle visual "breathing" indicator on the desktop tray).
 * **Priority 4: Silent (Invisible)**
     * **Triggers:** Background updates, Cloud Sync completions, or automatic Version History snapshots.
@@ -443,9 +443,7 @@ The Settings module will be organized into the following distinct sections:
 ## Feature: Synix Agent
 This scope defines **Synix**, the autonomous, conversational partner that functions as the central operating system for the entire Synapse ecosystem. It is designed to be the J.A.R.V.I.S. for your work, not only by executing commands but by proactively *traversing*, *digesting*, and *acting on* your knowledge.
 
-It operates on a **Hybrid AI Model**:
-* **Local AI (Desktop):** Has full access to local `Vaults` for deep RAG, analysis, and knowledge surfacing.
-* **Cloud AI (All Platforms):** Has access to cloud-synced modules (`Quests`, `Calendar`, `Quick Capture`) to act as a convenience layer.
+It operates on a **Unified AI Interface:** All AI operations are orchestrated through a single framework. By default, intelligence is routed to the cloud. Users can override this to route processing to a local LLM endpoint (e.g., Ollama), but the interface remains unified and applies strictly to Cloud Vaults and actionable data.
 
 ### 1. Core Principle: The Autonomous Conversational OS
 
@@ -472,13 +470,16 @@ This is how Synix "traverses" the app to "do what you say".
     * **NLP Management:** "Schedule 'Thesis Defense Review' for Friday at 2 pm with Dr. Smith".
 
 ### 4. The Proactive Intelligence Layer (Event-Driven Actions)
-In Version 1, Synix is strictly **event-driven** rather than continuously polling in the background. This ensures zero battery drain and eliminates runaway API costs. Synix only works when you give it data to process.
+In Version 1, Synix is strictly **event-driven** rather than continuously polling in the background. Synix only works when you give it data to process.
 
-* **"Smart Memo" Processing (Cloud-Enabled):** When you save a `Quick Capture` voice memo, Synix instantly parses the *intent* and automatically creates the relevant `Quests`, `Calendar` events, and `Vault` pages.
-* **Automated Organization (Desktop-Only):** When you save a new `Page`, Synix *instantly* analyzes the content to suggest the correct `Folder` and `Tags` via a passive UI hint.
-* **Proactive Connection Surfacing:** As you actively type in a `Page`, Synix utilizes local vector search to populate a "Related Notes" side-panel, surfacing semantic matches instantly.
+* **"Smart Memo" Processing:** When you save a voice memo, Synix instantly parses the intent and creates tasks/notes.
+* **Automated Organization:** When you save a new `Page`, Synix analyzes the content to suggest Folders and Tags.
+* **Proactive Connection Surfacing:** As you type, Synix populates a "Related Notes" side-panel.
 
-*(Note: Continuous background tasks like Weekly Digests and automated Vault deduplication are slated for Version 2. The v1 database schema utilizes strict `created_at` / `updated_at` timestamps and `is_digested` flags to ensure these features can be seamlessly activated in the future.)*
+**Write Operation UI (Severity Indicators):**
+To keep the user in control without causing "popup fatigue," whenever the Synix Agent performs a write or update operation on your data, it uses a severity-based UI:
+* **Passive Writes:** (e.g., auto-tagging, surfacing a link). Surfaces as a subtle, non-blocking toast notification (e.g., *"✨ Synix added 3 tags"*).
+* **Active/Destructive Writes:** (e.g., modifying Calendar events, massive text rewrites, deleting data). Surfaces as an active popup requiring explicit "Approve/Reject" user consent before the database is modified.
 
 ### 5. Core Technology Principles
 
@@ -499,7 +500,7 @@ This scope defines the `AI Engine Hub` and `Open Integrations` module. Rather th
 ### 1. Core Principle: The Extensible AI Framework
 
 `Synix` provides the "brain structure"
-the prompts, RAG pipelines, conversational memory, and database access tools—but the user selects the "engine" (the LLM) that processes the data. This guarantees ultimate flexibility, future-proofing, and absolute privacy control over your connected mind.
+the prompts, RAG pipelines, conversational memory, and database access tools, but the user selects the "engine" (the LLM) that processes the data. This guarantees ultimate flexibility, future-proofing, and absolute privacy control over your connected mind.
 
 ### 2. The AI Engine Hub (Connection Endpoints)
 
@@ -529,12 +530,11 @@ To further eliminate vendor lock-in, the Synapse Desktop App runs a local Model 
 * **Decryption Bridge:** The MCP server securely bridges the gap between Synapse's encrypted `Local Vaults`  and the external agent, handling SQLCipher decryption  in-memory via the user's active session keys.
 
 ### 5. Privacy Boundary Management
+Because Synapse enforces a strict separation between connected and air-gapped environments, the system manages privacy through definitive UI state changes:
 
-Introducing external Cloud APIs to highly secure `Local Vaults`  introduces necessary friction. Synapse manages this through visual UI indicators and explicit consent mechanisms:
-
-* **Dynamic Visual Indicators:** The `Synix` UI icon dynamically changes state based on the active engine. A distinct color or badge clearly signals whether the system is operating on "100% Local Inference" or if a "Cloud API" is active.
-* **The Vault Consent Wall:** If a user is operating on a Cloud API and asks `Synix` to analyze a private `Local Vault`, `Synix` will halt the execution and display a standard confirmation toast warning that the action requires sending encrypted local data to a third-party server.
-* **MCP Auto-Suspend:** If the Synapse `App Lock` triggers  due to inactivity or screen sleep, the local MCP server instantly suspends all connections, preventing external apps from polling data while the user is away.
+* **Dynamic Visual Indicators:** The `Synix` UI icon dynamically changes state based on the active engine (Cloud API vs. Local Inference).
+* **The Air-Gap Enforcer (Local Vaults):** If a user opens a `Local Vault`, the Synapse UI actively shifts states. The `Synix` chat panel grays out or minimizes, and an explicit banner is displayed: *"🔒 You are in a Local Vault. To guarantee your privacy, the Synix AI Agent and all cloud integrations are currently disabled."*
+* **MCP Auto-Suspend:** If the Synapse `App Lock` triggers due to inactivity or screen sleep, the local MCP server instantly suspends all connections, preventing external apps from polling data while the user is away.
 ---
 
 ## Feature: User Management & Synchronization
@@ -556,8 +556,7 @@ The primary goal is to create a single, secure user account that makes your **ac
     * **Real-time Cloud Sync:** A central cloud backend that ensures changes made on one device are reflected on all other devices near-instantly.
     * **Cloud Security:** All synced user data utilizes industry-standard Encryption in Transit (HTTPS/TLS) and Encryption at Rest (via the PostgreSQL provider) to ensure privacy while allowing the Cloud AI Agent to securely process tasks and calendar events.
 * **Data & Vault Management:**
-    * **Privacy by Design:** The sync service is **explicitly forbidden** from accessing, reading, or syncing the user's `Vaults`. `Vaults` are 100% local-only.
-    * **Module Sync:** This service is responsible for syncing **only** the following shared modules: `Quests`, `Calendar View`, `Quick Capture`, and `Notifications`.
+    * **Privacy by Design:** The sync service securely synchronizes `Cloud Vaults` alongside your actionable modules. However, it is explicitly forbidden from accessing or reading `Local Vaults`, which remain 100% offline and securely encrypted on the host device.
 
 #### 3. Platform Availability
 
