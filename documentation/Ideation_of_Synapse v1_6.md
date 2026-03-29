@@ -111,7 +111,7 @@ Scope Definition: Sectograph (Part of Chrono View). This scope defines the `Sect
 The Sectograph is a 12 or 24-hour visual planner that displays your day as a clock face or pie chart. It is not a separate calendar; it is a _visual projection_ of the events from your `Calendar View` and other Synapse modules onto this clock interface.
 
 ### 2. Core Functionality
-- **Event Visualization:** All events from your `Calendar View` (which syncs with Google Calendar) are automatically displayed as colored arcs or sectors on the clock dial.
+- **Event Visualization:** All events from your `Calendar View` are automatically displayed as colored arcs or sectors on the clock dial.
 - **At-a-Glance Tracking:** The view clearly shows the start and end times of events, the duration of each event, and the idle time in between. It helps you intuitively understand what's next and how much time is left in your current task.
 - **Custom Views:** The user can toggle between a 12-hour and a 24-hour display.
 
@@ -199,7 +199,9 @@ Users can organize their Pages and Canvases in three ways:
     * **Advanced Filtering & Pathfinding:** A query bar to filter the graph (e.g., show only notes with a 'Thesis' tag) and find the shortest path between two ideas.
 
 * **Core System Features:**
-    * **Version History:** A Git-like history for every Page and Canvas. This includes automatic snapshots, user-created "Named Milestones" with commit-like messages, and a "diff" view to see changes.
+    * **Version History:** A Git-like history for every Page and Canvas. To prevent database bloat, version history utilizes a delta-diff storage strategy (e.g., `diff-match-patch`). 
+        * *Local Vaults:* History is stored in a `page_versions` shadow table within the local SQLite database.
+        * *Cloud Vaults:* Auto-snapshots are stored as delta diffs in PostgreSQL with a strict 90-day retention policy, while user-created "Named Milestones" store the full content and are kept indefinitely.
     * **Security & Privacy:** End-to-end encryption is standard for all data.
     * **Offline First:** Full offline access is built-in. All changes are saved locally and synced seamlessly when you're back online.
 
@@ -219,7 +221,9 @@ This defines the AI's core abilities when interacting with `Vault` content.
 #### B. Vault-Native AI (Automated Organization)
 These are proactive AI features that work in the background to manage your `Vaults` automatically. **Crucially, to protect the user's focus state, these suggestions appear as subtle, dismissible UI hints (e.g., a muted icon or a small side-panel), never as intrusive popups.**
 * **Smart-Filing & Tagging:** When you create a new `Page` (especially from `Quick Capture`), the AI will read the content and proactively suggest a `Folder` and relevant `Tags` via a passive one-click approval button.
-* **Proactive Connection Surfacing:** As you are *writing* a `Page`, the AI will have a "Related Notes" side-panel. It will asynchronously scan your entire `Vault` and surface links to other `Pages` that are semantically similar.
+* **Proactive Connection Surfacing (Hybrid Embedding Strategy):** As you write a `Page`, a "Related Notes" side-panel populates with semantically similar notes. To ensure instant, zero-latency updates without blocking the UI, this uses a hybrid architecture:
+    * *For Local Vaults:* A bundled local CPU embedding model (`all-MiniLM-L6-v2`) instantly generates the query and searches the local `ChromaDB` index.
+    * *For Cloud Vaults:* The same local CPU model generates the query vector (saving network overhead), which is then sent to the cloud `pgvector` database via a heavily debounced search query (~800ms pause in typing) to fetch cloud-wide relations.
 * **AI-Suggested Milestones:** The AI will automatically detect significant changes to a `Page` or `Canvas` and passively display a "Save as Milestone?" hint.
 
 #### C. Quests Integration
@@ -424,10 +428,9 @@ Bring Your AI into the application & Open Integrations. This scope defines the `
 
 ### 2. The AI Engine Hub (Connection Endpoints)
 Within the `Settings` module, users can configure the active intelligence powering their workspace through four distinct connection pathways:
-* **Synapse Cloud (Default):** A frictionless, out-of-the-box hosted option for users who do not want to configure their own APIs or local servers.
-* **Direct Cloud APIs:** Direct connection via API keys to frontier models (e.g., OpenAI, Anthropic, Gemini, Groq) for maximum reasoning capabilities.
+* **Direct Cloud APIs (Default):** Direct connection via user-provided API keys to frontier models (e.g., OpenAI, Anthropic, Gemini) for maximum reasoning capabilities without Synapse acting as a middleman.
 * **Local Inference (Ollama / LM Studio):** A local host port connection (e.g., `http://localhost:11434`) ensuring zero data ever leaves the user's machine.
-* **Custom / API-Compatible Endpoints:** A generic endpoint configuration supporting standard REST structures, allowing users to connect to private remote servers or bespoke enterprise solutions.
+* **Custom / API-Compatible Endpoints:** A generic endpoint configuration supporting standard REST structures. **Security Constraint (SSRF Protection):** All custom endpoint calls must originate directly from the user's desktop client (via the local `UserLLM` router). They are explicitly forbidden from being proxied by the Synapse Cloud backend to prevent Server-Side Request Forgery against internal cloud infrastructure.
 
 ### 3. "Test My LLMs" Benchmark & Auto-Configuration
 To ensure transparency and put the user in complete control of their AI ecosystem, Synapse provides a diagnostic benchmarking tool directly within the `Settings` module. 
@@ -470,6 +473,10 @@ The primary goal is to create a single, secure user account that makes your **ac
     * **Cloud Security:** All synced user data utilizes industry-standard Encryption in Transit (HTTPS/TLS) and Encryption at Rest (via the PostgreSQL provider) to ensure privacy while allowing the Cloud AI Agent to securely process tasks and calendar events.
 * **Data & Vault Management:**
     * **Privacy by Design:** The sync service securely synchronizes `Cloud Vaults` alongside your actionable modules. However, it is explicitly forbidden from accessing or reading `Local Vaults`, which remain 100% offline and securely encrypted on the host device.
+* **Conflict Resolution Strategy (Last-Write-Wins):** To handle offline edits, the Sync Engine relies strictly on a Last-Write-Wins (LWW) architecture utilizing the **client-side `updated_at` timestamp** (never the server insertion time).
+    * *Quests & Calendar:* LWW based on client timestamp.
+    * *Quick Capture:* Append-only; no conflicts possible.
+    * *Cloud Vault Pages:* LWW on full content utilizing client `updated_at`. If a conflict is detected (e.g., Desktop and Mobile edited simultaneously while offline), the newer timestamp overwrites the active page, but the older version is explicitly preserved and flagged in the `Version History` shadow table.
 
 #### 3. Platform Availability
 * **Desktop, Mobile Apps:** **Full Access**. These platforms manage the login/logout process and are the primary clients for the synchronization service.
@@ -482,12 +489,13 @@ This scope defines the security protocols for device-level application access an
 ### 1. Core Principle: Zero-Access Outside the App
 Synapse must enforce a strict physical security boundary. The application UI must be gated by local authentication, and any data residing on the local file system must be cryptographically locked when accessed outside the Synapse application environment.
 
-### 2. App-Level Lock (Argon2id Security)
-Synapse requires local authentication to access the application UI and decrypt local data. An unlocked host device does not mean unlocked Synapse data.
-* **Authentication Method:** Utilizes a user-defined Custom Master PIN (e.g., 6 digits) or Password.
-* **Cryptographic Hardening (Argon2id):** To prevent GPU brute-force attacks against the local database, the user's Master PIN is passed through an **Argon2id Key Derivation Function**. This mathematically stretches the simple PIN into a cryptographically secure 256-bit key.
-* **Auto-Lock Triggers:** The application will instantly lock when closed. Users can configure an auto-lock timeout (e.g., 1 min, 15 min) for when the app is minimized or the OS goes to sleep.
-* **Recovery Flow:** Secured via Gmail OTP. 
+### 2. App-Level Lock (Argon2id & DEK/KEK Architecture)
+Synapse requires local authentication to access the application UI and decrypt local data. To ensure that users can securely change their Master PIN without permanently losing their Vaults, the local database uses a strictly enforced two-layer key architecture:
+* **Data Encryption Key (DEK):** A random 256-bit key generated once at vault creation. This is the actual SQLCipher passphrase used to encrypt the database. The vault database file is *never* re-encrypted. The DEK is never stored in plaintext.
+* **Key Encryption Key (KEK):** Derived from the user's custom Master PIN (e.g., 6 digits) via the **Argon2id Key Derivation Function**. The KEK is used exclusively to wrap/encrypt the DEK.
+* **Storage & Reset Flow:** The system stores `{argon2_salt, argon2_params, AES-256-GCM(DEK, KEK)}` in a local `vault.meta` file. On a PIN reset, the app decrypts the DEK with the old KEK and re-encrypts it with the newly derived KEK. 
+* **Auto-Lock Triggers:** The application will instantly lock when closed. Users can configure an auto-lock timeout (e.g., 1 min, 15 min) for when the app is minimized.
+
 
 ### 3. Absolute Local File Encryption (At-Rest)
 To guarantee that data remains unreadable if a bad actor extracts your local files:
@@ -541,7 +549,9 @@ Synapse operates on a **Backend-For-Frontend (BFF) Architecture**, providing a s
 ## 2. Data & Storage Layer
 * **Cloud Database: PostgreSQL** (Source of truth for `Quests`, `Calendar`, and `Cloud Vaults`).
 * **Local Database: SQLite + SQLCipher** (Provides the offline-first storage engine. It securely stores air-gapped `Local Vaults` and acts as the local offline queue for synced actionable data).
-* **Vector Database: pgvector & ChromaDB** (Embeddings. pgvector for Cloud, ChromaDB strictly for local Desktop search).
+* **Vector Database: pgvector & ChromaDB**
+    * **pgvector:** Stores embeddings for all cloud-synced modules. Indexed asynchronously by Celery workers.
+    * **ChromaDB:** Used exclusively for local, CPU-only semantic search inside `Local Vaults`. A bundled embedding model indexes content into ChromaDB at write-time. It has zero connection to the AI orchestration layer (LangGraph) and never transmits data externally.
 * **Glue between Cloud & Local: SQLModel** (Unified ORM layer).
 * **Object Storage: Cloudflare R2 / AWS S3** (Synced file attachments).
 
@@ -556,9 +566,10 @@ Synix operates as an autonomous agentic framework orchestrated in the cloud, dyn
 * **The AI Engines (User-Defined Configuration):**
     * **Local Inference (e.g., Ollama / LM Studio):** Synapse connects to user-managed local ports (e.g., `localhost:11434`) for private processing.
     * **Direct Cloud APIs:** Support for frontier models (Gemini, Claude, GPT-4o) via user API keys.
-* **Traditional NLP & Bundled Edge Utilities:**
-    * **spaCy:** Lightweight text parsing and intent recognition to save LLM tokens.
-    * **Bundled C++ Models:** Synapse bundles `Whisper.cpp` for instant, offline voice memo transcription and `DocTR` (or PaddleOCR) for Image-to-Text extraction. This guarantees platform independence and allows for easy swapping of underlying models in future updates without relying on OS-level APIs.
+* **Bundled Edge Utilities (CPU-Only, Offline):**
+    * **spaCy:** Lightweight text parsing and intent recognition (NER) to save LLM tokens on simple tasks.
+    * **Local Embedder:** A bundled CPU model (e.g., `all-MiniLM-L6-v2`) used exclusively to populate ChromaDB and power the "Related Notes" panel.
+    * **Offline Media:** `Whisper.cpp` for instant voice memo transcription and `DocTR` for offline Image-to-Text extraction. 
 * **Guardrails & Privacy:** Ensures AI outputs remain safe and deterministic.
 
 ### Generative Brains Models
