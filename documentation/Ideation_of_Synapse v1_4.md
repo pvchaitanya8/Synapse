@@ -204,10 +204,9 @@ All items, regardless of type, will land in the `Quick Capture` inbox and can be
 Vaults (The Data Bank). This scope defines the `Vaults`, which are the core containers for your unified knowledge base. This is the central "brain" of Synapse, designed to capture, organize, and connect all your work, from simple notes to complex visual mind-maps.
 
 ### 1. Core Principle: A Hybrid Knowledge Base
-
-Vaults are the primary containers for your work, available in two types:
-* **Cloud Vaults:** Cloud-synced folders available on all platforms.
-* **Local Vaults:** Private, offline-only folders available **only on the Desktop App** for maximum privacy.
+Vaults are the primary containers for your work. To balance modern convenience with absolute privacy, Synapse strictly separates Vaults into two distinct pipelines:
+* **Cloud Vaults:** Cloud-synced folders. Data is encrypted in transit and at rest in the cloud database. These are ideal for general notes, reading lists, and cross-device access.
+* **Local Vaults:** Private, offline-only folders. Data is encrypted locally on the device's hard drive and is explicitly **invisible** to the cloud sync service. These are designed for highly sensitive, proprietary thesis data.
 
 ### 2. Content Types (Entities)
 
@@ -272,10 +271,10 @@ This connects your knowledge directly to your time.
     * **Example:** You create an event titled "Meeting with Dr. Smith." The AI will pop up: "Should I link this event to your `Page` 'Notes on Thesis Feedback'?"
 
 ### 6. Platform Availability
+* **Desktop App:** **Full CRUD** (Create, Read, Update, Delete) for both Cloud Vaults and Local Vaults. The desktop is the only platform capable of creating or accessing Local Vaults.
+* **Mobile App:** **Full Access** for Cloud Vaults only. The mobile app has zero access to Local Vaults by design.
+* **AI Agent:** The AI has read/write access to Vaults, restricted by its operating mode (Cloud AI processes Cloud Vaults; Local AI processes Local Vaults).
 
-* **Desktop App:** **Full CRUD** (Create, Read, Update, Delete). This is the "Primary Command Center" and the **only** platform that can create or access private "Local Vaults".
-* **Mobile App:** **Read-Only Access** for "Cloud Vaults".
-* **AI Agent:** The AI has full read/write access to the data in the Vaults to function.
 
 ---
 
@@ -483,9 +482,10 @@ These are *instant* reactions to your actions.
 * **Automated Organization (Desktop-Only):** When you save a new `Page`, Synix *instantly* suggests the correct `Folder` and `Tags`.
 
 #### B. Automated Knowledge Digestion (Scheduled Actions)
-Synix runs scheduled background tasks to "digest" your knowledge. **To preserve system performance and battery life, these are executed as low-priority batch jobs during system idle time or scheduled overnight windows, never continuously.**
-* **"Welcome Back" Briefing:** When you re-visit the app, Synix will greet you with an optional panel of insights it computed during its last batch run.
-* **Proactive Knowledge Curation:** Synix will run scheduled nightly/weekly scans across your `Vaults` to find conflicting information, outdated notes, or duplicates, dropping a curated cleanup report into your Notification center.
+Synix runs scheduled background tasks to "digest" your knowledge. To respect the physical boundary between cloud and local data, these tasks are split into two distinct execution environments:
+
+* **Cloud Digestion (Celery Workers):** Background workers in the cloud routinely scan your synced actionable data (`Quests`, `Calendar`, `Cloud Vaults`) to curate the weekly "Synix Digest" and push notifications.
+* **Local Digestion (On-Device Scheduler):** An internal background scheduler within the Desktop App uses your local AI (e.g., Ollama) to securely scan your `Local Vaults` for conflicting information, outdated notes, or duplicates. **Crucially, this local digestion only runs during system idle time while the Synapse App is actively UNLOCKED.** If the App Lock engages, all local background AI tasks are instantly suspended to protect the encrypted database.
 
 ### 5. Core Technology Principles
 
@@ -578,18 +578,18 @@ This scope defines the security protocols for device-level application access an
 ### 1. Core Principle: Zero-Access Outside the App
 Synapse must enforce a strict physical security boundary. The application UI must be gated by local authentication, and any data residing on the local file system must be cryptographically locked when accessed outside the Synapse application environment.
 
-### 2. App-Level Lock (Custom PIN & Password)
+### 2. App-Level Lock (Argon2id Security)
 Synapse requires local authentication to access the application UI and decrypt local data. An unlocked host device does not mean unlocked Synapse data.
-* **Authentication Methods:**
-    * **Desktop & Mobile App:** Utilizes a user-defined Custom Master PIN or Password. 
-* **Recovery Flow (Gmail OTP):** If a user forgets their Master PIN/Password, they can trigger a "Reset PIN" flow. Synapse will send a secure One-Time Password (OTP) to the user's registered Google Authentication Gmail address. Verifying this OTP allows the user to set a new Master PIN.
-* **Auto-Lock Triggers:** The application will **instantly and automatically lock when the app is closed**. Users can additionally configure an auto-lock timeout period in `Settings` (e.g., Immediately, 1 minute, 15 minutes) for when the app is minimized, put to sleep, or loses focus.
+* **Authentication Method:** Utilizes a user-defined Custom Master PIN (e.g., 6 digits) or Password.
+* **Cryptographic Hardening (Argon2id):** To prevent GPU brute-force attacks against the local database, the user's Master PIN is passed through an **Argon2id Key Derivation Function**. This mathematically stretches the simple PIN into a cryptographically secure 256-bit key.
+* **Auto-Lock Triggers:** The application will instantly lock when closed. Users can configure an auto-lock timeout (e.g., 1 min, 15 min) for when the app is minimized or the OS goes to sleep.
+* **Recovery Flow:** Secured via Gmail OTP. 
 
 ### 3. Absolute Local File Encryption (At-Rest)
-To guarantee that data remains unreadable if a bad actor attempts to open your local files using external tools:
-* **Encrypted SQLite Database:** The local offline database utilizes **SQLCipher** (AES-256 encryption). This renders the raw database file completely unreadable without the runtime decryption key.
-* **Encrypted File Attachments:** Any file attachments saved to a private `Local Vault` will be encrypted on the disk.
-* **Key Lifecycle & Memory Purging:** The cryptographic key required to decrypt the database and files is generated/unlocked via the user's Master PIN. **Crucially, the moment the app is closed or the Auto-Lock is triggered, this runtime decryption key is immediately purged from the system's active memory.** The data returns to an absolute "At-Rest" encrypted state until the PIN is entered again.
+To guarantee that data remains unreadable if a bad actor extracts your local files:
+* **Encrypted SQLite Database:** The offline database utilizes **SQLCipher** (AES-256). 
+* **Encrypted File Attachments:** Local Vault file attachments are encrypted on disk.
+* **Key Lifecycle & Memory Purging (Zero-Access):** The moment the App Lock is triggered (via timeout or app close), the runtime decryption key is **instantly purged from the system's active memory (RAM)**. The local AI background processes are also instantly suspended. The database returns to a mathematically secure "At-Rest" state until the PIN is re-entered.
 
 ### 4. Integration into Existing Modules
 * **Settings Module:** This feature will live inside the existing `Data, Sync & Privacy` section, providing a dedicated panel for users to toggle App Lock, choose their authentication method, and set timeout durations.
