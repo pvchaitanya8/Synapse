@@ -10,129 +10,151 @@ flowchart TD
     classDef orchestrator fill:#fff9c4,stroke:#fbc02d,stroke-width:2px
     classDef external fill:#eceff1,stroke:#455a64,stroke-width:2px
     classDef observe fill:#e0f2fe,stroke:#0369a1,stroke-width:2px
+    classDef notif fill:#fce4ec,stroke:#d81b60,stroke-width:2px
 
     %% ── ENTRY POINT ─────────────────────────────────────────────
     User([User]):::user
-    
+
     User -->|Uses| MobileUI
     User -->|Uses| DesktopUI
 
     %% ── IDENTITY ────────────────────────────────────────────────
     subgraph Identity [Identity Layer]
-        GoogleAuth[Google OAuth2\nJWT Management]
+        GoogleAuth[Google OAuth2<br>JWT Management]
     end
 
     %% ── MOBILE CLIENT ───────────────────────────────────────────
-    subgraph MobileClient [Mobile Client - React Native - Thin Client]
-        MobileUI[Mobile UI\nThin Client\nCloud Vaults + Quests + Calendar + Capture]
-        MobileKeychain[(Secure OS Keychain\nEncrypted JWTs)]:::security
-        MobileCache[(AsyncStorage\nOffline Action Queue\nNon-Sensitive Writes Only)]
+    subgraph MobileClient [Mobile Client - React Native]
+        MobileUI[Mobile UI<br>Thin Client - Online Only]
+        MobileKeychain[(Secure OS Keychain<br>Encrypted JWTs)]:::security
+        MobileCache[(AsyncStorage<br>Offline Action Queue)]
+        MobileNotifs[Push Handler<br>Quick Actions + Snooze]:::notif
+
         MobileUI <-->|Auth tokens| MobileKeychain
-        MobileUI <-->|Queue if offline| MobileCache
+        MobileUI <-->|Queue offline writes| MobileCache
+        MobileUI <-->|Display alerts| MobileNotifs
     end
 
     %% ── DESKTOP CLIENT ──────────────────────────────────────────
-    subgraph DesktopClient [Desktop Client - Tauri + React - Offline-First]
-        DesktopUI[Desktop UI\nFull CRUD - Cloud and Local Vaults\nMode Indicator - AI State Badge]
+    subgraph DesktopClient [Desktop Client - Tauri + React]
+        DesktopUI[Desktop UI<br>Full CRUD - Offline-First]
 
         subgraph SecurityGate [Security Gate]
-            AppLock{App Lock\nArgon2id KEK wraps DEK\nRAM Key Purge on Lock}:::security
+            AppLock{App Lock<br>Argon2id KEK wraps DEK<br>RAM Key Purge}:::security
         end
 
-        %% Air-Gapped Local Storage
-        subgraph LocalStorage [Air-Gapped Local Vaults - AES-256 SQLCipher]
-            LocalSQLite[(SQLite + SQLCipher\nLocal Vault Pages + Canvases\nVersion History Shadow Table)]
-            LocalChroma[(ChromaDB\nLocal Vault Semantic Index\nUser-Triggered Search Only - No AI)]
-            LocalFS[(Local File System\nEncrypted Vault Attachments)]
+        subgraph LocalStorage [Air-Gapped Local Vaults]
+            LocalSQLite[(SQLite + SQLCipher<br>Block-Level Version History)]
+            LocalChroma[(ChromaDB<br>Local Semantic Index)]
+            LocalFS[(Local FS<br>AES-256 Attachments)]
         end
 
-        %% Sync Engine
-        SyncEngine[Local Sync Engine\nOutbox Pattern + Conflict Resolver\nActionable Data + Cloud Vault Deltas]
+        SyncEngine[Sync Engine<br>Block-Level LWW + HLC Timestamps]
+        CloudCache[(SQLite Cloud Cache<br>Offline Queue)]
 
-        %% MCP Server - Cloud Data Only
-        subgraph MCPBridge [Local MCP Server - Cloud Data Bridge]
-            MCPServer[MCP Tool Server\nread-cloud-page + create-quest + query-graph]
-            MCPAuthGate{MCP Auth Gate\nAuto-Suspend on App Lock}:::security
+        subgraph MCPBridge [MCP Server - Cloud Data Bridge]
+            MCPServer[MCP Tool Server<br>127.0.0.1 Binding Only]
+            MCPAuthGate{MCP Auth Gate<br>Per-Session Tokens}:::security
             MCPServer --> MCPAuthGate
         end
 
-        %% Bundled Edge Utilities - Runs Locally, No Network Required
-        subgraph BundledEdge [Bundled Edge Utilities - CPU-Only, Offline]
-            Whisper[[Whisper.cpp\nOffline STT]]:::localAI
-            PaddleOCR[[DocTR / PaddleOCR\nOffline Vision OCR]]:::localAI
-            SpacyNER[[spaCy + NER\nZero-Token NLP\nIntent Routing]]:::localAI
-            LocalEmbedder[[Embedding Model\nall-MiniLM-L6-v2\nCPU - Related Notes Panel]]:::localAI
+        subgraph BundledEdge [Bundled Edge Utilities - Offline]
+            Whisper[[Whisper.cpp<br>Offline STT]]:::localAI
+            PaddleOCR[[DocTR OCR<br>Offline Vision]]:::localAI
+            SpacyNER[[spaCy + NER<br>Tier 0 Intent Routing]]:::localAI
+            LocalEmbedder[[all-MiniLM-L6-v2<br>CPU Embedder]]:::localAI
+            LocalOrchestrator{LangGraph-Lite<br>Single-Tool Router<br>Instructor Validator}:::localAI
         end
 
-        DesktopUI -->|Master PIN / Mode Toggle| AppLock
+        DesktopNotifs[Notification Center<br>DND Throttle + Redaction]:::notif
+
+        DesktopUI -->|Master PIN| AppLock
         AppLock <-->|Unlocks DEK| LocalSQLite
         AppLock <-->|Secures| LocalChroma
         AppLock <-->|Secures| LocalFS
-        AppLock -.->|Suspends on lock| BundledEdge
+        
+        %% Restored Suspend Edges
+        AppLock -.->|Suspends on Lock| BundledEdge
+        AppLock -.->|Suspends on Lock| MCPServer
+        
+        %% Restored Warning Labels
+        DesktopUI <-->|100% Offline CRUD<br>NO AI Access to Local Vaults| LocalSQLite
+        DesktopUI <-->|Read-Write| CloudCache
+        CloudCache -->|Outbox - Actionable Deltas<br>Local Vault Data NEVER crosses this line| SyncEngine
 
-        DesktopUI <-->|100% Offline CRUD\nNo AI Access to Local Vaults| LocalSQLite
-        DesktopUI <-->|User-Triggered Local Search Only| LocalChroma
-        LocalEmbedder -->|Indexes Local Vault content| LocalChroma
-        LocalEmbedder -->|Query vector for Cloud Vault Related Notes| DesktopUI
+        LocalEmbedder -->|Indexes| LocalChroma
+        LocalEmbedder -->|Query Vector for Cloud| DesktopUI
 
-        LocalSQLite -->|Outbox - Actionable + Cloud Vault Deltas\nLocal Vault data NEVER crosses this line| SyncEngine
-
+        %% Restored Edge Data Flows
         DesktopUI -->|Transcribe Voice| Whisper
-        DesktopUI -->|Extract Text from Image| PaddleOCR
-        DesktopUI <-->|Lightweight NLP Parse\nNo LLM Tokens| SpacyNER
+        DesktopUI -->|Extract Image Text| PaddleOCR
+        DesktopUI -->|Tier 0 NLP| SpacyNER
+        
+        DesktopUI <-->|Alerts| DesktopNotifs
+        DesktopUI <-->|Local AI Prompt| LocalOrchestrator
     end
 
     %% ── CLOUD BACKEND ───────────────────────────────────────────
-    subgraph CloudBackend [Cloud Backend - Modular Monolith - Railway PaaS]
+    subgraph CloudBackend [Cloud Backend - Modular Monolith - Docker]
         direction TB
 
-        FastAPI[FastAPI\nREST API + WebSocket Hub]
+        FastAPI[FastAPI BFF Gateway<br>SSRF Protection + RLS]
 
         subgraph AsyncProcessing [Async Task Queue]
-            Redis[(Redis\nBroker + Cache + Pub-Sub)]
-            Celery[Celery Workers\nMedia Processing + Embeddings\nCloud Vault Indexing]
+            Redis[(Redis Broker<br>Single Instance, Logical DBs<br>Pub-Sub Fan-Out)]
+            Celery[Celery Workers<br>Cloud Vault Indexing<br>Version History Cleanup]
         end
 
         subgraph CloudStorage [Cloud Storage Layer]
-            Postgres[(PostgreSQL + RLS\nQuests + Calendar + Cloud Vaults\nUser Profiles + Notifications)]
-            PGVector[(pgvector\nCloud Vault Embeddings\nActionable Data Vectors)]
-            ObjectStore[(S3 / R2\nSynced Attachments)]
+            Postgres[(PostgreSQL + RLS<br>Block-Level Delta Storage)]
+            PGVector[(pgvector<br>Actionable Data Vectors)]
+            ObjectStore[(S3 / R2<br>Synced Attachments)]
+            SemanticCache[(Redis Cache DB2<br>Semantic RAG Responses)]
         end
 
-        %% AI Orchestration - Inside Cloud Backend
-        subgraph AIOrchestration [Unified Synix Orchestration - Cloud Only - In-Process with FastAPI]
-            LangGraph{LangGraph\nEvent-Driven Workflows\nCloud Vault RAG + Tool Execution}:::orchestrator
-            Guardrails[Guardrails\nIn-Process Middleware\nExclude-from-AI + Output Safety]:::security
-            LiteLLM[LiteLLM\nDynamic Router\nFrontier or User Local Endpoint]:::orchestrator
-            Instructor[[Instructor\nStrict JSON Schema Validator]]:::orchestrator
+        %% Split Orchestration - Cloud Side
+        subgraph AIOrchestration [Unified Orchestration - Cloud Inference]
+            Guardrails[Guardrails Pre-Filter<br>Exclude-from-AI Intercept]:::security
+            LangGraph{LangGraph<br>Stateful Workflows}:::orchestrator
+            LiteLLM[LiteLLM Dynamic Router]:::orchestrator
+            Instructor[[Instructor Schema Validator]]:::orchestrator
 
-            LangGraph --> Guardrails
-            Guardrails --> LiteLLM
+            Guardrails --> LangGraph
+            LangGraph --> LiteLLM
             LiteLLM --> Instructor
-            Instructor -->|Validated JSON Tool Call| LangGraph
+            Instructor -->|JSON Tool Call| LangGraph
         end
 
-        FastAPI <-->|Dispatch Tasks| Redis
-        Redis <-->|Consume| Celery
-        Celery <-->|Batch Writes + Embed Indexing| Postgres
-        Celery -->|Index Cloud Vault Vectors| PGVector
+        NotifService[Notification Service<br>P1-P4 Classification<br>Anti-Flood Sync]:::notif
 
-        FastAPI <-->|Read and Write| Postgres
+        FastAPI <-->|Tasks| Redis
+        Redis <-->|Consume| Celery
+        Celery <-->|Batch Writes| Postgres
+        Celery -->|Index| PGVector
+
+        FastAPI <-->|Read/Write| Postgres
         FastAPI <-->|Semantic Search| PGVector
+        FastAPI <-->|Semantic Cache Check| SemanticCache
+        
+        %% Restored ObjectStore Edge
         FastAPI <-->|File IO| ObjectStore
 
-        FastAPI <-->|Invoke Agent Workflows| LangGraph
+        FastAPI <-->|Pre-Filter Prompt| Guardrails
         LangGraph <-->|Direct RAG Read| Postgres
-        LangGraph <-->|Vector Similarity Search| PGVector
+        LangGraph <-->|Vector Search| PGVector
+
+        FastAPI <-->|Trigger Notifications| NotifService
+        NotifService <-->|Store State| Postgres
+        NotifService -->|Fan-Out Pub-Sub| Redis
     end
 
     %% ── EXTERNAL SYSTEMS ────────────────────────────────────────
     subgraph ExternalServices [External Infrastructure]
-        PushGateway((APNs / FCM\nPush Notifications))
-        FrontierLLMs((Cloud LLM APIs\nGemini + Claude + Groq))
-        UserLLM((User LLM Endpoint\nOllama or LM Studio\nlocalhost:11434))
-        ExternalMCP(External AI Agents\nCursor + Claude Desktop)
-        LangSmith[LangSmith\nAgent Trace Observability\nCloud Workflows Only - Opt-In]:::observe
+        PushGateway((APNs / FCM))
+        FrontierLLMs((Cloud LLM APIs<br>Gemini, Claude, GPT-4o))
+        UserLLM((User Local LLM Endpoint<br>Ollama via localhost))
+        ExternalMCP(External AI Agents)
+        LangSmith[LangSmith<br>Content Redaction Handler]:::observe
     end
 
     %% ── SYSTEM CONNECTIONS ──────────────────────────────────────
@@ -140,32 +162,32 @@ flowchart TD
     DesktopUI -.->|Login| GoogleAuth
     FastAPI -.->|Validate JWT| GoogleAuth
 
-    MobileUI <-->|Direct REST CRUD - HTTPS| FastAPI
-    MobileUI <-->|WebSocket - Real-Time Updates| FastAPI
-
-    SyncEngine <-->|Delta Sync - HTTPS TLS\nNo Local Vault Data Ever| FastAPI
+    MobileUI <-->|REST / WebSocket| FastAPI
+    SyncEngine <-->|Delta Sync - TLS| FastAPI
 
     FastAPI <-->|Trigger Push| PushGateway
-    PushGateway -->|Deliver Alert| MobileUI
+    PushGateway -->|Deliver Alert| MobileNotifs
+    NotifService -->|WebSocket Push| FastAPI
 
-    LiteLLM <-->|Cloud Route with User Key| FrontierLLMs
-    LiteLLM <-->|Local Route via Port| UserLLM
+    LiteLLM <-->|Cloud Route| FrontierLLMs
+    LocalOrchestrator <-->|Local Route via Port<br>Output Schema Validated| UserLLM
 
-    ExternalMCP <-->|Standard MCP Tool Calls| MCPServer
-    MCPAuthGate <-->|Proxy - Cloud Data Only| FastAPI
+    ExternalMCP <-->|Standard MCP Tools| MCPServer
+    MCPAuthGate <-->|Proxy Cloud Data| FastAPI
 
-    LangGraph -.->|Opt-In Agent Traces - No Vault Content| LangSmith
+    LangGraph -.->|Redacted Traces| LangSmith
 
     %% ── APPLY CLASSES ───────────────────────────────────────────
     class MobileClient,MobileUI,MobileCache mobile
     class MobileKeychain security
-    class DesktopClient,DesktopUI,SyncEngine,MCPServer,MCPAuthGate desktop
+    class DesktopClient,DesktopUI,SyncEngine,MCPServer,MCPAuthGate,CloudCache desktop
     class SecurityGate,AppLock security
     class LocalStorage,LocalSQLite,LocalChroma,LocalFS localData
-    class BundledEdge,Whisper,PaddleOCR,SpacyNER,LocalEmbedder localAI
-    class CloudBackend,FastAPI,Redis,Celery cloudAPI
+    class BundledEdge,Whisper,PaddleOCR,SpacyNER,LocalEmbedder,LocalOrchestrator localAI
+    class CloudBackend,FastAPI,Redis,Celery,SemanticCache cloudAPI
     class CloudStorage,Postgres,PGVector,ObjectStore cloudData
     class AIOrchestration,LangGraph,LiteLLM,Instructor orchestrator
     class Guardrails security
     class ExternalServices,FrontierLLMs,UserLLM,ExternalMCP,PushGateway external
     class LangSmith observe
+    class NotifService,DesktopNotifs,MobileNotifs notif

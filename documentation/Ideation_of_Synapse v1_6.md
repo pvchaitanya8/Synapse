@@ -202,7 +202,9 @@ Users can organize their Pages and Canvases in three ways:
     * **Version History:** A Git-like history for every Page and Canvas. To prevent database bloat, version history utilizes a delta-diff storage strategy (e.g., `diff-match-patch`). 
         * *Local Vaults:* History is stored in a `page_versions` shadow table within the local SQLite database.
         * *Cloud Vaults:* Auto-snapshots are stored as delta diffs in PostgreSQL with a strict 90-day retention policy, while user-created "Named Milestones" store the full content and are kept indefinitely.
-    * **Security & Privacy:** End-to-end encryption is standard for all data.
+    * **Security & Privacy (Enforced Boundaries):**
+        * *Cloud Vaults:* Protected via industry-standard Encryption in Transit (TLS) and Server-Side Encryption at Rest (AES-256). The cloud AI Agent requires plaintext access in memory to perform RAG.
+        * *Local Vaults:* Protected by true End-to-End Encryption (E2EE) / Zero-Access Encryption. The data never leaves the device and uses local SQLCipher keys derived from the user's PIN. 
     * **Offline First:** Full offline access is built-in. All changes are saved locally and synced seamlessly when you're back online.
 
 ### 5. AI & Module Integrations
@@ -429,7 +431,10 @@ Bring Your AI into the application & Open Integrations. This scope defines the `
 ### 2. The AI Engine Hub (Connection Endpoints)
 Within the `Settings` module, users can configure the active intelligence powering their workspace through four distinct connection pathways:
 * **Direct Cloud APIs (Default):** Direct connection via user-provided API keys to frontier models (e.g., OpenAI, Anthropic, Gemini) for maximum reasoning capabilities without Synapse acting as a middleman.
-* **Local Inference (Ollama / LM Studio):** A local host port connection (e.g., `http://localhost:11434`) ensuring zero data ever leaves the user's machine.
+* **Local Inference (Ollama / LM Studio):** A local host port connection (e.g., `http://localhost:11434`) ensuring zero data ever leaves the user's machine. 
+    * **Architectural Note (Split Orchestration):** Because cloud servers cannot route to a user's local machine, choosing this option activates a lightweight `LangGraph-Lite` orchestrator bundled directly inside the Desktop app. It handles the workflow entirely on-device, only syncing the final output (e.g., a new Quest) back to the cloud.
+    * **Capability Boundary:** `LangGraph-Lite` is strictly scoped to single-tool-call workflows. Complex, multi-agent reasoning chains are reserved exclusively for the Cloud orchestrator.
+    * **Zero-Trust Validation:** All `LangGraph-Lite` tool outputs are strictly validated against embedded `Instructor` JSON schemas locally before being queued for cloud synchronization.
 * **Custom / API-Compatible Endpoints:** A generic endpoint configuration supporting standard REST structures. **Security Constraint (SSRF Protection):** All custom endpoint calls must originate directly from the user's desktop client (via the local `UserLLM` router). They are explicitly forbidden from being proxied by the Synapse Cloud backend to prevent Server-Side Request Forgery against internal cloud infrastructure.
 
 ### 3. "Test My LLMs" Benchmark & Auto-Configuration
@@ -473,10 +478,10 @@ The primary goal is to create a single, secure user account that makes your **ac
     * **Cloud Security:** All synced user data utilizes industry-standard Encryption in Transit (HTTPS/TLS) and Encryption at Rest (via the PostgreSQL provider) to ensure privacy while allowing the Cloud AI Agent to securely process tasks and calendar events.
 * **Data & Vault Management:**
     * **Privacy by Design:** The sync service securely synchronizes `Cloud Vaults` alongside your actionable modules. However, it is explicitly forbidden from accessing or reading `Local Vaults`, which remain 100% offline and securely encrypted on the host device.
-* **Conflict Resolution Strategy (Last-Write-Wins):** To handle offline edits, the Sync Engine relies strictly on a Last-Write-Wins (LWW) architecture utilizing the **client-side `updated_at` timestamp** (never the server insertion time).
-    * *Quests & Calendar:* LWW based on client timestamp.
-    * *Quick Capture:* Append-only; no conflicts possible.
-    * *Cloud Vault Pages:* LWW on full content utilizing client `updated_at`. If a conflict is detected (e.g., Desktop and Mobile edited simultaneously while offline), the newer timestamp overwrites the active page, but the older version is explicitly preserved and flagged in the `Version History` shadow table.
+* **Conflict Resolution Strategy (Block-Level LWW & HLC):** To prevent silent data loss during simultaneous offline edits, the Sync Engine utilizes Hybrid Logical Clocks (HLC) to prevent clock-skew, applying the following rules:
+    * *Actionable Data (Quests/Calendar):* Standard Last-Write-Wins based on client HLC timestamps.
+    * *Quick Capture:* **Append-only data structure; no conflicts possible.**
+    * *Cloud Vault Pages (Block-Level Merge):* Pages are treated as arrays of individual blocks (Notion-style). The metadata schema for each block requires: `block_id` (UUID), `parent_page_id`, `hlc_timestamp`, `content_hash` (for fast diffing), and `ordering_index`. If two devices edit different blocks simultaneously, they merge cleanly. If they edit the *exact same* block, LWW applies, but the overwritten block is explicitly preserved in the `Version History` shadow table.
 
 #### 3. Platform Availability
 * **Desktop, Mobile Apps:** **Full Access**. These platforms manage the login/logout process and are the primary clients for the synchronization service.
@@ -554,6 +559,8 @@ Synapse operates on a **Backend-For-Frontend (BFF) Architecture**, providing a s
     * **ChromaDB:** Used exclusively for local, CPU-only semantic search inside `Local Vaults`. A bundled embedding model indexes content into ChromaDB at write-time. It has zero connection to the AI orchestration layer (LangGraph) and never transmits data externally.
 * **Glue between Cloud & Local: SQLModel** (Unified ORM layer).
 * **Object Storage: Cloudflare R2 / AWS S3** (Synced file attachments).
+* **Caching & Message Broker: Redis**
+    * Operates as a **single highly-available instance separated by logical databases** to prevent cache evictions from dropping background tasks (e.g., DB0 for the Celery task broker, DB1 for real-time WebSocket Pub/Sub fan-out, and DB2 for Semantic RAG caching).
 
 ## 3. Artificial Intelligence (AI) Stack
 Synix operates as an autonomous agentic framework orchestrated in the cloud, dynamically routing to user-configured endpoints.
@@ -570,7 +577,12 @@ Synix operates as an autonomous agentic framework orchestrated in the cloud, dyn
     * **spaCy:** Lightweight text parsing and intent recognition (NER) to save LLM tokens on simple tasks.
     * **Local Embedder:** A bundled CPU model (e.g., `all-MiniLM-L6-v2`) used exclusively to populate ChromaDB and power the "Related Notes" panel.
     * **Offline Media:** `Whisper.cpp` for instant voice memo transcription and `DocTR` for offline Image-to-Text extraction. 
-* **Guardrails & Privacy:** Ensures AI outputs remain safe and deterministic.
+* **Guardrails Middleware (Pre-Filter):** The Guardrails library is positioned as intercepting middleware *before* data enters the LangGraph state. It acts as an absolute firewall, ensuring any data flagged as "Exclude-from-AI" is redacted before the orchestration layer can process it.
+* **Tiered Escalation Pipeline:** To reduce token costs by up to 80% and minimize latency, Synapse employs a strict escalation path for natural language commands:
+    * **Tier 0 (Free/Instant):** `spaCy` / Regex intercepts simple commands (e.g., "Remind me at 5pm").
+    * **Tier 2 (Fast SLM):** Ambiguous routing is passed to a cheap Function-Calling SLM.
+    * **Tier 4 (Heavyweight):** Only deep reasoning tasks or complex multi-agent workflows are escalated to frontier models like GPT-4o.
+* **Semantic Response Cache:** Repeated RAG queries are cached in Redis using a hash of the query embedding + source document versions, providing instant answers for repeated questions.
 
 ### Generative Brains Models
 | Model Category | Core Capability & Behavior | General Sample Examples |
@@ -613,8 +625,7 @@ Operates strictly as a "Thin Client" (online-only, reading/writing directly to t
 
 ## 5. Quality Assurance (QA)
 * **Backend Testing:** Pytest + FastAPI TestClient.
-* **AI Debugging:** LangSmith.
-
+* **AI Debugging:** LangSmith provides observability for cloud workflows. **Crucially, a custom redaction callback handler strips all Vault content from the logs before transmission.**
 ## 6. Cloud Infrastructure & DevOps
 * **Primary Hosting & Compute:** Railway (PaaS).
 * **CI/CD:** GitHub Actions.
