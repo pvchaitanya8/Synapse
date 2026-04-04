@@ -501,13 +501,3 @@ The Golden Path validates these critical properties:
 - Step A5: A block in a Vault page creates a Quest with `origin_block_id` linking back to the exact paragraph. The Quest syncs to mobile. The notification pushes in real-time. This crosses Vaults → Quests → Notifications → Mobile — four modules in one flow.
 
 ---
-
-## What This Unlocks
-
-With LLD 1 (Schema) and LLD 2 (Golden Path) validated, you can now confidently proceed to:
-
-| Next LLD | What It Covers | Why It's Safe to Build Now |
-|---|---|---|
-| **LLD 3: App Lock & Cryptography** | DEK/KEK derivation, SQLCipher init, RAM purge state machine, PIN reset flow | You know exactly what the lock protects (the schema) and how unlock flows into the golden path |
-| **LLD 4: Sync Engine Deep Dive** | HLC implementation, outbox pattern state machine, conflict resolution edge cases, delta compression | The golden path proved the happy path; now define every edge case |
-| **LLD 5: AI Orchestration** | LangGraph state graph definition, tool schemas, LangGraph-Lite scope, tiered escalation router | The golden path proved the RAG contract; now define the full agent workflow |
