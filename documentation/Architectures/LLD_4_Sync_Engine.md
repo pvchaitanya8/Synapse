@@ -505,6 +505,7 @@ sequenceDiagram
     autonumber
     participant UI as Desktop UI
     participant DB as cloud_cache.db
+    participant Outbox as sync_outbox
     participant Tauri as Tauri Crypto
     participant Sync as Sync Engine
     participant API as FastAPI
@@ -512,29 +513,32 @@ sequenceDiagram
 
     Note over UI,R2: User attaches a file to a block in a Cloud Vault
 
-    UI->>DB: INSERT INTO file_attachment<br/>entity_type='block', storage_location='cloud_r2'<br/>cloud_object_key=null (pending upload)
+    Note over UI,DB: === Step 1: Insert metadata as PENDING ===
 
-    UI->>Tauri: Read file plaintext (for cloud vault,<br/>file is NOT encrypted at rest locally —<br/>only Local Vault files are encrypted)
+    UI->>DB: INSERT INTO file_attachment<br/>entity_type='block',<br/>storage_location='pending_upload',<br/>cloud_object_key=null
+    UI->>Outbox: INSERT INTO sync_outbox<br/>entity_type='file_attachment',<br/>operation='INSERT', status='pending'
 
-    UI->>Sync: Queue file upload
+    Note over Sync,R2: === Step 2: Upload binary to R2 ===
 
-    Note over Sync,R2: === Two-Phase File Sync ===
+    Sync->>API: POST /api/v1/files/upload<br/>Content-Type: multipart/form-data<br/>{ file: binary, entity_id: block_1,<br/>  entity_type: 'block' }
+    API->>R2: PUT users/{user_id}/{file_uuid}<br/>Binary upload
+    R2-->>API: { key: "users/abc/file_uuid" }
+    API-->>Sync: { cloud_object_key: "users/abc/file_uuid" }
 
-    rect rgb(230, 243, 255)
-        Note over Sync: Phase 1: Upload binary to object storage
-        Sync->>API: POST /api/v1/files/upload<br/>Content-Type: multipart/form-data<br/>{ file: binary, entity_id: block_1, entity_type: 'block' }
-        API->>R2: PUT users/{user_id}/{file_uuid}<br/>Binary upload
-        R2-->>API: { key: "users/abc/file_uuid" }
-        API-->>Sync: { cloud_object_key: "users/abc/file_uuid" }
-    end
+    Note over Sync,DB: === Step 3: Promote metadata to UPLOADED ===
 
-    rect rgb(243, 229, 245)
-        Note over Sync: Phase 2: Sync metadata record
-        Sync->>DB: UPDATE file_attachment<br/>SET cloud_object_key = "users/abc/file_uuid"
-        Note over Sync: Normal outbox push syncs the metadata row
-    end
+    Sync->>DB: UPDATE file_attachment<br/>SET storage_location = 'cloud_r2',<br/>cloud_object_key = "users/abc/file_uuid"<br/>WHERE id = attachment_id
+    Sync->>Outbox: INSERT INTO sync_outbox<br/>entity_type='file_attachment',<br/>operation='UPDATE', status='pending'
 
-    Note over Sync,R2: On another device (pull):<br/>1. Pull metadata row from sync<br/>2. Download binary: GET /files/{cloud_object_key}<br/>3. Cache locally for display
+    Note over Sync: Normal outbox push syncs the updated<br/>metadata row. Other devices see<br/>storage_location = 'cloud_r2' and<br/>can download the binary.
+
+    Note over Sync,R2: === Failure Modes ===
+
+    Note over Sync: If Step 2 fails (upload error):<br/>Metadata stays as 'pending_upload'.<br/>No dangling R2 objects. Retry on next cycle.
+
+    Note over Sync: If Step 3 fails (DB update error):<br/>R2 has the binary, DB says 'pending_upload'.<br/>R2 orphan cleanup job handles this—<br/>binary is older than 24h with no 'cloud_r2' reference.
+
+    Note over Sync,R2: On another device (pull):<br/>1. Pull metadata — only if storage_location='cloud_r2'<br/>2. Download binary: GET /files/{cloud_object_key}<br/>3. Cache locally for display
 ```
 
 ### Flow 8: Mobile Thin-Client Write
@@ -844,7 +848,7 @@ These must hold true at ALL times.
 | 6 | **Tombstones are never hard-deleted immediately** | 30-day retention ensures all devices have time to pull the delete signal. |
 | 7 | **Local Vault entities NEVER enter the outbox** | Query filter: `JOIN vault ON vault_type = 'cloud'`. Enforced at write-capture layer. |
 | 8 | **Conflicts always preserve the loser** | Overwritten version is inserted into `page_version` / `canvas_version` as auto_snapshot. |
-| 9 | **File attachment sync is two-phase** | Binary uploaded to R2 FIRST, metadata synced SECOND. Prevents dangling references. |
+| 9 | **File attachment sync is three-phase** | Step 1: Insert metadata with `storage_location='pending_upload'`. Step 2: Upload binary to R2. Step 3: Update metadata to `storage_location='cloud_r2'`. Other devices only download files with `cloud_r2` status. Prevents both orphaned binaries AND dangling references. |
 | 10 | **Sync is idempotent** | Duplicate push with same HLC = no-op. Safe to retry any failed batch. |
 | 11 | **Only one sync cycle runs at a time** | Mutex lock prevents concurrent push/pull from racing on outbox or cursor. |
 | 12 | **Mobile writes always succeed** | Mobile is online-only — writes go directly to PostgreSQL via REST API. No outbox needed. |

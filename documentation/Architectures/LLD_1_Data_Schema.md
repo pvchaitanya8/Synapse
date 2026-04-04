@@ -902,34 +902,62 @@ CREATE POLICY user_isolation_time_block ON time_block
     USING (user_id = current_setting('app.current_user_id')::uuid);
 
 -- Tier 2: Indirect via parent FK (vault_id → user_id)
+-- Uses EXISTS + JOIN instead of nested IN (SELECT...) to prevent
+-- catastrophic nested loop scans on tables with millions of rows.
 CREATE POLICY user_isolation_page ON page
-    USING (vault_id IN (
-        SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
+    USING (EXISTS (
+        SELECT 1 FROM vault v
+        WHERE v.id = page.vault_id
+        AND v.user_id = current_setting('app.current_user_id')::uuid
     ));
 
 CREATE POLICY user_isolation_folder ON folder
-    USING (vault_id IN (
-        SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
+    USING (EXISTS (
+        SELECT 1 FROM vault v
+        WHERE v.id = folder.vault_id
+        AND v.user_id = current_setting('app.current_user_id')::uuid
     ));
 
 CREATE POLICY user_isolation_canvas ON canvas
-    USING (vault_id IN (
-        SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
+    USING (EXISTS (
+        SELECT 1 FROM vault v
+        WHERE v.id = canvas.vault_id
+        AND v.user_id = current_setting('app.current_user_id')::uuid
     ));
 
 -- Tier 3: Indirect via grandparent FK (page_id → vault_id → user_id)
+-- Flat JOIN avoids double-nested subquery that triggers worst-case planner behavior.
 CREATE POLICY user_isolation_block ON block
-    USING (page_id IN (
-        SELECT id FROM page WHERE vault_id IN (
-            SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
-        )
+    USING (EXISTS (
+        SELECT 1 FROM page p
+        JOIN vault v ON p.vault_id = v.id
+        WHERE p.id = block.page_id
+        AND v.user_id = current_setting('app.current_user_id')::uuid
     ));
 
 CREATE POLICY user_isolation_page_version ON page_version
-    USING (page_id IN (
-        SELECT id FROM page WHERE vault_id IN (
-            SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
-        )
+    USING (EXISTS (
+        SELECT 1 FROM page p
+        JOIN vault v ON p.vault_id = v.id
+        WHERE p.id = page_version.page_id
+        AND v.user_id = current_setting('app.current_user_id')::uuid
+    ));
+
+-- Tier 3: Canvas children (canvas_node, canvas_edge)
+CREATE POLICY user_isolation_canvas_node ON canvas_node
+    USING (EXISTS (
+        SELECT 1 FROM canvas c
+        JOIN vault v ON c.vault_id = v.id
+        WHERE c.id = canvas_node.canvas_id
+        AND v.user_id = current_setting('app.current_user_id')::uuid
+    ));
+
+CREATE POLICY user_isolation_canvas_edge ON canvas_edge
+    USING (EXISTS (
+        SELECT 1 FROM canvas c
+        JOIN vault v ON c.vault_id = v.id
+        WHERE c.id = canvas_edge.canvas_id
+        AND v.user_id = current_setting('app.current_user_id')::uuid
     ));
 ```
 

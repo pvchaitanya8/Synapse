@@ -122,6 +122,21 @@ sequenceDiagram
     participant FS as Filesystem
     participant Chroma as ChromaDB
 
+    Note over User,Chroma: === CRASH RECOVERY (every app launch, BEFORE PIN prompt) ===
+
+    Tauri->>FS: Scan {app_data}/tmp/ for stale<br/>chroma_* directories
+    
+    alt Stale temp directories found
+        Note over Tauri,FS: App crashed or was force-killed<br/>while unlocked. Decrypted data is exposed.
+        loop For each stale chroma_* directory
+            Tauri->>FS: Secure overwrite: write zeros<br/>over all files in directory
+            Tauri->>FS: Delete directory recursively
+        end
+        Note over Tauri: Leaked plaintext cleaned up<br/>before user interaction begins.
+    else No stale directories
+        Note over Tauri: Clean state ✔️
+    end
+
     Note over User,Chroma: === On UNLOCK ===
 
     Tauri->>Tauri: chroma_key = HKDF-SHA256(<br/>  ikm: DEK_local,<br/>  salt: "chromadb_enc",<br/>  info: "synapse_chroma_v1",<br/>  output_len: 32<br/>)
@@ -151,6 +166,7 @@ sequenceDiagram
 | Temp directory, not RAM disk | ChromaDB indexes can be large (100MB+). RAM disks are platform-specific. Temp dir + secure-delete is portable. |
 | `HKDF(DEK, "chromadb_enc")` as key | Separate subkey means ChromaDB encryption is independent of SQLCipher key. Compromise of one doesn't affect the other. |
 | Secure-delete on lock | Overwrite temp files with zeros before unlinking. Prevents recovery from disk after lock. |
+| **Crash recovery on startup** | Before PIN prompt, scan for stale `chroma_*` temp dirs. Secure-overwrite + delete. Prevents plaintext leaking after app crash, power loss, or OS force-kill. |
 
 ### Key Details
 
@@ -735,3 +751,4 @@ These invariants must hold true at ALL times. Any violation is a critical securi
 | 13 | **SQLite WAL mode is always enabled** | `PRAGMA journal_mode=WAL` set on every `sqlite3_open`. Allows concurrent readers + writer without UI freezes. |
 | 14 | **ChromaDB data is encrypted at rest** | HKDF-derived subkey encrypts the ChromaDB persistence archive. Decrypted to temp dir on unlock, re-encrypted + secure-deleted on lock. Plaintext never persists on disk while app is locked. |
 | 15 | **Account deletion purges all third-party traces** | LangSmith traces deleted via API, Redis keys scanned + deleted, R2 objects deleted by prefix. GDPR right-to-deletion is honored across all data stores. |
+| 16 | **Stale ChromaDB temp dirs are cleaned on startup** | Before PIN prompt, Tauri scans for `chroma_*` temp directories left by crashes. Secure-overwrite + delete. Prevents plaintext data persisting after unclean shutdown. |

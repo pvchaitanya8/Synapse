@@ -959,16 +959,46 @@ class SynapseRedactionHandler(BaseCallbackHandler):
         return redacted_prompts
 
     def on_llm_end(self, response, **kwargs):
-        # Redact any leaked content from responses
-        # Keep citation structure but remove quoted text
-        pass
+        # CRITICAL: The LLM response often contains verbatim quotes of
+        # vault content (due to RAG citation rules like "cite [block:id]").
+        # Without redaction here, raw user content leaks to LangSmith
+        # in the response payload even though the prompt was redacted.
+        if not hasattr(response, 'generations'):
+            return
+        
+        for generation_list in response.generations:
+            for generation in generation_list:
+                text = generation.text if hasattr(generation, 'text') else ''
+                for block_id, content in self.block_content_map.items():
+                    if content and content in text:
+                        generation.text = text.replace(
+                            content,
+                            f"[REDACTED_QUOTE:block_{block_id[:8]}]"
+                        )
+                        text = generation.text  # update for next iteration
+                
+                # Also redact from message content if present
+                if hasattr(generation, 'message') and hasattr(generation.message, 'content'):
+                    msg_text = generation.message.content
+                    for block_id, content in self.block_content_map.items():
+                        if content and content in msg_text:
+                            msg_text = msg_text.replace(
+                                content,
+                                f"[REDACTED_QUOTE:block_{block_id[:8]}]"
+                            )
+                    generation.message.content = msg_text
 ```
 
-> **Design Note (Post-Review Fix):** The original handler attempted to match
+> **Design Note (Post-Review Fix #1):** The original handler attempted to match
 > `[block:{block_id}]` markers that were never inserted into the RAG prompt.
 > This was a privacy bug — raw vault content would have leaked to LangSmith.
 > The corrected handler uses a content-map built during retrieval, ensuring
 > every byte of user content is replaced before the trace leaves the server.
+>
+> **Design Note (Post-Review Fix #2):** The `on_llm_end` method was originally
+> `pass`, which meant the LLM's generated response — containing verbatim quotes
+> from RAG citations — leaked raw vault content to LangSmith in the response
+> payload. Both prompt AND response must be redacted for zero-leakage.
 
 ### What Gets Sent to LangSmith
 
