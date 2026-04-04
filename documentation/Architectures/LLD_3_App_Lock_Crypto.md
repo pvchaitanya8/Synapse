@@ -88,7 +88,7 @@ flowchart TD
     KEK -->|AES-256-GCM Unwrap| DEK_Cloud["DEK: Cloud Cache DB<br/>Random 256-bit<br/>Protects local offline queue"]
     
     DEK_Local -->|SQLCipher passphrase| DB_Local["local_vault.db<br/>(SQLCipher)"]
-    DEK_Local -->|HKDF subkey| ChromaDB_Local["ChromaDB<br/>Local Vault Index"]
+    DEK_Local -->|HKDF subkey| ChromaDB_Local["ChromaDB<br/>Local Vault Index<br/>(encrypt-on-lock / decrypt-on-unlock)"]
     DEK_Local -->|HKDF per-file subkey| FS_Local["Attachments/<br/>*.enc files"]
     
     DEK_Cloud -->|SQLCipher passphrase| DB_Cloud["cloud_cache.db<br/>(SQLCipher)"]
@@ -102,6 +102,55 @@ flowchart TD
     style ChromaDB_Local fill:#c8e6c9,stroke:#2e7d32
     style FS_Local fill:#c8e6c9,stroke:#2e7d32
 ```
+
+### ChromaDB Encryption Wrapper
+
+> [!CAUTION]
+> **ChromaDB stores data as plaintext Parquet/Arrow files on disk.**
+> Unlike SQLCipher, ChromaDB has no built-in encryption. The `HKDF subkey` arrow
+> in the key hierarchy diagram represents a **custom encryption wrapper**, not a
+> native ChromaDB feature. Without this wrapper, a Local Vault's semantic index
+> is plaintext on disk, defeating the zero-access encryption promise.
+
+**Approach: Encrypt-on-Lock / Decrypt-on-Unlock**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant User as User
+    participant Tauri as Tauri Rust Backend
+    participant FS as Filesystem
+    participant Chroma as ChromaDB
+
+    Note over User,Chroma: === On UNLOCK ===
+
+    Tauri->>Tauri: chroma_key = HKDF-SHA256(<br/>  ikm: DEK_local,<br/>  salt: "chromadb_enc",<br/>  info: "synapse_chroma_v1",<br/>  output_len: 32<br/>)
+
+    Tauri->>FS: Read encrypted ChromaDB archive:<br/>chroma_data/{vault_id}.enc
+    Tauri->>Tauri: Decrypt archive with AES-256-GCM(chroma_key)
+    Tauri->>FS: Extract to temp directory:<br/>{app_data}/tmp/chroma_{vault_id}/
+
+    Tauri->>Chroma: Initialize ChromaDB(<br/>  persist_directory="tmp/chroma_{vault_id}/"<br/>)
+
+    Note over Chroma: ChromaDB operates on decrypted<br/>temp directory while app is unlocked.
+
+    Note over User,Chroma: === On LOCK ===
+
+    Tauri->>Chroma: Flush and close ChromaDB client
+    Tauri->>Tauri: Re-encrypt temp directory → archive<br/>AES-256-GCM(chroma_key)
+    Tauri->>FS: Write chroma_data/{vault_id}.enc
+    Tauri->>FS: Secure-delete temp directory:<br/>overwrite + unlink tmp/chroma_{vault_id}/
+    Tauri->>Tauri: explicit_bzero(chroma_key)
+```
+
+**Key design decisions:**
+
+| Decision | Rationale |
+|---|---|
+| Archive-level encryption (not per-vector) | ChromaDB uses multiple internal files (Parquet, metadata). Archive-level ensures nothing leaks. |
+| Temp directory, not RAM disk | ChromaDB indexes can be large (100MB+). RAM disks are platform-specific. Temp dir + secure-delete is portable. |
+| `HKDF(DEK, "chromadb_enc")` as key | Separate subkey means ChromaDB encryption is independent of SQLCipher key. Compromise of one doesn't affect the other. |
+| Secure-delete on lock | Overwrite temp files with zeros before unlinking. Prevents recovery from disk after lock. |
 
 ### Key Details
 
@@ -448,9 +497,17 @@ sequenceDiagram
     UI->>U: Final confirmation: "DELETE MY ACCOUNT"
     U->>UI: Clicks confirm
 
-    Note over UI,R2: === Phase 1: Cloud Wipe ===
-
     UI->>API: DELETE /api/v1/account<br/>Authorization: Bearer JWT<br/>Body: { pin_verified: true, survey: "graduated" }
+
+    Note over API,R2: === Phase 0: Third-Party Data Cleanup ===
+
+    API->>API: Call LangSmith API:<br/>DELETE /api/v1/runs?filter=user_id:{X}<br/>Remove all AI trace data for this user
+
+    API->>API: Call Redis:<br/>SCAN + DEL user:{X}:* pattern<br/>Clear semantic cache, session data, rate limit counters
+
+    Note over API: Third-party LLM data retention:<br/>OpenAI API: zero-retention by default on API tier<br/>Anthropic API: 30-day retention, auto-purged<br/>Google AI: configurable retention policy<br/>Document these in privacy policy.
+
+    Note over UI,R2: === Phase 1: Cloud Wipe ===
 
     API->>PG: BEGIN TRANSACTION
     API->>PG: DELETE FROM synix_message WHERE user_id = X
@@ -555,6 +612,7 @@ stateDiagram-v2
 | Component | On Lock | On Unlock |
 |---|---|---|
 | **SQLCipher DBs** | `sqlite3_close()` — files sealed | `sqlite3_open()` + `PRAGMA key` |
+| **ChromaDB** | Flush → re-encrypt archive → secure-delete temp dir | Decrypt archive → extract to temp dir → init client |
 | **DEKs in RAM** | `explicit_bzero()` — zeroed out | Re-derived from PIN → KEK → unwrap |
 | **MCP Server** | Suspend — drop all connections, reject new | Resume — accept connections |
 | **Bundled Edge** | Suspend — kill running inferences | Resume — ready for new tasks |
@@ -675,3 +733,5 @@ These invariants must hold true at ALL times. Any violation is a critical securi
 | 11 | **vault.meta update is atomic** | Write-then-rename prevents corruption on crash during PIN reset. |
 | 12 | **Argon2id cost makes brute-force infeasible** | 64MB memory-hard, ~1s per attempt. 8-char alphanumeric = ~55,000 years on dedicated GPU. |
 | 13 | **SQLite WAL mode is always enabled** | `PRAGMA journal_mode=WAL` set on every `sqlite3_open`. Allows concurrent readers + writer without UI freezes. |
+| 14 | **ChromaDB data is encrypted at rest** | HKDF-derived subkey encrypts the ChromaDB persistence archive. Decrypted to temp dir on unlock, re-encrypted + secure-deleted on lock. Plaintext never persists on disk while app is locked. |
+| 15 | **Account deletion purges all third-party traces** | LangSmith traces deleted via API, Redis keys scanned + deleted, R2 objects deleted by prefix. GDPR right-to-deletion is honored across all data stores. |

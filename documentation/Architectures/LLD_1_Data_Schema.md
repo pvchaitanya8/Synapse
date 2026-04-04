@@ -710,7 +710,7 @@ The following fields are applied as a **SQLModel mixin** (not a separate table) 
 
 ```python
 class SyncMixin:
-    hlc_timestamp: str          # Hybrid Logical Clock - "wall_time:counter:node_id"
+    hlc_timestamp: str          # Hybrid Logical Clock - "wall_time:counter:node_id" (counter is 6-digit zero-padded)
     is_deleted: bool = False    # Tombstone for soft deletes - never hard-delete synced data
     updated_at: datetime        # Client-side modification time (used alongside HLC)
     created_at: datetime
@@ -718,11 +718,20 @@ class SyncMixin:
 
 ### HLC Format
 ```
-"1711814400000:0042:desktop_abc123"
- ├── physical time (ms since epoch)
- ├── logical counter (monotonic within same ms)
- └── node identifier (device ID)
+"1711814400000:000042:desktop_abc123"
+ ├── physical time (ms since epoch, 13 digits)
+ ├── logical counter (6-digit zero-padded, monotonic within same ms)
+ └── node identifier (device ID string)
 ```
+
+> **CRITICAL: Counter must always be zero-padded to 6 digits.**
+> Without zero-padding, lexicographic `ORDER BY hlc_timestamp ASC` breaks
+> when counter digits overflow (e.g., `"9999"` sorts AFTER `"10000"`).
+> The sync outbox push relies on `ORDER BY hlc_timestamp ASC` on a TEXT
+> column — incorrect ordering silently violates causal consistency.
+>
+> Format string: `f"{physical_time_ms}:{counter:06d}:{node_id}"`
+> Max counter per millisecond per node: 999,999 (sufficient for any workload).
 
 ### Entities That Inherit SyncMixin
 
@@ -775,7 +784,7 @@ Every synced entity exists in **both** databases, with these differences:
 | **HLC Timestamp** | TEXT column, indexed | TEXT column, indexed |
 | **Vector Embeddings** | pgvector `vector(384)` column | Separate ChromaDB collection |
 | **JSON Fields** | Native JSONB | TEXT (JSON serialized) |
-| **Row Level Security** | ✅ RLS policies per user_id | N/A — single-user DB |
+| **Row Level Security** | ✅ RLS policies per user_id (see [RLS Policy Specification](#rls-policy-specification)) | N/A — single-user DB |
 | **Encryption** | PostgreSQL TDE + TLS | SQLCipher AES-256 |
 | **Tombstones** | Retained for 30 days, then hard-purged | Retained for 30 days, then hard-purged |
 | **Version History** | `PAGE_VERSION` table with 90-day auto-cleanup | `page_versions` shadow table, no auto-cleanup |
@@ -798,6 +807,155 @@ These tables exist **only** in the local SQLite database and are never synced:
 | `USER_SESSION` | JWT refresh token management |
 | `SYNIX_CONVERSATION` / `SYNIX_MESSAGE` | AI conversation history |
 | `scheduled_jobs` | Celery beat task registry |
+
+---
+
+## RLS Policy Specification
+
+> [!CAUTION]
+> **Without these policies, a SQL injection or ORM bug exposes ALL users' data.**
+> The application MUST connect to PostgreSQL as a restricted role, never as a superuser.
+> Railway deployments use superuser by default — this must be overridden.
+
+### Database Role Setup
+
+```sql
+-- 1. Create a restricted application role (NOT superuser)
+CREATE ROLE synapse_app LOGIN PASSWORD 'env:DATABASE_APP_PASSWORD';
+
+-- 2. Grant schema-level access (no superuser privileges)
+GRANT USAGE ON SCHEMA public TO synapse_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO synapse_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO synapse_app;
+
+-- 3. Revoke superuser connection from application
+-- The migration role (synapse_admin) retains superuser for schema changes only
+```
+
+### RLS Policies
+
+```sql
+-- Enable RLS on every multi-tenant table
+ALTER TABLE vault ENABLE ROW LEVEL SECURITY;
+ALTER TABLE page ENABLE ROW LEVEL SECURITY;
+ALTER TABLE block ENABLE ROW LEVEL SECURITY;
+ALTER TABLE folder ENABLE ROW LEVEL SECURITY;
+ALTER TABLE canvas ENABLE ROW LEVEL SECURITY;
+ALTER TABLE canvas_node ENABLE ROW LEVEL SECURITY;
+ALTER TABLE canvas_edge ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tag ENABLE ROW LEVEL SECURITY;
+ALTER TABLE entity_tag ENABLE ROW LEVEL SECURITY;
+ALTER TABLE knowledge_graph_edge ENABLE ROW LEVEL SECURITY;
+ALTER TABLE quest ENABLE ROW LEVEL SECURITY;
+ALTER TABLE quest_subtask ENABLE ROW LEVEL SECURITY;
+ALTER TABLE quest_reminder ENABLE ROW LEVEL SECURITY;
+ALTER TABLE quest_collection ENABLE ROW LEVEL SECURITY;
+ALTER TABLE habit ENABLE ROW LEVEL SECURITY;
+ALTER TABLE habit_log ENABLE ROW LEVEL SECURITY;
+ALTER TABLE calendar_event ENABLE ROW LEVEL SECURITY;
+ALTER TABLE calendar_event_reminder ENABLE ROW LEVEL SECURITY;
+ALTER TABLE time_block ENABLE ROW LEVEL SECURITY;
+ALTER TABLE capture_item ENABLE ROW LEVEL SECURITY;
+ALTER TABLE file_attachment ENABLE ROW LEVEL SECURITY;
+ALTER TABLE notification ENABLE ROW LEVEL SECURITY;
+ALTER TABLE page_version ENABLE ROW LEVEL SECURITY;
+ALTER TABLE canvas_version ENABLE ROW LEVEL SECURITY;
+ALTER TABLE embedding_index ENABLE ROW LEVEL SECURITY;
+ALTER TABLE synix_conversation ENABLE ROW LEVEL SECURITY;
+ALTER TABLE synix_message ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ai_engine_config ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_session ENABLE ROW LEVEL SECURITY;
+
+-- Tier 1: Direct user_id column (most tables)
+CREATE POLICY user_isolation_vault ON vault
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_quest ON quest
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_capture ON capture_item
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_settings ON user_settings
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_ai_config ON ai_engine_config
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_session ON user_session
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_habit ON habit
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_notification ON notification
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_conversation ON synix_conversation
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_calendar ON calendar_event
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+CREATE POLICY user_isolation_time_block ON time_block
+    USING (user_id = current_setting('app.current_user_id')::uuid);
+
+-- Tier 2: Indirect via parent FK (vault_id → user_id)
+CREATE POLICY user_isolation_page ON page
+    USING (vault_id IN (
+        SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
+    ));
+
+CREATE POLICY user_isolation_folder ON folder
+    USING (vault_id IN (
+        SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
+    ));
+
+CREATE POLICY user_isolation_canvas ON canvas
+    USING (vault_id IN (
+        SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
+    ));
+
+-- Tier 3: Indirect via grandparent FK (page_id → vault_id → user_id)
+CREATE POLICY user_isolation_block ON block
+    USING (page_id IN (
+        SELECT id FROM page WHERE vault_id IN (
+            SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
+        )
+    ));
+
+CREATE POLICY user_isolation_page_version ON page_version
+    USING (page_id IN (
+        SELECT id FROM page WHERE vault_id IN (
+            SELECT id FROM vault WHERE user_id = current_setting('app.current_user_id')::uuid
+        )
+    ));
+```
+
+### FastAPI Middleware Integration
+
+```python
+# In every request handler, BEFORE any query:
+async def set_rls_context(db: AsyncSession, user_id: str):
+    """Set the PostgreSQL session variable used by RLS policies."""
+    await db.execute(
+        text("SET LOCAL app.current_user_id = :uid"),
+        {"uid": user_id}
+    )
+    # SET LOCAL scopes to the current transaction only.
+    # If the transaction is rolled back or commits, the variable is cleared.
+    # This prevents user_id leaking between requests in connection pools.
+```
+
+### RLS Enforcement Rules
+
+| Rule | Enforcement |
+|---|---|
+| App connects as `synapse_app` role, **never** `postgres` superuser | Environment config + CI check |
+| `SET LOCAL` (not `SET`) to scope variable to transaction | Prevents connection pool leaks |
+| Migration role (`synapse_admin`) is superuser but never used at runtime | Separate connection string for Alembic only |
+| RLS bypass test: CI runs a query as `synapse_app` for user_A, asserts zero rows for user_B's vault | Automated security regression test |
 
 ---
 
@@ -832,3 +990,13 @@ Merging them would require complex filtering logic and violate the "no calendar 
 
 ### 7. Why store `current_streak` on `HABIT` if it can be derived from `HABIT_LOG`?
 Performance. Calculating streaks from raw log entries on every page load requires a self-join with gap detection. Caching it on the parent row enables instant reads. The cached value is **recalculated from logs during conflict resolution** to prevent desynced streak counts.
+
+### 8. Why zero-pad the HLC counter to 6 digits?
+The HLC timestamp is stored as a TEXT column and used in `ORDER BY hlc_timestamp ASC` queries (sync outbox push, pull cursor). Without zero-padding, lexicographic ordering breaks when the counter exceeds 4 digits:
+
+```
+"1711814400000:9999:node_a"   → sorts AFTER  (9 > 1)
+"1711814400000:10000:node_a"  → sorts BEFORE (1 < 9) ← WRONG
+```
+
+Zero-padding to 6 digits (`000042` instead of `42`) guarantees correct lexicographic ordering up to 999,999 operations per millisecond per node — far beyond any realistic workload. This allows `ORDER BY hlc_timestamp ASC` on TEXT columns to produce causally correct results without a custom comparator in SQL.

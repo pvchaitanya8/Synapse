@@ -101,12 +101,16 @@ flowchart TD
 ### HLC Structure
 
 ```
-"1711814400000:0042:desktop_abc123"
+"1711814400000:000042:desktop_abc123"
  │                │    │
  │                │    └── node_id: unique device identifier
- │                └── counter: monotonic counter for same-millisecond events
+ │                └── counter: 6-digit zero-padded monotonic counter
  └── physical_time: milliseconds since Unix epoch
 ```
+
+> **Format string:** `f"{physical_time_ms}:{counter:06d}:{node_id}"`
+> Counter is ALWAYS 6 digits (e.g., `000001`, not `1`). This ensures
+> correct lexicographic ordering via `ORDER BY hlc_timestamp ASC` on TEXT columns.
 
 ### HLC Rules (Lamport + Physical Time Hybrid)
 
@@ -117,8 +121,8 @@ flowchart TD
     Event --> GetTime[Get system wall clock: now_ms]
     GetTime --> Compare{now_ms > last_hlc.physical_time?}
     
-    Compare -->|Yes: clock advanced normally| NewHLC["HLC = now_ms:0000:node_id"]
-    Compare -->|No: clock skew or same ms| Increment["HLC = last_hlc.physical_time<br/>: last_hlc.counter + 1<br/>: node_id"]
+    Compare -->|Yes: clock advanced normally| NewHLC["HLC = now_ms:000000:node_id"]
+    Compare -->|No: clock skew or same ms| Increment["HLC = last_hlc.physical_time<br/>: pad6(last_hlc.counter + 1)<br/>: node_id"]
     
     NewHLC --> Store[Store as event's hlc_timestamp]
     Increment --> Store
@@ -225,14 +229,14 @@ sequenceDiagram
 
     UI->>HLC: generate_hlc()
     HLC->>HLC: now_ms = Date.now()<br/>Compare with last_hlc
-    HLC-->>UI: "1711900000000:0001:desktop_a1"
+    HLC-->>UI: "1711900000000:000001:desktop_a1"
 
     UI->>UI: Compute content_hash = SHA-256(new_content)
 
     UI->>DB: BEGIN TRANSACTION
-    UI->>DB: UPDATE block SET<br/>content = new_content,<br/>content_hash = new_hash,<br/>hlc_timestamp = "1711900000000:0001:desktop_a1",<br/>updated_at = NOW()<br/>WHERE id = block_1
+    UI->>DB: UPDATE block SET<br/>content = new_content,<br/>content_hash = new_hash,<br/>hlc_timestamp = "1711900000000:000001:desktop_a1",<br/>updated_at = NOW()<br/>WHERE id = block_1
     
-    UI->>Outbox: INSERT INTO sync_outbox VALUES (<br/>  id: uuid(),<br/>  entity_type: 'block',<br/>  entity_id: 'block_1',<br/>  operation: 'UPDATE',<br/>  hlc_timestamp: "1711900000000:0001:desktop_a1",<br/>  payload: {full block JSON snapshot},<br/>  status: 'pending'<br/>)
+    UI->>Outbox: INSERT INTO sync_outbox VALUES (<br/>  id: uuid(),<br/>  entity_type: 'block',<br/>  entity_id: 'block_1',<br/>  operation: 'UPDATE',<br/>  hlc_timestamp: "1711900000000:000001:desktop_a1",<br/>  payload: {full block JSON snapshot},<br/>  status: 'pending'<br/>)
     UI->>DB: COMMIT
 
     Note over UI,Outbox: Write + outbox entry in SINGLE transaction<br/>guarantees atomic capture — no change is ever<br/>written without being queued for sync.
@@ -711,7 +715,7 @@ stateDiagram-v2
       "entity_type": "block",
       "entity_id": "550e8400-...",
       "operation": "UPDATE",
-      "hlc_timestamp": "1711900000000:0001:desktop_abc123",
+      "hlc_timestamp": "1711900000000:000001:desktop_abc123",
       "payload": { /* full entity snapshot */ }
     }
   ]
@@ -724,12 +728,12 @@ stateDiagram-v2
     {
       "entity_type": "block",
       "entity_id": "660f9500-...",
-      "client_hlc": "1711900000000:0001:desktop_abc123",
-      "server_hlc": "1711900001000:0003:mobile_b2c4",
+      "client_hlc": "1711900000000:000001:desktop_abc123",
+      "server_hlc": "1711900001000:000003:mobile_b2c4",
       "server_payload": { /* current server state */ }
     }
   ],
-  "server_hlc": "1711900001000:0010:server"
+  "server_hlc": "1711900001000:000010:server"
 }
 ```
 
@@ -779,12 +783,12 @@ GET /api/v1/sync/pull?since_hlc={hlc}&limit=500&entity_types=block,quest,page
       "entity_type": "quest",
       "entity_id": "770a0600-...",
       "operation": "INSERT",
-      "hlc_timestamp": "1711900001000:0003:mobile_b2c4",
+      "hlc_timestamp": "1711900001000:000003:mobile_b2c4",
       "payload": { /* full entity snapshot */ }
     }
   ],
   "has_more": false,
-  "latest_hlc": "1711900001000:0050:server",
+  "latest_hlc": "1711900001000:000050:server",
   "total_remaining": 0
 }
 ```
@@ -794,9 +798,9 @@ GET /api/v1/sync/pull?since_hlc={hlc}&limit=500&entity_types=block,quest,page
 ```
 // Response 200 OK
 {
-  "server_latest_hlc": "1711900001000:0050:server",
+  "server_latest_hlc": "1711900001000:000050:server",
   "pending_for_device": 120,
-  "device_last_seen_hlc": "1711800000000:0000:server",
+  "device_last_seen_hlc": "1711800000000:000000:server",
   "server_time_ms": 1711900002000
 }
 ```
@@ -848,3 +852,4 @@ These must hold true at ALL times.
 | 14 | **R2 orphans are garbage-collected** | Daily Celery job diffs R2 object keys against `file_attachment.cloud_object_key`. Orphans older than 24h are deleted. |
 | 15 | **Conflict resolution always notifies the user** | When LWW overwrites a local edit, a P2 notification is created with a link to Version History. |
 | 16 | **Local embedding is throttled** | Re-embedding queue processes blocks in batches of 10 with 100ms yield. Prevents CPU meltdown on large pull syncs. |
+| 17 | **HLC counter is always 6-digit zero-padded** | Format: `f"{ts}:{counter:06d}:{node}"`. Guarantees correct `ORDER BY hlc_timestamp ASC` on TEXT columns without lexicographic overflow bugs. |
