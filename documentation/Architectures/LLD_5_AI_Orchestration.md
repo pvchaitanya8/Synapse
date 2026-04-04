@@ -963,21 +963,27 @@ class SynapseRedactionHandler(BaseCallbackHandler):
         # vault content (due to RAG citation rules like "cite [block:id]").
         # Without redaction here, raw user content leaks to LangSmith
         # in the response payload even though the prompt was redacted.
+        #
+        # NOTE: LangChain 0.2+ uses Pydantic v2 where Generation/AIMessage
+        # are frozen models. Direct attribute assignment silently fails.
+        # We MUST use .copy(update={...}) to reconstruct the object.
         if not hasattr(response, 'generations'):
             return
         
-        for generation_list in response.generations:
-            for generation in generation_list:
+        for gen_idx, generation_list in enumerate(response.generations):
+            for item_idx, generation in enumerate(generation_list):
+                # --- Redact generation.text ---
                 text = generation.text if hasattr(generation, 'text') else ''
+                redacted_text = text
                 for block_id, content in self.block_content_map.items():
-                    if content and content in text:
-                        generation.text = text.replace(
+                    if content and content in redacted_text:
+                        redacted_text = redacted_text.replace(
                             content,
                             f"[REDACTED_QUOTE:block_{block_id[:8]}]"
                         )
-                        text = generation.text  # update for next iteration
                 
-                # Also redact from message content if present
+                # --- Redact generation.message.content ---
+                redacted_message = None
                 if hasattr(generation, 'message') and hasattr(generation.message, 'content'):
                     msg_text = generation.message.content
                     for block_id, content in self.block_content_map.items():
@@ -986,7 +992,18 @@ class SynapseRedactionHandler(BaseCallbackHandler):
                                 content,
                                 f"[REDACTED_QUOTE:block_{block_id[:8]}]"
                             )
-                    generation.message.content = msg_text
+                    # Reconstruct message (Pydantic v2 safe)
+                    redacted_message = generation.message.copy(
+                        update={"content": msg_text}
+                    )
+                
+                # Reconstruct generation object (Pydantic v2 safe)
+                update_dict = {"text": redacted_text}
+                if redacted_message is not None:
+                    update_dict["message"] = redacted_message
+                response.generations[gen_idx][item_idx] = generation.copy(
+                    update=update_dict
+                )
 ```
 
 > **Design Note (Post-Review Fix #1):** The original handler attempted to match
@@ -999,6 +1016,14 @@ class SynapseRedactionHandler(BaseCallbackHandler):
 > `pass`, which meant the LLM's generated response — containing verbatim quotes
 > from RAG citations — leaked raw vault content to LangSmith in the response
 > payload. Both prompt AND response must be redacted for zero-leakage.
+>
+> **Design Note (Post-Review Fix #3):** LangChain's `Generation` and `AIMessage`
+> are Pydantic v2 frozen models — direct attribute assignment (`generation.text = x`)
+> silently no-ops. The handler uses `.copy(update={...})` to reconstruct objects.
+> **Mandatory day-1 test:** Write a pytest that instantiates the handler with a
+> known `block_content_map`, fires `on_llm_start` and `on_llm_end` with synthetic
+> data containing that content, and asserts the output contains only
+> `[REDACTED...]` / `[REDACTED_QUOTE:...]` placeholders.
 
 ### What Gets Sent to LangSmith
 

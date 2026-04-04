@@ -743,6 +743,12 @@ stateDiagram-v2
 
 ### Rate Limiting & Drift Guards
 
+> [!CAUTION]
+> **Rate limiting is a LAUNCH-DAY requirement, not a 1,000 DAU concern.**
+> A single malicious user with a script can hammer `POST /sync/push` on the day
+> you post to Product Hunt and take down the Railway database for everyone.
+> `slowapi` is a ~15-minute FastAPI integration. Ship it before public launch.
+
 | Endpoint | Rate Limit | Enforcement |
 |---|---|---|
 | `POST /sync/push` | Max 100 changes per request, max 10 requests/min per user | FastAPI middleware (Redis-backed token bucket via `slowapi`) |
