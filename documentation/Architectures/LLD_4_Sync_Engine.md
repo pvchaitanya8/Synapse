@@ -338,9 +338,13 @@ sequenceDiagram
         end
 
         opt Entity is a Block with changed content_hash
-            Sync->>Embed: Re-embed block in local ChromaDB
+            Sync->>Sync: Queue block for re-embedding<br/>(NOT immediate — added to embedding_queue)
         end
     end
+
+    Note over Sync,Embed: === Throttled Embedding Queue ===<br/>Blocks are re-embedded in background with<br/>concurrency = 1, batch_size = 10, yield 100ms<br/>between batches to prevent CPU meltdown.<br/>UI shows: "🔍 Indexing 47/200 notes..."<br/>Queue persists across app lock/unlock cycles.
+
+    Sync->>Embed: Process embedding_queue<br/>(batch of 10, then yield 100ms)
 
     Sync->>Cursor: UPDATE sync_cursor<br/>SET last_pulled_hlc = latest_hlc
 
@@ -420,6 +424,11 @@ sequenceDiagram
         
         Resolver->>DB: UPDATE block SET content = server_content<br/>WHERE id = block_1
         Resolver->>DB: DELETE FROM sync_outbox<br/>WHERE entity_id = block_1
+
+        Note over Resolver: === Conflict Notification ===
+        Resolver->>DB: INSERT INTO notification<br/>priority = 'P2',<br/>title = 'Sync conflict resolved',<br/>body = 'A newer version of a block in "Page Title"<br/>was synced. Your version was saved to Version History.',<br/>action_url = '/page/{page_id}/history'
+        Note over Resolver: User sees: "⚡ Sync conflict resolved on<br/>'Page Title'. Your version saved to history. [View History]"
+
         Note over Resolver: Server version accepted. Desktop version in history.
     else Desktop wins (desktop HLC is newer)
         Note over Resolver: Keep desktop version locally.<br/>It will push and overwrite server in next cycle.
@@ -473,6 +482,16 @@ sequenceDiagram
     Celery->>PG: DELETE FROM sync_outbox WHERE status = 'synced'<br/>AND synced_at < NOW() - INTERVAL '7 days'
 
     Note over Celery: Outbox entries cleaned after 7 days post-sync.
+
+    Note over Celery: === R2 Orphan Cleanup ===
+
+    Celery->>Celery: Scheduled job: daily at 04:00 UTC
+    Celery->>R2: LIST objects under users/{user_id}/
+    Celery->>PG: SELECT cloud_object_key FROM file_attachment<br/>WHERE user_id = X
+    Celery->>Celery: Diff: orphans = R2_keys - DB_keys<br/>Filter: only objects older than 24 hours<br/>(grace period for in-flight two-phase syncs)
+    Celery->>R2: DELETE orphaned objects
+
+    Note over Celery: Prevents storage cost leaks from<br/>failed two-phase file syncs (binary uploaded<br/>but metadata push failed).
 ```
 
 ### Flow 7: File Attachment Sync
@@ -714,6 +733,40 @@ stateDiagram-v2
 }
 ```
 
+### Rate Limiting & Drift Guards
+
+| Endpoint | Rate Limit | Enforcement |
+|---|---|---|
+| `POST /sync/push` | Max 100 changes per request, max 10 requests/min per user | FastAPI middleware (Redis-backed token bucket via `slowapi`) |
+| `GET /sync/pull` | Max 5 requests/min per user | Same |
+| `POST /files/upload` | Max 5 uploads/min per user, max 50MB per file | Same + `Content-Length` header check |
+| All endpoints | HTTP 429 on violation | Response includes `Retry-After` header |
+
+#### Server-Side HLC Clock Drift Guard
+
+```python
+MAX_CLOCK_DRIFT_MS = 5 * 60 * 1000  # 5 minutes
+
+def validate_hlc_drift(incoming_hlc: str, server_time_ms: int) -> None:
+    client_time = int(incoming_hlc.split(":")[0])
+    if client_time > server_time_ms + MAX_CLOCK_DRIFT_MS:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "error": "CLOCK_DRIFT",
+                "message": "Client clock is too far ahead of server time.",
+                "server_time_ms": server_time_ms,
+                "client_time_ms": client_time,
+                "max_drift_ms": MAX_CLOCK_DRIFT_MS
+            }
+        )
+```
+
+When a client receives `CLOCK_DRIFT`, it must:
+1. Reset its local `hlc_state.physical_time` to `server_time_ms`
+2. Reset its `hlc_state.counter` to `0`
+3. Retry the push with corrected HLCs
+
 ### `GET /api/v1/sync/pull`
 
 ```
@@ -766,6 +819,10 @@ GET /api/v1/sync/pull?since_hlc={hlc}&limit=500&entity_types=block,quest,page
 | **Two new blocks at same LexoRank** | UUID-based tiebreak recomputes one block's ordering_index. | Deterministic, no user action needed. |
 | **Parent deleted, child exists** | Cascading tombstone: if page is deleted, all its blocks are also tombstoned. | Server validates referential integrity before accepting deletes. |
 | **`viewport_state` on Canvas** | **NOT synced** — this is per-device camera position. | Each device maintains its own viewport. |
+| **HLC future clock poisoning** | Server rejects any HLC with `physical_time > server_time + 5 minutes`. Returns `CLOCK_DRIFT` error with server time. | Client resets its HLC state to server time and retries. |
+| **LexoRank string degradation** | When any `ordering_index` exceeds 50 characters, a background rebalance is triggered for that page. | Rebalance reassigns all blocks to evenly-spaced LexoRank values ("a", "b", "c", ...). New indexes sync via normal push. |
+| **R2 file orphan (failed two-phase sync)** | Binary uploaded to R2 but metadata push failed → orphaned object with no DB reference. | Daily Celery job at 04:00 UTC diffs R2 objects against `file_attachment` table. Deletes orphans older than 24 hours. |
+| **JWT expires while offline** | JWT gates **sync only**, not local access. Local data is gated by PIN+DEK (LLD 3), completely independent of JWT. | User continues full offline access. On reconnect, silent OAuth re-auth → new JWT → sync resumes. |
 
 ---
 
@@ -787,3 +844,7 @@ These must hold true at ALL times.
 | 10 | **Sync is idempotent** | Duplicate push with same HLC = no-op. Safe to retry any failed batch. |
 | 11 | **Only one sync cycle runs at a time** | Mutex lock prevents concurrent push/pull from racing on outbox or cursor. |
 | 12 | **Mobile writes always succeed** | Mobile is online-only — writes go directly to PostgreSQL via REST API. No outbox needed. |
+| 13 | **Server rejects future-poisoned HLCs** | `MAX_CLOCK_DRIFT_MS = 300000` (5 min). Any HLC with physical_time beyond this is rejected with `CLOCK_DRIFT`. |
+| 14 | **R2 orphans are garbage-collected** | Daily Celery job diffs R2 object keys against `file_attachment.cloud_object_key`. Orphans older than 24h are deleted. |
+| 15 | **Conflict resolution always notifies the user** | When LWW overwrites a local edit, a P2 notification is created with a link to Version History. |
+| 16 | **Local embedding is throttled** | Re-embedding queue processes blocks in batches of 10 with 100ms yield. Prevents CPU meltdown on large pull syncs. |

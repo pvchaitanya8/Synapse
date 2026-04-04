@@ -674,17 +674,32 @@ sequenceDiagram
 
     LGLite->>Inst: Validate against CreateQuest schema
 
-    alt Schema valid
+    alt Schema valid (attempt 1)
         Inst-->>LGLite: Valid ✅
         LGLite->>DB: INSERT INTO quest<br/>title="Review chapter 3", priority="medium"<br/>hlc_timestamp = local HLC
         LGLite->>Outbox: INSERT INTO sync_outbox<br/>entity_type='quest', operation='INSERT'
         LGLite-->>UI: { success: true, quest: {...} }
         UI-->>U: "✅ Quest created: Review chapter 3"
-    else Schema INVALID (malicious or malformed output)
+    else Schema INVALID (attempt 1 of 3)
         Inst-->>LGLite: Invalid ❌<br/>Reason: "priority must be one of: none, low, medium, high, urgent"
-        LGLite->>LGLite: DO NOT write to database
-        LGLite-->>UI: { error: "LLM output failed validation" }
-        UI-->>U: "⚠️ I couldn't process that—the local model<br/>returned an invalid response. Try rephrasing."
+
+        Note over LGLite: === Self-Healing Retry Loop ===<br/>max_retries = 3<br/>Reduce temperature on each retry
+
+        loop Retry (up to 2 more attempts)
+            LGLite->>Ollama: Retry with:<br/>temperature = max(0.1, 0.7 - attempt * 0.2)<br/>system_prompt += "Your previous output was invalid:<br/>{error}. Fix the JSON output."
+            Ollama-->>LGLite: Corrected response
+            LGLite->>Inst: Re-validate
+
+            alt Valid on retry
+                Inst-->>LGLite: Valid ✅
+                LGLite->>DB: Execute tool call
+                Note over LGLite: Success on attempt N
+            else Still invalid after 3 attempts
+                LGLite->>LGLite: DO NOT write to database
+                LGLite-->>UI: { error: "LLM output failed validation" }
+                UI-->>U: "⚠️ I couldn't process that—the local model<br/>returned an invalid response after 3 attempts.<br/>Try rephrasing or switching to a cloud model."
+            end
+        end
     end
 
     Note over U,Outbox: Data NEVER leaves the machine during this flow.<br/>Only the validated quest result syncs to cloud via outbox.
@@ -917,20 +932,29 @@ flowchart TD
 
 ```python
 class SynapseRedactionHandler(BaseCallbackHandler):
-    """Custom LangSmith callback that strips vault content from traces."""
+    """Custom LangSmith callback that strips vault content from traces.
+    
+    Uses content-map replacement: during prompt construction, a map of
+    {block_id: raw_content} is built. This handler replaces every raw
+    content string with a redacted placeholder before the trace is sent
+    to LangSmith. This guarantees redaction regardless of prompt format.
+    """
 
-    def __init__(self, user_block_ids: set[str]):
-        self.block_ids = user_block_ids
+    def __init__(self, block_content_map: dict[str, str]):
+        # block_content_map = {block_id: raw_content_string}
+        # Built during the RAG retrieval step when blocks are fetched
+        self.block_content_map = block_content_map
 
     def on_llm_start(self, serialized, prompts, **kwargs):
-        # Redact block content from prompts before sending to LangSmith
+        # Replace each raw block content with a redacted placeholder
         redacted_prompts = []
         for prompt in prompts:
-            for block_id in self.block_ids:
-                prompt = prompt.replace(
-                    f"[block:{block_id}]",
-                    f"[REDACTED:block_{block_id[:8]}]"
-                )
+            for block_id, content in self.block_content_map.items():
+                if content in prompt:
+                    prompt = prompt.replace(
+                        content,
+                        f"[REDACTED:block_{block_id[:8]}]"
+                    )
             redacted_prompts.append(prompt)
         return redacted_prompts
 
@@ -939,6 +963,12 @@ class SynapseRedactionHandler(BaseCallbackHandler):
         # Keep citation structure but remove quoted text
         pass
 ```
+
+> **Design Note (Post-Review Fix):** The original handler attempted to match
+> `[block:{block_id}]` markers that were never inserted into the RAG prompt.
+> This was a privacy bug — raw vault content would have leaked to LangSmith.
+> The corrected handler uses a content-map built during retrieval, ensuring
+> every byte of user content is replaced before the trace leaves the server.
 
 ### What Gets Sent to LangSmith
 
@@ -964,6 +994,7 @@ flowchart TD
 
     subgraph ContextWindow ["LLM Context Window"]
         System[System Prompt<br/>~500 tokens fixed]
+        Summary[Conversation Summary<br/>~300 tokens compressed<br/>Auto-generated from msgs 1-N]
         Recent[Last 10 Messages<br/>~2000 tokens sliding window]
         RAG[Retrieved Context<br/>~3000 tokens per query]
         Budget[Remaining Budget<br/>Model's max context - used]
@@ -973,6 +1004,7 @@ flowchart TD
         Local[Last 10 Messages<br/>Circular buffer<br/>Older messages dropped]
     end
 
+    Full -->|Summarize old msgs,<br/>keep last 10| Summary
     Full -->|Trim to last 10 for LLM call| Recent
     Local -->|Same 10-message window| Recent
 
@@ -981,12 +1013,59 @@ flowchart TD
     style LocalMemory fill:#e3f2fd
 ```
 
+### Conversation Summarization (Deep Sessions)
+
+When a conversation exceeds 10 messages, older messages are **compressed into a summary** rather than simply dropped:
+
+```python
+def summarize_old_messages(messages: list[dict], cutoff: int = 10) -> str:
+    """Compress messages beyond the sliding window into a summary paragraph."""
+    if len(messages) <= cutoff:
+        return None  # No summarization needed
+    
+    old_messages = messages[:-cutoff]
+    
+    # Use Tier 2 SLM (cheap, fast) to generate summary
+    summary = litellm.chat(
+        model=user_config.tier2_model,
+        messages=[{
+            "role": "system",
+            "content": "Compress this conversation into a single paragraph "
+                       "preserving: key decisions, user preferences, and topic focus."
+        }, {
+            "role": "user",
+            "content": format_messages(old_messages)
+        }],
+        max_tokens=200
+    )
+    
+    # Store as special system_summary message
+    save_synix_message(
+        conversation_id=conv_id,
+        role="system_summary",
+        content=summary
+    )
+    return summary
+```
+
+**Context window with summarization:**
+```
+[System Prompt]           ~500 tokens
+[Conversation Summary]    ~300 tokens  ← compressed history
+[Last 10 Messages]        ~2,000 tokens
+[RAG Retrieved Context]   ~3,000 tokens
+[Response Budget]         remaining
+```
+
+This preserves the "thesis" of deep research sessions without exploding context.
+
 ### Context Budget Allocation
 
 | Component                | Token Budget              | Strategy                                                                 |
 | ------------------------ | ------------------------- | ------------------------------------------------------------------------ |
 | **System Prompt**        | ~500 fixed                | RAG rules, citation requirements, tool definitions                       |
-| **Conversation History** | ~2,000 (last 10 messages) | Sliding window. Oldest trimmed first.                                    |
+| **Conversation Summary** | ~300 (auto-compressed)    | Tier 2 SLM summarizes old messages when window slides. Preserves context. |
+| **Conversation History** | ~2,000 (last 10 messages) | Sliding window. Oldest summarized, then trimmed.                         |
 | **Retrieved Context**    | ~3,000 (top 10 blocks)    | Blocks sorted by relevance score. Lowest-scoring dropped if over budget. |
 | **LLM Response**         | Remaining                 | Typically 500-2,000 tokens                                               |
 
@@ -1051,7 +1130,7 @@ stateDiagram-v2
 | 6   | **Tier 0 never calls an LLM**                               | Pure regex + spaCy NER. Zero tokens, zero cost, zero latency.                                |
 | 7   | **Tier escalation only goes UP, never down**                | Once a request escalates to Tier 4, it stays at Tier 4. No mid-flight downgrade.             |
 | 8   | **MCP exposes ONLY the same tools Synix has**               | Tool registry is shared. External agents cannot access Local Vaults or unapproved functions. |
-| 9   | **LangSmith traces NEVER contain vault content**            | Custom redaction callback strips all block content before transmission                       |
+| 9   | **LangSmith traces NEVER contain vault content**            | Content-map redaction handler replaces raw block text with `[REDACTED:block_id]` before trace transmission |
 | 10  | **Semantic cache invalidates on content change**            | Cache key = hash(query_embedding + doc_version_hash). Any block update → auto-miss.          |
 | 11  | **Minimal Mode disables ALL AI pathways**                   | Global kill switch. No embeddings, no LLM calls, no proactive features.                      |
 | 12  | **Conversation memory is bounded**                          | 10-message sliding window for LLM context. Full history stored but not sent to LLM.          |

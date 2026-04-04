@@ -27,7 +27,7 @@
 ```mermaid
 flowchart TD
     subgraph UserInput [User Input]
-        PIN[Master PIN<br/>e.g. 6+ digits]
+        PIN[Master Passphrase<br/>8+ chars, alphanumeric]
     end
 
     subgraph KeyDerivation [Key Derivation Layer]
@@ -107,7 +107,7 @@ flowchart TD
 
 | Key | Generation | Storage | Lifetime |
 |---|---|---|---|
-| **Master PIN** | User-chosen, 6+ chars | Never stored anywhere. Entered on each unlock. | Session-scoped (input discarded after KDF) |
+| **Master PIN** | User-chosen, 8+ alphanumeric chars (strength meter enforced) | Never stored anywhere. Entered on each unlock. | Session-scoped (input discarded after KDF) |
 | **KEK** | `Argon2id(PIN, salt, m=64MB, t=3, p=4)` | Never stored. Derived transiently, used to unwrap DEK, then discarded from RAM. | Microseconds — exists only during unwrap operation |
 | **DEK (per vault)** | `crypto.getRandomValues(32)` — true CSPRNG | Wrapped: `AES-256-GCM(DEK, KEK)` stored in `vault.meta` file. Plaintext: held in RAM only while app is unlocked. | Permanent — generated once, never regenerated |
 | **File Subkey** | `HKDF-SHA256(DEK, salt=file_uuid, info="file_enc")` | Never stored — deterministically derived from DEK + file UUID | Derived on demand for each file read/write |
@@ -129,11 +129,13 @@ sequenceDiagram
 
     Note over U,DB: Step 5 of Onboarding: Local Cryptographic Setup
 
-    U->>UI: Enters new Master PIN (e.g. "847291")
+    U->>UI: Enters new Master PIN (e.g. "Th3sis2026!")
     U->>UI: Confirms Master PIN (re-entry)
-    UI->>UI: Validate: PIN match ✅, length ≥ 6 ✅
+    UI->>UI: Validate: PIN match ✅, length ≥ 8 ✅,<br/>strength meter ≥ GOOD ✅
 
-    UI->>Tauri: init_crypto(pin: "847291")
+    Note over UI: Strength Meter Levels:<br/>WEAK: digits only or < 8 chars → BLOCKED<br/>FAIR: 8+ chars, single class → WARNING<br/>GOOD: 8+ chars, 2+ classes → ACCEPTED<br/>STRONG: 12+ chars, 3+ classes → RECOMMENDED
+
+    UI->>Tauri: init_crypto(pin: "Th3sis2026!")
 
     Note over Tauri: === Generate Argon2id Parameters ===
 
@@ -142,7 +144,7 @@ sequenceDiagram
 
     Note over Tauri: === Derive KEK from PIN ===
 
-    Tauri->>Tauri: KEK = Argon2id(<br/>  password: "847291",<br/>  salt: argon2_salt,<br/>  params: argon2_params,<br/>  output_len: 32 bytes<br/>)
+    Tauri->>Tauri: KEK = Argon2id(<br/>  password: "Th3sis2026!",<br/>  salt: argon2_salt,<br/>  params: argon2_params,<br/>  output_len: 32 bytes<br/>)
 
     Note over Tauri: === Generate DEK (one per vault) ===
 
@@ -173,6 +175,8 @@ sequenceDiagram
     Tauri->>DB: sqlite3_open("local_vault.db")
     Tauri->>DB: PRAGMA key = hex(DEK_local)
     Tauri->>DB: PRAGMA cipher_page_size = 4096
+    Tauri->>DB: PRAGMA journal_mode = WAL
+    Tauri->>DB: PRAGMA busy_timeout = 5000
     Tauri->>DB: CREATE TABLE page (...)
     Tauri->>DB: CREATE TABLE block (...)
     Tauri->>DB: CREATE TABLE page_version (...)
@@ -180,6 +184,8 @@ sequenceDiagram
 
     Tauri->>DB: sqlite3_open("cloud_cache.db")
     Tauri->>DB: PRAGMA key = hex(DEK_cloud_cache)
+    Tauri->>DB: PRAGMA journal_mode = WAL
+    Tauri->>DB: PRAGMA busy_timeout = 5000
     Tauri->>DB: CREATE TABLE sync_outbox (...)
     Tauri->>DB: CREATE TABLE sync_cursor (...)
     Tauri->>DB: ... (all cloud-synced entity tables)
@@ -206,7 +212,7 @@ sequenceDiagram
     Note over U,Edge: App is LOCKED. DEKs are NOT in RAM.<br/>Databases are cryptographically sealed.
 
     U->>UI: Enters Master PIN
-    UI->>Tauri: unlock(pin: "847291")
+    UI->>Tauri: unlock(pin: "Th3sis2026!")
 
     Tauri->>FS: Read local_vault.meta
     FS-->>Tauri: { argon2_salt, argon2_params, wrapped_dek, nonce, auth_tag }
@@ -315,9 +321,9 @@ sequenceDiagram
     U->>UI: Click "Change Master PIN"
 
     UI->>U: Prompt: "Enter current PIN"
-    U->>UI: Enters current PIN: "847291"
+    U->>UI: Enters current PIN: "Th3sis2026!"
 
-    UI->>Tauri: verify_pin(old_pin: "847291")
+    UI->>Tauri: verify_pin(old_pin: "Th3sis2026!")
 
     Tauri->>FS: Read local_vault.meta
     Tauri->>Tauri: old_KEK = Argon2id(old_pin, salt, params)
@@ -376,15 +382,15 @@ sequenceDiagram
 
     Note over U,FS: Brute-force protection via Argon2id cost + attempt limits
 
-    U->>UI: Enter PIN: "000000" (wrong)
-    UI->>Tauri: unlock(pin: "000000")
-    Tauri->>Tauri: KEK = Argon2id("000000", salt, params)<br/>⏱ Takes ~1 second (64MB memory-hard)
+    U->>UI: Enter PIN: "wrongpass" (wrong)
+    UI->>Tauri: unlock(pin: "wrongpass")
+    Tauri->>Tauri: KEK = Argon2id("wrongpass", salt, params)<br/>⏱ Takes ~1 second (64MB memory-hard)
     Tauri->>Tauri: AES-256-GCM-Decrypt → auth_tag mismatch → FAIL
     Tauri-->>UI: { error: "invalid_pin", attempt: 1, max: 10 }
     UI->>U: "Incorrect PIN (1/10)"
 
-    U->>UI: Enter PIN: "111111" (wrong)
-    UI->>Tauri: unlock(pin: "111111")
+    U->>UI: Enter PIN: "badguess1" (wrong)
+    UI->>Tauri: unlock(pin: "badguess1")
     Tauri->>Tauri: Argon2id → Decrypt → FAIL
     Tauri-->>UI: { error: "invalid_pin", attempt: 2, max: 10 }
     UI->>U: "Incorrect PIN (2/10)"
@@ -401,7 +407,7 @@ sequenceDiagram
     Tauri-->>UI: { error: "max_attempts_reached", cooldown_seconds: 600 }
     UI->>U: "Maximum attempts reached.<br/>Wait 10 minutes or restart the app."
 
-    Note over U,FS: IMPORTANT: Data is NEVER destroyed on failed attempts.<br/>Argon2id's memory-hard cost (64MB, ~1s per attempt)<br/>makes brute-force economically infeasible.<br/>10 attempts × 1s each = worst case 10 seconds of compute,<br/>but the cooldown multiplies wall-clock time to 15+ minutes.<br/>A 6-digit PIN has 1,000,000 combinations.<br/>At 1 attempt per second = 11.5 DAYS of continuous compute.
+    Note over U,FS: IMPORTANT: Data is NEVER destroyed on failed attempts.<br/>Argon2id's memory-hard cost (64MB, ~1s per attempt)<br/>makes brute-force economically infeasible.<br/><br/>Brute-force analysis (dedicated GPU, 24GB VRAM):<br/>GPU can run ~375 parallel Argon2id (64MB each) = ~125 candidates/sec.<br/><br/>8-char alphanumeric PIN: 62^8 = 218 trillion combinations<br/>→ ~55,000 YEARS at 125/sec on dedicated hardware.<br/><br/>Even a weak 8-digit numeric PIN: 10^8 = 100M combinations<br/>→ ~9.2 DAYS on dedicated hardware (vs 2.2 hours for 6-digit).<br/><br/>The strength meter enforces a minimum of 8 chars with<br/>mixed character classes, making brute-force infeasible.
 ```
 
 ### Flow 6: Account Deletion (Offboarding)
@@ -667,4 +673,5 @@ These invariants must hold true at ALL times. Any violation is a critical securi
 | 9 | **File attachments encrypted with per-file subkeys** | HKDF(DEK, file_uuid) — compromise of one file's ciphertext doesn't help decrypt others if DEK is unknown. |
 | 10 | **PIN reset never touches database files** | Only the 32-byte wrapped DEK in vault.meta changes. No re-encryption risk. |
 | 11 | **vault.meta update is atomic** | Write-then-rename prevents corruption on crash during PIN reset. |
-| 12 | **Argon2id cost makes brute-force infeasible** | 64MB memory-hard, ~1s per attempt. 6-digit PIN = 11.5 days continuous compute minimum. |
+| 12 | **Argon2id cost makes brute-force infeasible** | 64MB memory-hard, ~1s per attempt. 8-char alphanumeric = ~55,000 years on dedicated GPU. |
+| 13 | **SQLite WAL mode is always enabled** | `PRAGMA journal_mode=WAL` set on every `sqlite3_open`. Allows concurrent readers + writer without UI freezes. |
