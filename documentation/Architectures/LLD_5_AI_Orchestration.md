@@ -101,15 +101,15 @@ flowchart TD
 
     Input --> T0{Tier 0: spaCy + Regex}
 
-    T0 -->|Pattern match:<br/>"Remind me at 5pm"<br/>"Delete task X"| T0Action[Direct Action<br/>Zero tokens, instant<br/>FREE]
+    T0 -->|"Pattern match:<br>Remind me at 5pm<br>Delete task X"| T0Action[Direct Action<br>Zero tokens, instant<br>FREE]
 
-    T0 -->|No pattern match:<br/>needs understanding| T2{Tier 2: Function-Calling SLM<br/>Gorilla / Hermes 3}
+    T0 -->|"No pattern match:<br>needs understanding"| T2{Tier 2: Function-Calling SLM<br>Gorilla / Hermes 3}
 
-    T2 -->|Clean tool call:<br/>'{"tool":"create_quest",...}'| T2Action[Execute Tool Call<br/>~0.001 cents, <500ms]
+    T2 -->|"Clean tool call:<br>{tool:create_quest,...}"| T2Action[Execute Tool Call<br>~0.001 cents, <500ms]
 
-    T2 -->|Failed / ambiguous /<br/>multi-step needed| T4{Tier 4: Heavyweight LLM<br/>GPT-4o / Claude Sonnet}
+    T2 -->|"Failed / ambiguous /<br>multi-step needed"| T4{Tier 4: Heavyweight LLM<br>GPT-4o / Claude Sonnet}
 
-    T4 --> T4Action[Full Agent Workflow<br/>LangGraph multi-step<br/>~1-5 cents, 2-10s]
+    T4 --> T4Action[Full Agent Workflow<br>LangGraph multi-step<br>~1-5 cents, 2-10s]
 
     style T0 fill:#c8e6c9,stroke:#2e7d32
     style T2 fill:#fff9c4,stroke:#f9a825
@@ -121,11 +121,11 @@ flowchart TD
 
 ### Escalation Rules
 
-| Tier | Model Type | When Used | Cost | Latency | Example Inputs |
-|---|---|---|---|---|---|
-| **0** | spaCy + Regex | Deterministic patterns with clear structure | Free | <10ms | "Remind me at 5pm", "Mark task done", "Show my schedule" |
-| **2** | Function-Calling SLM | Ambiguous NL that needs intent classification + single tool call | ~$0.001 | <500ms | "Schedule a meeting with Dr. Smith next Tuesday", "Create a task to review chapter 3" |
-| **4** | Heavyweight / Reasoning | Multi-step reasoning, RAG, complex chains, writing assistance | ~$0.01-0.05 | 2-10s | "What conflicts exist between my Theory A and Paper B notes?", "Summarize all my research on neural plasticity and create an outline" |
+| Tier  | Model Type              | When Used                                                        | Cost        | Latency | Example Inputs                                                                                                                        |
+| ----- | ----------------------- | ---------------------------------------------------------------- | ----------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **0** | spaCy + Regex           | Deterministic patterns with clear structure                      | Free        | <10ms   | "Remind me at 5pm", "Mark task done", "Show my schedule"                                                                              |
+| **2** | Function-Calling SLM    | Ambiguous NL that needs intent classification + single tool call | ~$0.001     | <500ms  | "Schedule a meeting with Dr. Smith next Tuesday", "Create a task to review chapter 3"                                                 |
+| **4** | Heavyweight / Reasoning | Multi-step reasoning, RAG, complex chains, writing assistance    | ~$0.01-0.05 | 2-10s   | "What conflicts exist between my Theory A and Paper B notes?", "Summarize all my research on neural plasticity and create an outline" |
 
 ### Tier 0 Pattern Catalog
 
@@ -135,11 +135,11 @@ TIER_0_PATTERNS = [
     (r"^remind me (?:to )?(.*) (?:at|by) (\d{1,2}(?::\d{2})?\s*(?:am|pm)?)$", "create_quest_reminder"),
     (r"^mark (?:task |quest )?['\"](.+)['\"] (?:as )?done$", "complete_quest"),
     (r"^delete (?:task |quest )?['\"](.+)['\"]$", "delete_quest"),
-    
+
     # Calendar shortcuts
     (r"^(?:show|what'?s) (?:my )?(?:schedule|calendar) (?:for )?(today|tomorrow|this week)$", "read_calendar"),
     (r"^cancel (?:my )?(?:meeting|event) ['\"](.+)['\"]$", "delete_calendar_event"),
-    
+
     # Navigation shortcuts
     (r"^(?:open|go to|show) (?:page |note )?['\"](.+)['\"]$", "navigate_to_page"),
     (r"^(?:search|find) ['\"](.+)['\"]$", "search_vaults"),
@@ -228,24 +228,24 @@ class SynixState(TypedDict):
     messages: Annotated[list, add_messages]
     conversation_id: str
     user_id: str
-    
+
     # Context
     active_vault_ids: list[str]       # User's cloud vault UUIDs
     excluded_page_ids: list[str]      # Pages with exclude_from_ai=true
     user_engine_config: dict          # Active AI_ENGINE_CONFIG
-    
+
     # RAG Context (populated by retrieval node)
     retrieved_blocks: list[dict]      # [{block_id, page_id, page_title, content, score}]
-    
+
     # Tool Execution
     pending_tool_calls: list[dict]    # Instructor-validated tool call schemas
     tool_results: list[dict]          # Results from executed tools
-    
+
     # Output
     final_answer: str
     citations: list[dict]             # [{page_id, block_id, snippet}]
     write_severity: str               # 'passive' or 'active_destructive'
-    
+
     # Routing
     current_tier: int                 # 0, 2, or 4
     requires_user_approval: bool      # True for destructive writes
@@ -259,25 +259,25 @@ class SynixState(TypedDict):
 flowchart TD
     subgraph Desktop ["Desktop Client (Tauri)"]
         Input[User Input via Synix Chat]
-        
+
         LGLite[LangGraph-Lite<br/>Single-Tool Router]
-        
+
         subgraph ToolExec ["Local Tool Execution"]
             ReadPage[read_cloud_page<br/>From cloud_cache.db]
             CreateQuest[create_quest<br/>Write to cloud_cache.db]
             SearchNotes[search_notes<br/>Query ChromaDB]
         end
-        
+
         LocalLLM[User LLM<br/>localhost:11434]
         Instructor[Instructor<br/>Schema Validator]
-        
+
         Input --> LGLite
         LGLite -->|Single prompt| LocalLLM
         LocalLLM -->|Raw response| Instructor
         Instructor -->|Valid tool call| ToolExec
         ToolExec -->|Result| LGLite
         LGLite -->|Final output| Response[Display to User]
-        
+
         ToolExec -->|Writes| Outbox[sync_outbox<br/>Queue for cloud sync]
     end
 
@@ -287,15 +287,15 @@ flowchart TD
 
 ### LangGraph-Lite Capability Boundary
 
-| Capability | Cloud LangGraph | LangGraph-Lite | Why |
-|---|---|---|---|
-| Single tool call | ✅ | ✅ | Core capability |
-| Multi-step chains | ✅ | ❌ | Requires stateful workflow engine too complex for edge |
-| RAG with pgvector | ✅ | ❌ | No pgvector locally. Uses ChromaDB for local search only |
-| Multi-agent delegation | ✅ | ❌ | Agent-to-agent handoff requires cloud orchestrator |
-| Conversational memory | ✅ (PostgreSQL) | ✅ (SQLite, last 10 msgs) | Limited local window |
-| Guardrails pre-filter | ✅ (server-side) | N/A | Not needed — only Cloud Vault data accessed via cache |
-| Instructor validation | ✅ | ✅ | **Mandatory.** Zero-trust: validate before sync. |
+| Capability             | Cloud LangGraph  | LangGraph-Lite            | Why                                                      |
+| ---------------------- | ---------------- | ------------------------- | -------------------------------------------------------- |
+| Single tool call       | ✅               | ✅                        | Core capability                                          |
+| Multi-step chains      | ✅               | ❌                        | Requires stateful workflow engine too complex for edge   |
+| RAG with pgvector      | ✅               | ❌                        | No pgvector locally. Uses ChromaDB for local search only |
+| Multi-agent delegation | ✅               | ❌                        | Agent-to-agent handoff requires cloud orchestrator       |
+| Conversational memory  | ✅ (PostgreSQL)  | ✅ (SQLite, last 10 msgs) | Limited local window                                     |
+| Guardrails pre-filter  | ✅ (server-side) | N/A                       | Not needed — only Cloud Vault data accessed via cache    |
+| Instructor validation  | ✅               | ✅                        | **Mandatory.** Zero-trust: validate before sync.         |
 
 ---
 
@@ -443,22 +443,22 @@ class ExtractActionItems(BaseModel):
 
 Only tools that can operate on the local `cloud_cache.db`:
 
-| Tool | Available | Notes |
-|---|---|---|
-| `ReadCloudPage` | ✅ | Reads from local SQLite cloud cache |
-| `SearchVaultContent` | ✅ | Queries local ChromaDB (not pgvector) |
-| `CreateQuest` | ✅ | Writes to local DB → outbox → sync |
-| `UpdateQuest` | ✅ | Same |
-| `CompleteQuest` | ✅ | Same |
-| `CreateCalendarEvent` | ✅ | Same |
-| `ReadCalendar` | ✅ | Reads from local cache |
-| `ListQuests` | ✅ | Reads from local cache |
-| `GetRelatedNotes` | ✅ | Local ChromaDB search |
-| `GetKnowledgeGraphNeighbors` | ❌ | Requires cloud graph query engine |
-| `RephraseText` | ❌ | Needs high-quality LLM (Tier 3+) |
-| `FactCheckText` | ❌ | Needs RAG + web access |
-| `SuggestTags` | ❌ | Needs embedding comparison against full corpus |
-| `ExtractActionItems` | ❌ | Needs structured LLM output |
+| Tool                         | Available | Notes                                          |
+| ---------------------------- | --------- | ---------------------------------------------- |
+| `ReadCloudPage`              | ✅        | Reads from local SQLite cloud cache            |
+| `SearchVaultContent`         | ✅        | Queries local ChromaDB (not pgvector)          |
+| `CreateQuest`                | ✅        | Writes to local DB → outbox → sync             |
+| `UpdateQuest`                | ✅        | Same                                           |
+| `CompleteQuest`              | ✅        | Same                                           |
+| `CreateCalendarEvent`        | ✅        | Same                                           |
+| `ReadCalendar`               | ✅        | Reads from local cache                         |
+| `ListQuests`                 | ✅        | Reads from local cache                         |
+| `GetRelatedNotes`            | ✅        | Local ChromaDB search                          |
+| `GetKnowledgeGraphNeighbors` | ❌        | Requires cloud graph query engine              |
+| `RephraseText`               | ❌        | Needs high-quality LLM (Tier 3+)               |
+| `FactCheckText`              | ❌        | Needs RAG + web access                         |
+| `SuggestTags`                | ❌        | Needs embedding comparison against full corpus |
+| `ExtractActionItems`         | ❌        | Needs structured LLM output                    |
 
 ---
 
@@ -567,7 +567,7 @@ sequenceDiagram
     LiteLLM-->>LG: Raw LLM response
 
     LG->>Inst: Validate response against schema:<br/>{ answer: str, citations: [{page_id, block_id, snippet}] }
-    
+
     alt Schema valid
         Inst-->>LG: Validated response ✅
     else Missing citations
@@ -673,7 +673,7 @@ sequenceDiagram
     Note over LGLite,Inst: === Zero-Trust Validation ===
 
     LGLite->>Inst: Validate against CreateQuest schema
-    
+
     alt Schema valid
         Inst-->>LGLite: Valid ✅
         LGLite->>DB: INSERT INTO quest<br/>title="Review chapter 3", priority="medium"<br/>hlc_timestamp = local HLC
@@ -770,7 +770,7 @@ sequenceDiagram
     Ext->>MCP: tools/call: read_cloud_page<br/>{ page_id: "page_1" }
 
     MCP->>MCP: Validate: page belongs to a CLOUD vault?
-    
+
     alt Cloud Vault page
         MCP->>Auth: Proxy request with user context
         Auth->>API: GET /api/v1/pages/page_1/blocks
@@ -903,13 +903,13 @@ flowchart TD
 
 ### What Gets Filtered
 
-| Data Type | Guardrails Action |
-|---|---|
-| Page with `exclude_from_ai = true` | Blocks never retrieved by vector search. Content never enters LLM context. |
-| Block content from excluded page | Replaced with `"[REDACTED: excluded by user]"` if referenced |
-| User query mentioning excluded page title | Query passes through (user can ask about it), but NO content is retrieved |
-| Tags on excluded pages | Tags themselves are visible (not content) |
-| Knowledge graph edges involving excluded pages | Edge metadata visible, but linked page content is redacted |
+| Data Type                                      | Guardrails Action                                                          |
+| ---------------------------------------------- | -------------------------------------------------------------------------- |
+| Page with `exclude_from_ai = true`             | Blocks never retrieved by vector search. Content never enters LLM context. |
+| Block content from excluded page               | Replaced with `"[REDACTED: excluded by user]"` if referenced               |
+| User query mentioning excluded page title      | Query passes through (user can ask about it), but NO content is retrieved  |
+| Tags on excluded pages                         | Tags themselves are visible (not content)                                  |
+| Knowledge graph edges involving excluded pages | Edge metadata visible, but linked page content is redacted                 |
 
 ---
 
@@ -918,10 +918,10 @@ flowchart TD
 ```python
 class SynapseRedactionHandler(BaseCallbackHandler):
     """Custom LangSmith callback that strips vault content from traces."""
-    
+
     def __init__(self, user_block_ids: set[str]):
         self.block_ids = user_block_ids
-    
+
     def on_llm_start(self, serialized, prompts, **kwargs):
         # Redact block content from prompts before sending to LangSmith
         redacted_prompts = []
@@ -933,7 +933,7 @@ class SynapseRedactionHandler(BaseCallbackHandler):
                 )
             redacted_prompts.append(prompt)
         return redacted_prompts
-    
+
     def on_llm_end(self, response, **kwargs):
         # Redact any leaked content from responses
         # Keep citation structure but remove quoted text
@@ -942,15 +942,15 @@ class SynapseRedactionHandler(BaseCallbackHandler):
 
 ### What Gets Sent to LangSmith
 
-| Data | Sent? | Format |
-|---|---|---|
-| User query text | ✅ | Full text (user chose to send this) |
-| Retrieved block content | ❌ | Replaced with `[REDACTED:block_abc123]` |
-| LLM response | ✅ | Full response (contains user's question + AI answer) |
-| Citation metadata | ✅ | `{page_id, block_id}` (IDs only, no content) |
-| Tool call schemas | ✅ | Full JSON (contains no user content) |
-| Token counts | ✅ | Integer counts |
-| Error traces | ✅ | Stack traces with content redacted |
+| Data                    | Sent? | Format                                               |
+| ----------------------- | ----- | ---------------------------------------------------- |
+| User query text         | ✅    | Full text (user chose to send this)                  |
+| Retrieved block content | ❌    | Replaced with `[REDACTED:block_abc123]`              |
+| LLM response            | ✅    | Full response (contains user's question + AI answer) |
+| Citation metadata       | ✅    | `{page_id, block_id}` (IDs only, no content)         |
+| Tool call schemas       | ✅    | Full JSON (contains no user content)                 |
+| Token counts            | ✅    | Integer counts                                       |
+| Error traces            | ✅    | Stack traces with content redacted                   |
 
 ---
 
@@ -983,12 +983,12 @@ flowchart TD
 
 ### Context Budget Allocation
 
-| Component | Token Budget | Strategy |
-|---|---|---|
-| **System Prompt** | ~500 fixed | RAG rules, citation requirements, tool definitions |
-| **Conversation History** | ~2,000 (last 10 messages) | Sliding window. Oldest trimmed first. |
-| **Retrieved Context** | ~3,000 (top 10 blocks) | Blocks sorted by relevance score. Lowest-scoring dropped if over budget. |
-| **LLM Response** | Remaining | Typically 500-2,000 tokens |
+| Component                | Token Budget              | Strategy                                                                 |
+| ------------------------ | ------------------------- | ------------------------------------------------------------------------ |
+| **System Prompt**        | ~500 fixed                | RAG rules, citation requirements, tool definitions                       |
+| **Conversation History** | ~2,000 (last 10 messages) | Sliding window. Oldest trimmed first.                                    |
+| **Retrieved Context**    | ~3,000 (top 10 blocks)    | Blocks sorted by relevance score. Lowest-scoring dropped if over budget. |
+| **LLM Response**         | Remaining                 | Typically 500-2,000 tokens                                               |
 
 ---
 
@@ -1001,7 +1001,7 @@ stateDiagram-v2
     state FullMode {
         [*] --> CloudAI: Cloud API configured
         [*] --> LocalAI: Local inference configured
-        
+
         CloudAI: Cloud Orchestration
         note right of CloudAI
             LangGraph (cloud)
@@ -1009,7 +1009,7 @@ stateDiagram-v2
             pgvector RAG
             Full tiered escalation
         end note
-        
+
         LocalAI: Local Orchestration
         note right of LocalAI
             LangGraph-Lite (desktop)
@@ -1041,17 +1041,17 @@ stateDiagram-v2
 
 ## AI Invariants
 
-| # | Invariant | Enforcement |
-|---|---|---|
-| 1 | **Synix NEVER accesses Local Vault content** | Guardrails pre-filter + `vault_type='cloud'` filter on all queries |
-| 2 | **Every Synix response MUST have citations** | Instructor schema validation requires non-empty `citations` array for RAG responses |
-| 3 | **`exclude_from_ai` pages are NEVER embedded** | Celery worker checks flag before vectorizing. Guardrails excludes from retrieval. |
-| 4 | **Destructive writes require user approval** | `write_severity='active_destructive'` triggers approval dialog. Never auto-executed. |
-| 5 | **LangGraph-Lite outputs are schema-validated before sync** | Instructor validation runs LOCALLY before any write enters the outbox |
-| 6 | **Tier 0 never calls an LLM** | Pure regex + spaCy NER. Zero tokens, zero cost, zero latency. |
-| 7 | **Tier escalation only goes UP, never down** | Once a request escalates to Tier 4, it stays at Tier 4. No mid-flight downgrade. |
-| 8 | **MCP exposes ONLY the same tools Synix has** | Tool registry is shared. External agents cannot access Local Vaults or unapproved functions. |
-| 9 | **LangSmith traces NEVER contain vault content** | Custom redaction callback strips all block content before transmission |
-| 10 | **Semantic cache invalidates on content change** | Cache key = hash(query_embedding + doc_version_hash). Any block update → auto-miss. |
-| 11 | **Minimal Mode disables ALL AI pathways** | Global kill switch. No embeddings, no LLM calls, no proactive features. |
-| 12 | **Conversation memory is bounded** | 10-message sliding window for LLM context. Full history stored but not sent to LLM. |
+| #   | Invariant                                                   | Enforcement                                                                                  |
+| --- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| 1   | **Synix NEVER accesses Local Vault content**                | Guardrails pre-filter + `vault_type='cloud'` filter on all queries                           |
+| 2   | **Every Synix response MUST have citations**                | Instructor schema validation requires non-empty `citations` array for RAG responses          |
+| 3   | **`exclude_from_ai` pages are NEVER embedded**              | Celery worker checks flag before vectorizing. Guardrails excludes from retrieval.            |
+| 4   | **Destructive writes require user approval**                | `write_severity='active_destructive'` triggers approval dialog. Never auto-executed.         |
+| 5   | **LangGraph-Lite outputs are schema-validated before sync** | Instructor validation runs LOCALLY before any write enters the outbox                        |
+| 6   | **Tier 0 never calls an LLM**                               | Pure regex + spaCy NER. Zero tokens, zero cost, zero latency.                                |
+| 7   | **Tier escalation only goes UP, never down**                | Once a request escalates to Tier 4, it stays at Tier 4. No mid-flight downgrade.             |
+| 8   | **MCP exposes ONLY the same tools Synix has**               | Tool registry is shared. External agents cannot access Local Vaults or unapproved functions. |
+| 9   | **LangSmith traces NEVER contain vault content**            | Custom redaction callback strips all block content before transmission                       |
+| 10  | **Semantic cache invalidates on content change**            | Cache key = hash(query_embedding + doc_version_hash). Any block update → auto-miss.          |
+| 11  | **Minimal Mode disables ALL AI pathways**                   | Global kill switch. No embeddings, no LLM calls, no proactive features.                      |
+| 12  | **Conversation memory is bounded**                          | 10-message sliding window for LLM context. Full history stored but not sent to LLM.          |
