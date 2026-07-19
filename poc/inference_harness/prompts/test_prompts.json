@@ -1,0 +1,127 @@
+[
+  {
+    "id": "TC-01",
+    "name": "CreateQuest_Simple",
+    "description": "Simple task creation from natural language",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\n\nYou have access to the following tools:\n\n- create_quest: Creates a new task. Parameters: {\"title\": string, \"priority\": \"none\"|\"low\"|\"medium\"|\"high\"|\"urgent\", \"due_date\": string|null (ISO 8601), \"notes\": string|null}\n- read_calendar: Reads calendar events. Parameters: {\"start_date\": string (ISO 8601), \"end_date\": string (ISO 8601)}\n- create_time_block: Creates a Sectograph time block. Parameters: {\"title\": string, \"start_time\": string (ISO 8601), \"end_time\": string (ISO 8601), \"block_category\": \"deep_work\"|\"break\"|\"exercise\"|\"custom\"}\n\nWhen the user asks you to do something, respond with ONLY a JSON object in this exact format:\n{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}\n\nDo NOT include any other text, explanation, or markdown. Output ONLY the JSON.",
+    "user_prompt": "Create a task to review chapter 3 with high priority",
+    "expected_tool": "create_quest",
+    "expected_fields": ["title", "priority"],
+    "validation": {
+      "title_contains": "chapter 3",
+      "priority_is": "high"
+    }
+  },
+  {
+    "id": "TC-02",
+    "name": "CreateQuest_WithDueDate",
+    "description": "Task creation with a relative due date",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\n\nYou have access to the following tools:\n\n- create_quest: Creates a new task. Parameters: {\"title\": string, \"priority\": \"none\"|\"low\"|\"medium\"|\"high\"|\"urgent\", \"due_date\": string|null (ISO 8601), \"notes\": string|null}\n\nWhen the user asks you to do something, respond with ONLY a JSON object:\n{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}\n\nToday's date is 2026-04-11. Do NOT include any other text. Output ONLY the JSON.",
+    "user_prompt": "Submit my draft by next Friday, it's urgent",
+    "expected_tool": "create_quest",
+    "expected_fields": ["title", "priority", "due_date"],
+    "validation": {
+      "priority_is": "urgent",
+      "due_date_present": true
+    }
+  },
+  {
+    "id": "TC-03",
+    "name": "ReadCalendar_Today",
+    "description": "Read today's schedule",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\n\nYou have access to the following tools:\n\n- read_calendar: Reads calendar events. Parameters: {\"start_date\": string (ISO 8601 date), \"end_date\": string (ISO 8601 date)}\n- create_quest: Creates a new task. Parameters: {\"title\": string, \"priority\": string, \"due_date\": string|null}\n\nWhen the user asks you to do something, respond with ONLY a JSON object:\n{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}\n\nToday's date is 2026-04-11. Do NOT include any other text. Output ONLY the JSON.",
+    "user_prompt": "What does my schedule look like today?",
+    "expected_tool": "read_calendar",
+    "expected_fields": ["start_date", "end_date"],
+    "validation": {
+      "start_date_is": "2026-04-11"
+    }
+  },
+  {
+    "id": "TC-04",
+    "name": "CreateTimeBlock_DeepWork",
+    "description": "Create a deep work time block",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\n\nYou have access to the following tools:\n\n- create_time_block: Creates a Sectograph time block. Parameters: {\"title\": string, \"start_time\": string (ISO 8601 datetime), \"end_time\": string (ISO 8601 datetime), \"block_category\": \"deep_work\"|\"break\"|\"exercise\"|\"custom\"}\n\nWhen the user asks you to do something, respond with ONLY a JSON object:\n{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}\n\nToday's date is 2026-04-11. Current time is 10:00 AM. Do NOT include any other text. Output ONLY the JSON.",
+    "user_prompt": "Block 2 hours of deep work starting at 2pm today for writing my thesis",
+    "expected_tool": "create_time_block",
+    "expected_fields": ["title", "start_time", "end_time", "block_category"],
+    "validation": {
+      "block_category_is": "deep_work"
+    }
+  },
+  {
+    "id": "TC-05",
+    "name": "CreateQuest_WithNotes",
+    "description": "Task creation with notes from context",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\n\nYou have access to the following tools:\n\n- create_quest: Creates a new task. Parameters: {\"title\": string, \"priority\": \"none\"|\"low\"|\"medium\"|\"high\"|\"urgent\", \"due_date\": string|null (ISO 8601), \"notes\": string|null}\n\nWhen the user asks you to do something, respond with ONLY a JSON object:\n{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}\n\nDo NOT include any other text. Output ONLY the JSON.",
+    "user_prompt": "Add a medium priority task: Email Dr. Smith about the revised methodology section. Make a note that I need to attach the latest figures from the appendix.",
+    "expected_tool": "create_quest",
+    "expected_fields": ["title", "priority", "notes"],
+    "validation": {
+      "priority_is": "medium",
+      "notes_present": true
+    }
+  },
+  {
+    "id": "TC-06",
+    "name": "ReadCalendar_WeekRange",
+    "description": "Read schedule for a date range",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\n\nYou have access to the following tools:\n\n- read_calendar: Reads calendar events. Parameters: {\"start_date\": string (ISO 8601 date), \"end_date\": string (ISO 8601 date)}\n\nWhen the user asks you to do something, respond with ONLY a JSON object:\n{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}\n\nToday's date is 2026-04-11 (Saturday). Do NOT include any other text. Output ONLY the JSON.",
+    "user_prompt": "Show me my calendar for next week",
+    "expected_tool": "read_calendar",
+    "expected_fields": ["start_date", "end_date"],
+    "validation": {
+      "date_range_valid": true
+    }
+  },
+  {
+    "id": "TC-07",
+    "name": "CreateTimeBlock_Exercise",
+    "description": "Create an exercise time block",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\n\nYou have access to the following tools:\n\n- create_time_block: Creates a Sectograph time block. Parameters: {\"title\": string, \"start_time\": string (ISO 8601 datetime), \"end_time\": string (ISO 8601 datetime), \"block_category\": \"deep_work\"|\"break\"|\"exercise\"|\"custom\"}\n\nWhen the user asks you to do something, respond with ONLY a JSON object:\n{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}\n\nToday's date is 2026-04-11. Current time is 09:00 AM. Do NOT include any other text. Output ONLY the JSON.",
+    "user_prompt": "Schedule a 45 minute gym session at 6pm today",
+    "expected_tool": "create_time_block",
+    "expected_fields": ["title", "start_time", "end_time", "block_category"],
+    "validation": {
+      "block_category_is": "exercise"
+    }
+  },
+  {
+    "id": "TC-08",
+    "name": "Thinking_CreateQuest_Complex",
+    "description": "Complex request that benefits from thinking mode",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\nBefore answering, think step-by-step inside <think>...</think> tags.\nAfter thinking, respond with ONLY a JSON object:\n{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}\n\nYou have access to the following tools:\n\n- create_quest: Creates a new task. Parameters: {\"title\": string, \"priority\": \"none\"|\"low\"|\"medium\"|\"high\"|\"urgent\", \"due_date\": string|null (ISO 8601), \"notes\": string|null}\n\nToday's date is 2026-04-11.",
+    "user_prompt": "I have a thesis defense in 10 days. I need to prepare slides, rehearse twice, and get feedback from my advisor. Create the most urgent of these as a task.",
+    "expected_tool": "create_quest",
+    "expected_fields": ["title", "priority"],
+    "validation": {
+      "priority_is": "urgent",
+      "uses_thinking": true
+    }
+  },
+  {
+    "id": "TC-09",
+    "name": "Ambiguous_ToolRouting",
+    "description": "Ambiguous input — model must choose the correct tool",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\n\nYou have access to the following tools:\n\n- create_quest: Creates a new task. Parameters: {\"title\": string, \"priority\": \"none\"|\"low\"|\"medium\"|\"high\"|\"urgent\", \"due_date\": string|null, \"notes\": string|null}\n- read_calendar: Reads calendar events. Parameters: {\"start_date\": string, \"end_date\": string}\n- create_time_block: Creates a Sectograph time block. Parameters: {\"title\": string, \"start_time\": string, \"end_time\": string, \"block_category\": \"deep_work\"|\"break\"|\"exercise\"|\"custom\"}\n\nWhen the user asks you to do something, respond with ONLY a JSON object:\n{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}\n\nDo NOT include any other text. Output ONLY the JSON.",
+    "user_prompt": "I should really get around to writing the conclusion of my paper",
+    "expected_tool": "create_quest",
+    "expected_fields": ["title"],
+    "validation": {
+      "title_contains": "conclusion"
+    }
+  },
+  {
+    "id": "TC-10",
+    "name": "ConversationalResponse",
+    "description": "Non-tool question — model should respond conversationally, NOT call a tool",
+    "system_prompt": "You are Synix, the AI assistant for a productivity app called Synapse.\n\nYou have access to the following tools:\n\n- create_quest: Creates a new task. Parameters: {\"title\": string, \"priority\": string, \"due_date\": string|null, \"notes\": string|null}\n- read_calendar: Reads calendar events. Parameters: {\"start_date\": string, \"end_date\": string}\n\nIf the user's message does NOT require a tool call, respond naturally in plain text.\nIf a tool IS needed, respond with ONLY a JSON object: {\"tool\": \"<tool_name>\", \"args\": {<arguments>}}",
+    "user_prompt": "What tips do you have for writing a good thesis introduction?",
+    "expected_tool": null,
+    "expected_fields": [],
+    "validation": {
+      "is_conversational": true,
+      "no_tool_call": true
+    }
+  }
+]
