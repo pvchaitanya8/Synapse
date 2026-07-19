@@ -1,4 +1,89 @@
+# --- General OS & IDE ---
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+.vscode/
+.idea/
+
+# --- Environment & Keys ---
 .env
+.env_railway
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+*.cert
+*.pfx
+
+# --- Dependencies ---
+**/node_modules/
+**/venv/
+**/.venv/
+jspm_packages/
+package-lock.json.tmp
+yarn-error.log
+
+# --- Build & Output ---
+dist/
+build/
+out/
+.next/
+.vercel
+.turbo
+.expo/
+**/.astro/
+**/src/env.d.ts
+*.log
+*.tsbuildinfo
+
+# --- Rust (Tauri) ---
+**/target/
+**/*.rs.bk
+# Cargo.lock should be committed for apps but ignored for libraries.
+# For Synapse (an app), we usually keep it, but can ignore if requested.
+# Cargo.lock
+
+# --- Python & AI ---
 venv/
+.venv/
 __pycache__/
-Login_Secret.json
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+nosetests.xml
+coverage.xml
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Storage & Data ---
+# Database storage if relative to root
+storage/
+data/
+!desktop/src/data/
+!desktop/src/data/**
+chroma/
+indices/
+*.bin
+*.pt
+*.pth
+*.h5
+
+# --- MacOS/Linux/Windows Junk ---
+[Bb]ackup*
+[Tt]emp*
+[Tt]mp*
+
+# --- Pipeline scratch files (canonical copies live in .claude/prompts/) ---
+/vector_summary.md
+/zenith.md
+__Logs_gojo.py
