@@ -1,0 +1,113 @@
+---
+import DownloadButtons from './DownloadButtons.astro'
+---
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>Local-first · Private by default · AI-powered</span>
+    </div>
+
+    <h1 class="hero-title">
+      Your <span class="hero-accent">second brain</span>,<br />
+      on your device.
+    </h1>
+
+    <p class="hero-tagline">
+      Synapse is a local-first knowledge workspace — pages, canvas, quests,
+      calendar, and Synix AI, all running on your hardware. Your data never
+      leaves your device unless you choose to sync.
+    </p>
+
+    <DownloadButtons variant="hero" />
+
+    <p class="hero-note">
+      macOS · Windows · iOS · Android &nbsp;·&nbsp; Free to download
+    </p>
+  </div>
+
+  <div class="hero-glow" aria-hidden="true"></div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 100px 0 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-dim);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 32px;
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .hero-accent {
+    background: linear-gradient(135deg, #00B4FF 0%, #0066CC 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-tagline {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto 40px;
+    line-height: 1.65;
+  }
+
+  .hero-note {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(ellipse at center, rgba(0, 180, 255, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+</style>

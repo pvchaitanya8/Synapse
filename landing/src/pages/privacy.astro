@@ -1,0 +1,310 @@
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base
+  title="Privacy Policy — Synapse"
+  description="Synapse Privacy Policy. Last updated 2026-05-02."
+  canonicalUrl={new URL('/privacy', Astro.site).href}
+>
+  <main class="privacy-page">
+    <div class="container">
+      <div class="prose">
+        <div class="prose-header">
+          <h1>Privacy Policy</h1>
+          <p class="last-updated">Last updated: 2026-05-02</p>
+        </div>
+
+        <section>
+          <h2>1. What Synapse Is</h2>
+          <p>
+            Synapse is a local-first, AI-powered second brain. Your notes, pages, canvases,
+            quests, and vault data live on your device by default. Optional cloud sync is
+            available but not required to use the app.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Data We Collect</h2>
+
+          <h3>2.1 Account Information (required for cloud sync and AI features)</h3>
+          <p>When you sign in with Google, we receive and store:</p>
+          <ul>
+            <li>Email address</li>
+            <li>Display name</li>
+            <li>Google account ID (used only for authentication)</li>
+            <li>Profile photo URL</li>
+          </ul>
+          <p>We do not store your Google password. Authentication uses OAuth 2.0.</p>
+
+          <h3>2.2 Sync Metadata</h3>
+          <p>
+            If you use cloud sync, encrypted change records (HLC timestamps, entity types,
+            operation flags) are transmitted to our servers. Your actual content (page text,
+            quest names, note body) is included in these sync payloads.
+          </p>
+
+          <h3>2.3 Analytics Events (opt-in only, disabled by default)</h3>
+          <p>If you explicitly enable "Share anonymous usage analytics" in Settings:</p>
+          <ul>
+            <li>We collect anonymized feature usage counts (e.g., "a page was created", "a quest was completed")</li>
+            <li>We do <strong>not</strong> collect page titles, note content, quest names, voice audio, or any user-generated text</li>
+            <li>We do <strong>not</strong> include your user ID or email address in analytics events</li>
+            <li>You can opt out at any time in Settings → Privacy</li>
+          </ul>
+
+          <h3>2.4 Error Reports (opt-in, sent on crash)</h3>
+          <p>
+            If the app crashes or encounters an unhandled error, a minimal error report may be
+            sent to our error monitoring service (Sentry). Error reports contain:
+          </p>
+          <ul>
+            <li>Stack trace (code location, no user content)</li>
+            <li>App version and platform</li>
+            <li>Error message (limited to 500 characters; email patterns are automatically stripped)</li>
+          </ul>
+          <p>Error reports never contain your vault data, page content, or personally identifying information.</p>
+
+          <h3>2.5 Local Data (never transmitted unless you sync)</h3>
+          <p>
+            The following data exists only on your device and is never sent to our servers
+            unless you enable cloud sync:
+          </p>
+          <ul>
+            <li>Local vault contents (pages, blocks, canvases, captures)</li>
+            <li>Voice recordings and transcriptions</li>
+            <li>Embedded AI model files</li>
+            <li>Local SQLite database</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Data We Do NOT Collect</h2>
+          <p>We explicitly do <strong>not</strong> collect:</p>
+          <ul>
+            <li>Page content, note text, or any user-generated content in analytics</li>
+            <li>Voice audio recordings</li>
+            <li>Local vault data (when cloud sync is disabled)</li>
+            <li>Biometric data (Face ID / fingerprint data never leaves your device)</li>
+            <li>Precise location</li>
+            <li>Advertising identifiers</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. Third-Party Services</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Purpose</th>
+                <th>Privacy Policy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Railway</strong></td>
+                <td>Cloud hosting for the sync API</td>
+                <td><a href="https://railway.app/privacy" target="_blank" rel="noopener">railway.app/privacy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Cloudflare R2</strong></td>
+                <td>File attachment storage (if used)</td>
+                <td><a href="https://cloudflare.com/privacypolicy" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Sentry</strong></td>
+                <td>Error monitoring (crash reports)</td>
+                <td><a href="https://sentry.io/privacy" target="_blank" rel="noopener">sentry.io/privacy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Google OAuth</strong></td>
+                <td>Sign-in only</td>
+                <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <p>We do not sell data to any third party. We do not use advertising networks.</p>
+        </section>
+
+        <section>
+          <h2>5. Data Retention</h2>
+          <ul>
+            <li><strong>Account data:</strong> Retained while your account is active.</li>
+            <li><strong>Sync data:</strong> Retained while your account is active; deleted on account deletion.</li>
+            <li><strong>Analytics events:</strong> Retained for 90 days, then automatically deleted.</li>
+            <li><strong>Error reports:</strong> Retained for 30 days in Sentry, then automatically deleted.</li>
+          </ul>
+          <p>
+            <strong>Account deletion</strong> triggers a full cascade: PostgreSQL records → R2 objects → all
+            associated data. This process completes within 30 days. You can delete your account in
+            Settings → Account → Delete Account.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Your Rights</h2>
+          <p>You have the right to:</p>
+          <ul>
+            <li><strong>Access</strong> your data — all your vault data is available in the app; sync data can be exported via Settings → Export Data</li>
+            <li><strong>Delete</strong> your data — use Settings → Account → Delete Account for full erasure</li>
+            <li><strong>Export</strong> your data — Settings → Export Data produces a portable JSON/Markdown archive</li>
+            <li><strong>Opt out</strong> of analytics — Settings → Privacy → Share anonymous usage analytics (off by default)</li>
+          </ul>
+          <p>For data access or deletion requests not covered by in-app tools, contact us at the address below.</p>
+        </section>
+
+        <section>
+          <h2>7. Security</h2>
+          <ul>
+            <li>Local vaults are encrypted with AES-256-GCM, protected by your PIN (key derived via Argon2)</li>
+            <li>Sync traffic uses HTTPS/TLS</li>
+            <li>Authentication tokens are stored in the OS secure keychain (Rust layer on desktop; SecureStore on mobile) and never exposed to the app's web layer</li>
+            <li>We follow the OWASP Top 10 for the API layer</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>8. Children</h2>
+          <p>
+            Synapse is not directed at children under 13. We do not knowingly collect data from
+            children under 13.
+          </p>
+        </section>
+
+        <section>
+          <h2>9. Changes to This Policy</h2>
+          <p>
+            We will notify users of material changes via an in-app notification before they take effect.
+          </p>
+        </section>
+
+        <section>
+          <h2>10. Contact</h2>
+          <p>
+            For privacy questions or data requests:<br />
+            <strong>Email:</strong> <a href="mailto:privacy@synapseapp.io">privacy@synapseapp.io</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .privacy-page {
+    padding: 60px 0 80px;
+  }
+
+  .prose {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .prose-header {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .prose-header h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .last-updated {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  section {
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    margin-top: 40px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 14px;
+  }
+
+  ul li {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding: 4px 0 4px 20px;
+    position: relative;
+  }
+
+  ul li::before {
+    content: '·';
+    position: absolute;
+    left: 6px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  td {
+    padding: 10px 14px;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    vertical-align: top;
+  }
+
+  strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--accent);
+  }
+</style>
