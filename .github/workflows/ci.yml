@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "codex/**"
+  pull_request:
+
+jobs:
+  desktop-quality-gate:
+    name: Desktop quality gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Tauri Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "desktop/src-tauri -> target"
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm ci
+
+      - name: Audit CSS tokens
+        run: bash scripts/audit_tokens.sh ./desktop/src
+
+      - name: Audit hidden features
+        run: bash scripts/audit_inv6.sh
+
+      - name: Typecheck desktop
+        working-directory: desktop
+        run: npx tsc --noEmit
+
+      - name: Lint desktop
+        working-directory: desktop
+        run: npm run lint
+
+      - name: Check Tauri Rust
+        working-directory: desktop/src-tauri
+        run: cargo check
