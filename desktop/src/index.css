@@ -1,0 +1,577 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('@xyflow/react/dist/style.css');
+@import './styles/tiptap.css';
+@import './styles/canvas.css';
+@import "tailwindcss";
+
+/* ─── Design Tokens ─── */
+:root {
+  --bg-void: #000000;
+  --bg-base: #050915;
+  --bg-surface-1: #070E28;
+  --bg-surface-2: #0D1530;
+  --bg-surface-3: #1A1A2E;
+  
+  --accent-blue-bright: #4D7CFF;
+  --accent-blue-mid: #5B8CFF;
+  --accent-blue-node: #3399FF;
+  --accent-blue-deep: #001F8F;
+  
+  --color-success: #22C55E;
+  --color-danger: #FF0000;
+  --color-warning: #F59E0B;
+  
+  --text-primary: #FFFFFF;
+  --text-secondary: #8899BB;
+  --text-muted: #7588B0;
+  --text-on-accent: var(--bg-base);
+  
+  --diff-add: #22C55E;
+  --diff-remove: #FF0000;
+  
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Digital-7', 'DSEG7', monospace;
+  
+  --text-scale: 1.0;
+  --text-xs: calc(10px * var(--text-scale));
+  --text-sm: calc(11px * var(--text-scale));
+  --text-base: calc(13px * var(--text-scale));
+  --text-md: calc(16px * var(--text-scale));
+  --text-lg: calc(20px * var(--text-scale));
+  --text-xl: calc(24px * var(--text-scale));
+  --text-timer: calc(48px * var(--text-scale));
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --radius-card: 8px;
+  
+  --capture-color-default: var(--bg-surface-1);
+  --capture-color-red:     color-mix(in srgb, #EF4444 25%, var(--bg-base));
+  --capture-color-orange:  color-mix(in srgb, #F97316 25%, var(--bg-base));
+  --capture-color-yellow:  color-mix(in srgb, #EAB308 25%, var(--bg-base));
+  --capture-color-green:   color-mix(in srgb, #22C55E 25%, var(--bg-base));
+  --capture-color-blue:    color-mix(in srgb, #3B82F6 25%, var(--bg-base));
+  --capture-color-purple:  color-mix(in srgb, #A855F7 25%, var(--bg-base));
+  --capture-color-pink:    color-mix(in srgb, #EC4899 25%, var(--bg-base));
+
+  --event-color-1: #6366F1;
+  --event-color-2: #22C55E;
+  --event-color-3: #F59E0B;
+  --event-color-4: #EF4444;
+  --event-color-5: #8B5CF6;
+  --event-color-6: #06B6D4;
+  --event-color-7: #EC4899;
+  --event-color-8: #F97316;
+  
+  --border-panel: 1px solid rgba(0, 68, 255, 0.35);
+  --border-input: 1px solid rgba(255, 255, 255, 0.12);
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.06);
+  --border-default: var(--border-input);
+  --border-strong: 1px solid color-mix(in srgb, var(--text-secondary) 28%, transparent);
+  --surface-hover: color-mix(in srgb, var(--bg-surface-2) 84%, var(--text-primary));
+  --surface-selected: color-mix(in srgb, var(--accent-blue-bright) 16%, var(--bg-surface-2));
+  --danger-surface: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  --warning-surface: color-mix(in srgb, var(--color-warning) 12%, transparent);
+  --success-surface: color-mix(in srgb, var(--color-success) 12%, transparent);
+  
+  --glow-blue: 0 0 20px rgba(0, 68, 255, 0.4);
+  --glow-panel: 0 0 12px rgba(0, 68, 255, 0.2);
+  --overlay-backdrop: rgba(0, 0, 0, 0.7);
+  --overlay-backdrop-light: rgba(0, 0, 0, 0.42);
+  --shadow-card: 0 18px 44px -30px color-mix(in srgb, var(--bg-void) 90%, transparent), 0 1px 0 color-mix(in srgb, var(--text-primary) 4%, transparent) inset;
+  --shadow-elevated: 0 24px 70px -34px color-mix(in srgb, var(--bg-void) 95%, transparent), 0 1px 0 color-mix(in srgb, var(--text-primary) 5%, transparent) inset;
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--accent-blue-bright) 24%, transparent);
+  
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  --accent-purple: #8b5cf6; /* sync with TOKEN_ACCENT_PURPLE in utils/tokens.ts */
+  --accent-cyan: #06b6d4;
+  --accent-pink: #ec4899;
+  --accent-orange: #f97316;
+
+  /* Legacy aliases */
+  --surface-0: var(--bg-void);
+  --surface-1: var(--bg-surface-1);
+  --surface-2: var(--bg-surface-2);
+  --surface-3: var(--bg-surface-3);
+  --accent: var(--accent-blue-bright);
+  --accent-hover: var(--accent-blue-mid);
+  --accent-muted: var(--accent-blue-mid);
+  --accent-surface: color-mix(in srgb, var(--accent-blue-bright) 14%, transparent);
+  --border-focus: var(--accent-blue-bright);
+  --success: var(--color-success);
+  --danger: var(--color-danger);
+  --warning: var(--color-warning);
+
+  /* Phase 15 animation tokens */
+  --duration-fast:   150ms;
+  --duration-normal: 300ms;
+  --duration-slow:   500ms;
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --onboarding-glow: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent-blue-bright) 18%, transparent), transparent 65%);
+  --sound-active:    var(--accent-blue-bright);
+}
+
+[data-theme="blue"] {
+  /* default — no overrides needed, :root is blue */
+}
+
+[data-theme="purple"] {
+  --accent-blue-bright: #8F63F7;
+  --accent-blue-mid: #A78BFA;
+  --accent-blue-node: #A78BFA;
+  --accent-blue-deep: #5B21B6;
+  --bg-base: #0D0514;
+  --border-panel: 1px solid rgba(124, 58, 237, 0.35);
+  --glow-blue: 0 0 20px rgba(124, 58, 237, 0.4);
+}
+
+[data-theme="pink"] {
+  --accent-blue-bright: #EC4899;
+  --accent-blue-mid: #F472B6;
+  --accent-blue-node: #F472B6;
+  --accent-blue-deep: #9D174D;
+  --bg-base: #150510;
+  --border-panel: 1px solid rgba(219, 39, 119, 0.35);
+  --glow-blue: 0 0 20px rgba(219, 39, 119, 0.4);
+}
+
+[data-theme="teal"] {
+  --accent-blue-bright: #0D9488;
+  --accent-blue-mid: #14B8A6;
+  --accent-blue-node: #2DD4BF;
+  --accent-blue-deep: #0F766E;
+  --bg-base: #051412;
+  --border-panel: 1px solid rgba(13, 148, 136, 0.35);
+  --glow-blue: 0 0 20px rgba(13, 148, 136, 0.4);
+}
+
+/* High-contrast mode (16B.1) */
+[data-contrast="high"] {
+  --bg-base: #000000;
+  --bg-surface-1: #0A0A0A;
+  --bg-surface-2: #141414;
+  --bg-surface-3: #1E1E1E;
+  --text-primary: #FFFFFF;
+  --text-secondary: #DDDDDD;
+  --text-muted: #BBBBBB;
+  --border-panel: 1px solid #FFFFFF;
+  --border-input: 1px solid #AAAAAA;
+  --border-subtle: 1px solid #555555;
+}
+
+/* Manual reduced-motion override (16B.1) */
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Skip-to-content link for keyboard navigation */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: var(--spacing-2, 8px);
+  z-index: 9999;
+  background: var(--accent-blue-bright);
+  color: var(--bg-base);
+  padding: var(--spacing-2, 8px) var(--spacing-4, 16px);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  outline: none;
+}
+
+.skip-to-content:focus {
+  left: var(--spacing-4, 16px);
+}
+
+/* Global rules */
+* {
+  font-family: var(--font-ui);
+}
+
+code, kbd, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-blue-bright);
+  border-radius: 3px;
+}
+
+::selection {
+  background-color: rgba(0, 68, 255, 0.2);
+  color: var(--text-primary);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-blue-bright);
+  outline-offset: 2px;
+}
+
+/* Utility classes */
+.panel-card {
+  background: var(--bg-surface-1);
+  border: var(--border-panel);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glow-panel);
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+}
+
+.btn-primary {
+  background: var(--accent-blue-bright);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 8px 20px;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: var(--transition-fast), transform var(--duration-fast) ease;
+}
+.btn-primary:active { transform: scale(0.96); }
+
+.btn-primary:hover {
+  background: var(--accent-blue-mid);
+  box-shadow: var(--glow-blue);
+}
+
+.bg-\[var\(--accent\)\],
+.bg-\[var\(--accent-blue-bright\)\] {
+  color: var(--text-on-accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: var(--border-input);
+  border-radius: var(--radius-pill);
+  padding: 8px 20px;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-blue-bright);
+  color: var(--accent-blue-bright);
+}
+
+/* ─── Phase 15.4 Keyframe Library ─── */
+
+/* Accessibility: respect user preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Hub entrance — nodes scale in with stagger via --delay CSS var */
+@keyframes hub-entrance {
+  from { opacity: 0; transform: scale(0.6) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Breathing glow on hub avatar */
+@keyframes breathing-glow {
+  0%, 100% { box-shadow: 0 0 12px color-mix(in srgb, var(--accent-blue-bright) 30%, transparent); }
+  50%       { box-shadow: 0 0 28px color-mix(in srgb, var(--accent-blue-bright) 60%, transparent), 0 0 50px color-mix(in srgb, var(--accent-blue-bright) 20%, transparent); }
+}
+
+/* Unlock exit — lock screen fades/scales out */
+@keyframes unlock-exit {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.04); }
+}
+
+/* Slide in from right — notifications, drawers */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide in from bottom — modals, overlays */
+@keyframes slide-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* View transitions */
+@keyframes view-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes view-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-4px); }
+}
+
+.view-enter {
+  animation: view-enter 180ms var(--ease-out) forwards;
+}
+
+.view-exit {
+  animation: view-exit 140ms var(--ease-out) forwards;
+}
+
+/* Sidebar rail transitions */
+@keyframes sidebar-expand {
+  from { width: 64px; }
+  to   { width: 280px; }
+}
+
+@keyframes sidebar-collapse {
+  from { width: 280px; }
+  to   { width: 64px; }
+}
+
+/* Pulse ring — for active indicators */
+@keyframes pulse-ring {
+  0%   { transform: scale(1);    opacity: 0.6; }
+  100% { transform: scale(1.6);  opacity: 0; }
+}
+
+/* Confetti burst (onboarding complete) — CSS concentric rings */
+@keyframes burst-ring {
+  0%   { transform: scale(0.2); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Spinner rotation — voice transcription, loading states */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes quest-soft-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes quest-progress-shine {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(120%); }
+}
+
+/* Utility animation classes */
+.animate-hub-entrance {
+  animation: hub-entrance var(--duration-slow) var(--ease-spring) both;
+  animation-delay: var(--delay, 0ms);
+}
+.animate-breathing-glow { animation: breathing-glow 3s ease-in-out infinite; }
+.animate-slide-in-right  { animation: slide-in-right var(--duration-normal) var(--ease-out) both; }
+.animate-slide-in-up     { animation: slide-in-up var(--duration-normal) var(--ease-out) both; }
+.animate-unlock-exit     { animation: unlock-exit var(--duration-slow) var(--ease-out) forwards; }
+
+/* Global hover lift */
+.hover-lift {
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-panel);
+}
+
+/* Button press feedback */
+.btn-press {
+  transition: transform var(--duration-fast) ease;
+}
+.btn-press:active { transform: scale(0.96); }
+
+/* Quest release-polish utilities */
+.quest-workspace-shell {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-surface-1) 78%, var(--bg-base)) 0%, var(--bg-base) 34%),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent-blue-bright) 10%, transparent), transparent 24%, transparent 76%, color-mix(in srgb, var(--accent-cyan) 8%, transparent));
+  color-scheme: dark;
+}
+
+.quest-glass-panel {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-surface-1) 94%, var(--text-primary)), var(--bg-surface-1)),
+    var(--bg-surface-1);
+  border: var(--border-default);
+  box-shadow: var(--shadow-card);
+}
+
+.quest-interactive {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+  will-change: transform;
+}
+
+.quest-interactive:hover {
+  background-color: var(--surface-hover);
+  border-color: color-mix(in srgb, var(--accent-blue-bright) 52%, transparent);
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-1px);
+}
+
+.quest-interactive:active {
+  transform: translateY(0) scale(0.995);
+}
+
+.quest-floating {
+  animation: quest-soft-pop var(--duration-fast) var(--ease-out) both;
+  backdrop-filter: blur(18px) saturate(1.15);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-surface-2) 92%, var(--text-primary)), var(--bg-surface-1)),
+    var(--bg-surface-1);
+  border: var(--border-default);
+  box-shadow: var(--shadow-elevated);
+}
+
+.quest-progress-fill {
+  overflow: hidden;
+  position: relative;
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.quest-progress-fill::after {
+  animation: quest-progress-shine 1.8s var(--ease-out) infinite;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-primary) 34%, transparent), transparent);
+  content: '';
+  inset: 0;
+  opacity: 0.55;
+  position: absolute;
+  transform: translateX(-100%);
+}
+
+.quest-ai-card {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent-blue-bright) 8%, var(--bg-surface-2)), var(--bg-surface-2)),
+    var(--bg-surface-2);
+  border: var(--border-default);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text-primary) 5%, transparent) inset;
+}
+
+.quest-workspace-shell input,
+.quest-workspace-shell select,
+.quest-workspace-shell textarea {
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.quest-workspace-shell input:focus,
+.quest-workspace-shell select:focus,
+.quest-workspace-shell textarea:focus {
+  box-shadow: var(--shadow-focus);
+}
+
+.quest-workspace-shell button {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.quest-workspace-shell button:active {
+  transform: scale(0.985);
+}
+
+.quest-workspace-shell header {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent-blue-bright) 22%, transparent);
+}
+
+.quest-workspace-shell aside {
+  box-shadow: -22px 0 56px -48px color-mix(in srgb, var(--bg-void) 95%, transparent);
+}
+
+/* TipTap table blocks */
+.ProseMirror table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  overflow: hidden;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.ProseMirror table td,
+.ProseMirror table th {
+  border: var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 14px;
+  min-width: 80px;
+  padding: 6px 10px;
+  position: relative;
+  vertical-align: top;
+}
+
+.ProseMirror table th {
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.ProseMirror table .selectedCell::after {
+  background: var(--accent-surface);
+  bottom: 0;
+  content: '';
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 2;
+}
+
+.ProseMirror table .column-resize-handle {
+  background-color: var(--accent-blue-bright);
+  bottom: -2px;
+  pointer-events: none;
+  position: absolute;
+  right: -2px;
+  top: 0;
+  width: 4px;
+}
+
+.ProseMirror img {
+  border-radius: var(--radius-md);
+  display: block;
+  height: auto;
+  margin: 8px 0;
+  max-width: 100%;
+}
+
+.ProseMirror img.ProseMirror-selectednode {
+  outline: 2px solid var(--accent-blue-bright);
+}

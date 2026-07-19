@@ -1,0 +1,24 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Block hardcoded hex colors in staged source files.
+# Exemptions: index.css (token definitions), SVGs, pure black (#000000) and white (#ffffff/#FFFFFF).
+VIOLATIONS=$(git diff --cached --name-only --diff-filter=ACMR | \
+  grep -E '\.(ts|tsx|css)$' | \
+  grep -v 'index\.css' | \
+  grep -v '\.svg' | \
+  xargs grep -rEn '#[0-9a-fA-F]{3,8}\b' 2>/dev/null | \
+  grep -v '#000000' | \
+  grep -v '#ffffff' | \
+  grep -v '#FFFFFF' | \
+  grep -v '// token-exempt' || true)
+
+if [ -n "$VIOLATIONS" ]; then
+  echo ""
+  echo "Hardcoded hex color(s) detected in staged files:"
+  echo "$VIOLATIONS"
+  echo ""
+  echo "Use var(--...) CSS design tokens instead."
+  echo "If intentional, add '// token-exempt' comment on the same line."
+  exit 1
+fi
