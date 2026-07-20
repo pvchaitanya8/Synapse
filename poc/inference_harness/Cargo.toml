@@ -1,0 +1,13 @@
+[package]
+name = "synapse-inference-harness"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+llama-cpp-2 = { version = "0.1", features = ["cuda"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+anyhow = "1"
+encoding_rs = "0.8.35"

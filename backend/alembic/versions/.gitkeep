@@ -1,0 +1,2 @@
+# Migration versions directory — managed by Alembic.
+# Run: alembic revision --autogenerate -m "description"

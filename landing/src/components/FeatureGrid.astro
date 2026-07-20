@@ -1,0 +1,138 @@
+---
+const features = [
+  {
+    icon: '📄',
+    label: 'Pages',
+    title: 'Block-based writing',
+    description:
+      'Rich pages with slash commands, drag-to-reorder blocks, embeds, and templates. Like Notion, but your data stays local.',
+  },
+  {
+    icon: '🎨',
+    label: 'Canvas',
+    title: 'Freeform spatial thinking',
+    description:
+      'Infinite whiteboard for diagrams, mind maps, and visual notes. Draw, connect, and organize ideas in space.',
+  },
+  {
+    icon: '⚔️',
+    label: 'Quests & Habits',
+    title: 'Gamified productivity',
+    description:
+      'Turn tasks into quests. Earn XP, build streaks, track habits. Structured like a to-do app, engaging like a game.',
+  },
+  {
+    icon: '📅',
+    label: 'Calendar',
+    title: 'Time-aware scheduling',
+    description:
+      'Full calendar with Day, Week, and Month views. Sectograph radial time visualization. Create events with natural language.',
+  },
+  {
+    icon: '🤖',
+    label: 'Synix AI',
+    title: 'AI that runs on-device',
+    description:
+      'Local Gemma 4 model for summaries, writing assistance, and semantic search — no API keys, no cloud calls, fully private.',
+  },
+  {
+    icon: '⚡',
+    label: 'Quick Capture',
+    title: 'Capture anything, instantly',
+    description:
+      'Voice memos, quick notes, links, and images. Global shortcut opens the capture panel in under 200 ms.',
+  },
+]
+---
+
+<section class="features section" id="features">
+  <div class="container">
+    <div class="features-header">
+      <p class="section-label">Features</p>
+      <h2 class="section-title">Everything your second brain needs.</h2>
+      <p class="section-subtitle">
+        Six integrated modules built as a unified workspace — not a collection of disconnected tools.
+      </p>
+    </div>
+
+    <div class="grid">
+      {features.map((f) => (
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">{f.icon}</div>
+          <div class="card-label">{f.label}</div>
+          <h3 class="card-title">{f.title}</h3>
+          <p class="card-desc">{f.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features-header {
+    margin-bottom: 56px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 28px 24px;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--accent-border);
+    background: rgba(0, 180, 255, 0.04);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+    line-height: 1;
+  }
+
+  .card-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

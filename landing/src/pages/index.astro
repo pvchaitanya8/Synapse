@@ -1,0 +1,339 @@
+---
+import Base from '../layouts/Base.astro'
+import Hero from '../components/Hero.astro'
+import FeatureGrid from '../components/FeatureGrid.astro'
+import DownloadButtons from '../components/DownloadButtons.astro'
+---
+
+<Base title="Synapse — Your local-first, AI-powered second brain">
+  <main>
+    <Hero />
+
+    <FeatureGrid />
+
+    <!-- Privacy section -->
+    <section class="privacy-section section" id="privacy">
+      <div class="container">
+        <div class="privacy-inner">
+          <div class="privacy-text">
+            <p class="section-label">Privacy</p>
+            <h2 class="section-title">Your data, your vault.</h2>
+            <p class="privacy-body">
+              Synapse is built local-first: your notes, pages, quests, and voice recordings
+              live on your device in an AES-256-GCM encrypted vault. Cloud sync is optional
+              and disabled by default. Analytics are opt-in and never include your content.
+            </p>
+            <ul class="privacy-list">
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                No account required to use the app
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                Vault encrypted with AES-256-GCM + Argon2 PIN derivation
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                Local AI inference — your notes never reach an external LLM
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                Analytics disabled by default; opt-in, no content ever included
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                Full data export and account deletion in-app, any time
+              </li>
+            </ul>
+            <a href="/privacy" class="privacy-link">Read the full Privacy Policy →</a>
+          </div>
+
+          <div class="privacy-visual" aria-hidden="true">
+            <div class="vault-diagram">
+              <div class="vault-ring vault-ring--outer"></div>
+              <div class="vault-ring vault-ring--mid"></div>
+              <div class="vault-ring vault-ring--inner"></div>
+              <div class="vault-center">
+                <span class="vault-icon">🔒</span>
+                <span class="vault-label">Your Vault</span>
+              </div>
+              <div class="vault-node vault-node--1">Pages</div>
+              <div class="vault-node vault-node--2">Canvas</div>
+              <div class="vault-node vault-node--3">Quests</div>
+              <div class="vault-node vault-node--4">AI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download section -->
+    <section class="download-section section" id="download">
+      <div class="container">
+        <div class="download-inner">
+          <p class="section-label">Download</p>
+          <h2 class="section-title">Available on all your devices.</h2>
+          <p class="section-subtitle">
+            Native desktop apps for macOS and Windows. Mobile apps for iOS and Android.
+            All synced via end-to-end encrypted, conflict-free CRDT sync — or kept entirely local.
+          </p>
+
+          <div class="platform-grid">
+            <div class="platform-card">
+              <div class="platform-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                </svg>
+              </div>
+              <div class="platform-name">macOS</div>
+              <div class="platform-desc">Universal binary (Apple Silicon + Intel)</div>
+            </div>
+
+            <div class="platform-card">
+              <div class="platform-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 12V6.75l6-1.32v6.48L3 12zm17-9v8.75l-10 .15V5.21L20 3zM3 13l6 .09v6.81l-6-1.15V13zm17 .25V22l-10-1.91V13.1l10 .15z"/>
+                </svg>
+              </div>
+              <div class="platform-name">Windows</div>
+              <div class="platform-desc">Windows 10 / 11 (x64)</div>
+            </div>
+
+            <div class="platform-card">
+              <div class="platform-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.07c1.36.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.39-1.32 2.76-2.54 4.32zM12.03 7c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                </svg>
+              </div>
+              <div class="platform-name">iOS</div>
+              <div class="platform-desc">iOS 16+ (iPhone & iPad)</div>
+            </div>
+
+            <div class="platform-card">
+              <div class="platform-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.18 23.76c.33.19.7.24 1.06.14l12.35-7.13-2.83-2.83-10.58 9.82zm-1.86-21c-.19.27-.32.6-.32.97v18.54c0 .37.13.7.32.97l.12.11 10.38-10.38v-.25L1.44 2.65l-.12.11zM20.99 10.68l-2.96-1.71-3.17 3.17 3.17 3.17 2.98-1.72c.85-.49.85-1.29-.02-1.91zM4.24.1L16.59 7.23l-2.83 2.83L3.18.24C3.54.14 3.91.19 4.24.1z"/>
+                </svg>
+              </div>
+              <div class="platform-name">Android</div>
+              <div class="platform-desc">Android 10+ (phone & tablet)</div>
+            </div>
+          </div>
+
+          <DownloadButtons variant="section" />
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  /* Privacy section */
+  .privacy-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: linear-gradient(180deg, transparent, rgba(0, 180, 255, 0.03) 50%, transparent);
+  }
+
+  .privacy-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .privacy-body {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .privacy-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .privacy-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  .check {
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .privacy-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Vault diagram */
+  .privacy-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vault-diagram {
+    position: relative;
+    width: 260px;
+    height: 260px;
+  }
+
+  .vault-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid var(--accent-border);
+    animation: spin 20s linear infinite;
+  }
+
+  .vault-ring--outer {
+    width: 260px;
+    height: 260px;
+    border-color: rgba(0, 180, 255, 0.12);
+    animation-duration: 40s;
+  }
+
+  .vault-ring--mid {
+    width: 190px;
+    height: 190px;
+    border-color: rgba(0, 180, 255, 0.18);
+    animation-duration: 28s;
+    animation-direction: reverse;
+  }
+
+  .vault-ring--inner {
+    width: 120px;
+    height: 120px;
+    border-color: rgba(0, 180, 255, 0.28);
+    animation-duration: 18s;
+  }
+
+  @keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .vault-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    z-index: 2;
+  }
+
+  .vault-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .vault-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .vault-node {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent-border);
+    border-radius: 4px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+
+  .vault-node--1 { top: 10px; left: 50%; transform: translateX(-50%); }
+  .vault-node--2 { top: 50%; right: -4px; transform: translateY(-50%); }
+  .vault-node--3 { bottom: 10px; left: 50%; transform: translateX(-50%); }
+  .vault-node--4 { top: 50%; left: -4px; transform: translateY(-50%); }
+
+  /* Download section */
+  .download-inner {
+    max-width: 720px;
+  }
+
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .platform-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .platform-card:hover {
+    border-color: var(--accent-border);
+  }
+
+  .platform-icon {
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .platform-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .platform-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .privacy-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .privacy-visual {
+      display: none;
+    }
+
+    .platform-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .platform-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

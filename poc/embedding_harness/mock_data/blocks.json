@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "block-0125",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "Fresh herbs like basil and cilantro should be added at the end of cooking"
+  },
+  {
+    "id": "block-0041",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Neural networks use backpropagation to update weights during training"
+  },
+  {
+    "id": "block-0335",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "The fall of Rome in 476 AD marked a major transition in Western civilization"
+  },
+  {
+    "id": "block-0028",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Regularization techniques like dropout prevent model overfitting"
+  },
+  {
+    "id": "block-0032",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Convolutional neural networks excel at image classification tasks"
+  },
+  {
+    "id": "block-0283",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "Syncopation creates rhythmic interest by accenting unexpected beats in a measure"
+  },
+  {
+    "id": "block-0177",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "Jupiter has a powerful magnetic field and at least ninety five known moons"
+  },
+  {
+    "id": "block-0385",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Tax advantaged retirement accounts like a 401k reduce current taxable income"
+  },
+  {
+    "id": "block-0244",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "Protein intake of one gram per pound of body weight supports muscle recovery"
+  },
+  {
+    "id": "block-0271",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "Major scales follow the pattern of whole and half steps in specific intervals"
+  },
+  {
+    "id": "block-0453",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "Show don't tell conveys emotions through concrete details rather than exposition"
+  },
+  {
+    "id": "block-0207",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "Creatine supplementation enhances power output during high intensity exercise"
+  },
+  {
+    "id": "block-0252",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "Chord progressions in pop music commonly use the one four five pattern"
+  },
+  {
+    "id": "block-0445",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "The human immune system uses antibodies to identify and neutralize pathogens"
+  },
+  {
+    "id": "block-0326",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "Ancient Greek democracy in Athens allowed citizens to vote on laws directly"
+  },
+  {
+    "id": "block-0455",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "World building establishes consistent rules for fictional settings and cultures"
+  },
+  {
+    "id": "block-0186",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "The cosmic microwave background radiation is evidence of the Big Bang origin"
+  },
+  {
+    "id": "block-0216",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "Stretching and mobility work improve flexibility and reduce injury risk"
+  },
+  {
+    "id": "block-0310",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "Viking explorers reached North America centuries before Columbus arrived"
+  },
+  {
+    "id": "block-0093",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "REST APIs use HTTP methods like GET POST PUT and DELETE for data operations"
+  },
+  {
+    "id": "block-0398",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Budgeting with the fifty thirty twenty rule allocates income to needs wants savings"
+  },
+  {
+    "id": "block-0404",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "Photosynthesis converts sunlight carbon dioxide and water into glucose and oxygen"
+  },
+  {
+    "id": "block-0471",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "Character development reveals personality through actions dialogue and inner thoughts"
+  },
+  {
+    "id": "block-0040",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Feature engineering transforms raw data into meaningful model inputs"
+  },
+  {
+    "id": "block-0194",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "Dark matter makes up roughly twenty seven percent of the total universe mass"
+  },
+  {
+    "id": "block-0434",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "Photosynthesis converts sunlight carbon dioxide and water into glucose and oxygen"
+  },
+  {
+    "id": "block-0352",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Diversifying investments across asset classes reduces portfolio risk exposure"
+  },
+  {
+    "id": "block-0084",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "TypeScript adds static type checking to JavaScript for better code quality"
+  },
+  {
+    "id": "block-0367",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Credit card debt carries high interest rates that compound monthly on balances"
+  },
+  {
+    "id": "block-0287",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "The circle of fifths shows relationships between all twelve musical keys"
+  },
+  {
+    "id": "block-0331",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "The pyramids of Giza were constructed as monumental tombs for Egyptian pharaohs"
+  },
+  {
+    "id": "block-0263",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "Syncopation creates rhythmic interest by accenting unexpected beats in a measure"
+  },
+  {
+    "id": "block-0371",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Compound interest grows savings exponentially by earning returns on previous returns"
+  },
+  {
+    "id": "block-0364",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Emergency funds should cover three to six months of essential living expenses"
+  },
+  {
+    "id": "block-0060",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "WebSocket connections enable real-time bidirectional communication"
+  },
+  {
+    "id": "block-0493",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "Show don't tell conveys emotions through concrete details rather than exposition"
+  },
+  {
+    "id": "block-0416",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "Cell division through mitosis produces two identical daughter cells for growth"
+  },
+  {
+    "id": "block-0496",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "Foreshadowing plants subtle clues that prepare readers for later plot developments"
+  },
+  {
+    "id": "block-0473",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "Show don't tell conveys emotions through concrete details rather than exposition"
+  },
+  {
+    "id": "block-0375",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Tax advantaged retirement accounts like a 401k reduce current taxable income"
+  },
+  {
+    "id": "block-0208",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "Core stability exercises improve posture and support the spine during lifting"
+  },
+  {
+    "id": "block-0205",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "Rest days are essential for muscle repair and preventing overtraining injuries"
+  },
+  {
+    "id": "block-0366",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Dollar cost averaging involves investing fixed amounts at regular time intervals"
+  },
+  {
+    "id": "block-0288",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "Augmented and diminished chords create tension that resolves to stable chords"
+  },
+  {
+    "id": "block-0304",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "Mesopotamian cuneiform is one of the earliest known systems of writing"
+  },
+  {
+    "id": "block-0241",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "Compound exercises like squats and deadlifts work multiple muscle groups simultaneously"
+  },
+  {
+    "id": "block-0391",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Compound interest grows savings exponentially by earning returns on previous returns"
+  },
+  {
+    "id": "block-0094",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "TypeScript adds static type checking to JavaScript for better code quality"
+  },
+  {
+    "id": "block-0438",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "Meiosis produces gametes with half the chromosome number for sexual reproduction"
+  },
+  {
+    "id": "block-0168",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "Gravitational lensing bends light around massive objects like galaxy clusters"
+  },
+  {
+    "id": "block-0095",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "Webpack bundles JavaScript modules and assets for production deployment"
+  },
+  {
+    "id": "block-0010",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Feature engineering transforms raw data into meaningful model inputs"
+  },
+  {
+    "id": "block-0295",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "Time signatures like four four and three four define the rhythmic structure"
+  },
+  {
+    "id": "block-0196",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "The cosmic microwave background radiation is evidence of the Big Bang origin"
+  },
+  {
+    "id": "block-0210",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "Sleep quality directly impacts muscle growth and athletic recovery rates"
+  },
+  {
+    "id": "block-0159",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "The Hubble Space Telescope has captured images of galaxies billions of light years away"
+  },
+  {
+    "id": "block-0016",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Batch normalization helps stabilize training of deep neural networks"
+  },
+  {
+    "id": "block-0229",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "Tracking macros helps athletes meet their nutritional goals for performance"
+  },
+  {
+    "id": "block-0399",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Real estate investment trusts provide exposure to property without direct ownership"
+  },
+  {
+    "id": "block-0451",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "Character development reveals personality through actions dialogue and inner thoughts"
+  },
+  {
+    "id": "block-0071",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "React components use JSX syntax to define user interface elements"
+  },
+  {
+    "id": "block-0423",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "Natural selection drives evolution by favoring traits that improve survival rates"
+  },
+  {
+    "id": "block-0315",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "The fall of Rome in 476 AD marked a major transition in Western civilization"
+  },
+  {
+    "id": "block-0209",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "Tracking macros helps athletes meet their nutritional goals for performance"
+  },
+  {
+    "id": "block-0015",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Transfer learning allows pre-trained models to be fine-tuned on new tasks"
+  },
+  {
+    "id": "block-0112",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "Bread dough requires kneading to develop gluten structure and elasticity"
+  },
+  {
+    "id": "block-0298",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "Augmented and diminished chords create tension that resolves to stable chords"
+  },
+  {
+    "id": "block-0147",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "Blanching vegetables in boiling water preserves their color and nutrients"
+  },
+  {
+    "id": "block-0435",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "The human immune system uses antibodies to identify and neutralize pathogens"
+  },
+  {
+    "id": "block-0296",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "Counterpoint involves two or more independent melodic lines played together"
+  },
+  {
+    "id": "block-0431",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "DNA double helix structure stores genetic information in nucleotide base pairs"
+  },
+  {
+    "id": "block-0313",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "The Silk Road facilitated trade and cultural exchange between East and West"
+  },
+  {
+    "id": "block-0426",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "Cell division through mitosis produces two identical daughter cells for growth"
+  },
+  {
+    "id": "block-0036",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Batch normalization helps stabilize training of deep neural networks"
+  },
+  {
+    "id": "block-0154",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "Dark matter makes up roughly twenty seven percent of the total universe mass"
+  },
+  {
+    "id": "block-0333",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "The Silk Road facilitated trade and cultural exchange between East and West"
+  },
+  {
+    "id": "block-0466",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "Foreshadowing plants subtle clues that prepare readers for later plot developments"
+  },
+  {
+    "id": "block-0251",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "Major scales follow the pattern of whole and half steps in specific intervals"
+  },
+  {
+    "id": "block-0318",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "Mayan astronomers developed accurate calendars tracking celestial movements"
+  },
+  {
+    "id": "block-0320",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "Viking explorers reached North America centuries before Columbus arrived"
+  },
+  {
+    "id": "block-0164",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "Dark matter makes up roughly twenty seven percent of the total universe mass"
+  },
+  {
+    "id": "block-0395",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Tax advantaged retirement accounts like a 401k reduce current taxable income"
+  },
+  {
+    "id": "block-0448",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "Meiosis produces gametes with half the chromosome number for sexual reproduction"
+  },
+  {
+    "id": "block-0212",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "Progressive overload gradually increases resistance to build muscle strength"
+  },
+  {
+    "id": "block-0383",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Index funds provide broad market exposure with lower fees than active management"
+  },
+  {
+    "id": "block-0183",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "Exoplanets orbiting distant stars are detected through the transit method"
+  },
+  {
+    "id": "block-0145",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "Fresh herbs like basil and cilantro should be added at the end of cooking"
+  },
+  {
+    "id": "block-0415",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "The human immune system uses antibodies to identify and neutralize pathogens"
+  },
+  {
+    "id": "block-0117",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "Blanching vegetables in boiling water preserves their color and nutrients"
+  },
+  {
+    "id": "block-0163",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "Exoplanets orbiting distant stars are detected through the transit method"
+  },
+  {
+    "id": "block-0069",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "Authentication with JWT tokens secures API endpoints and user sessions"
+  },
+  {
+    "id": "block-0222",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "Progressive overload gradually increases resistance to build muscle strength"
+  },
+  {
+    "id": "block-0149",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "A roux made from butter and flour thickens sauces and gravies smoothly"
+  },
+  {
+    "id": "block-0181",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "Black holes form when massive stars collapse at the end of their life cycle"
+  },
+  {
+    "id": "block-0408",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "Meiosis produces gametes with half the chromosome number for sexual reproduction"
+  },
+  {
+    "id": "block-0235",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "Rest days are essential for muscle repair and preventing overtraining injuries"
+  },
+  {
+    "id": "block-0256",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "Counterpoint involves two or more independent melodic lines played together"
+  },
+  {
+    "id": "block-0169",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "The Hubble Space Telescope has captured images of galaxies billions of light years away"
+  },
+  {
+    "id": "block-0270",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "Dynamic markings from pianissimo to fortissimo guide the performer volume levels"
+  },
+  {
+    "id": "block-0217",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "Creatine supplementation enhances power output during high intensity exercise"
+  },
+  {
+    "id": "block-0243",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "High intensity interval training burns more calories than steady state cardio"
+  },
+  {
+    "id": "block-0282",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "Chord progressions in pop music commonly use the one four five pattern"
+  },
+  {
+    "id": "block-0201",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "Compound exercises like squats and deadlifts work multiple muscle groups simultaneously"
+  },
+  {
+    "id": "block-0078",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "Progressive web apps combine web and native app features for mobile users"
+  },
+  {
+    "id": "block-0442",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "Mitochondria generate ATP energy through cellular respiration processes"
+  },
+  {
+    "id": "block-0490",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "Point of view affects how much information the reader receives about the story"
+  },
+  {
+    "id": "block-0419",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "CRISPR gene editing technology enables precise modifications to DNA sequences"
+  },
+  {
+    "id": "block-0334",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "Mesopotamian cuneiform is one of the earliest known systems of writing"
+  },
+  {
+    "id": "block-0290",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "Dynamic markings from pianissimo to fortissimo guide the performer volume levels"
+  },
+  {
+    "id": "block-0088",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "Progressive web apps combine web and native app features for mobile users"
+  },
+  {
+    "id": "block-0039",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Hyperparameter tuning is essential for achieving optimal model performance"
+  },
+  {
+    "id": "block-0439",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "CRISPR gene editing technology enables precise modifications to DNA sequences"
+  },
+  {
+    "id": "block-0260",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "Dynamic markings from pianissimo to fortissimo guide the performer volume levels"
+  },
+  {
+    "id": "block-0425",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "The human immune system uses antibodies to identify and neutralize pathogens"
+  },
+  {
+    "id": "block-0220",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "Sleep quality directly impacts muscle growth and athletic recovery rates"
+  },
+  {
+    "id": "block-0211",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "Compound exercises like squats and deadlifts work multiple muscle groups simultaneously"
+  },
+  {
+    "id": "block-0239",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "Tracking macros helps athletes meet their nutritional goals for performance"
+  },
+  {
+    "id": "block-0253",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "Syncopation creates rhythmic interest by accenting unexpected beats in a measure"
+  },
+  {
+    "id": "block-0446",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "Cell division through mitosis produces two identical daughter cells for growth"
+  },
+  {
+    "id": "block-0008",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Regularization techniques like dropout prevent model overfitting"
+  },
+  {
+    "id": "block-0150",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "Tempering chocolate requires precise temperature control for a glossy finish"
+  },
+  {
+    "id": "block-0047",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Recurrent neural networks process sequential data like text and time series"
+  },
+  {
+    "id": "block-0043",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Transformer models use self-attention mechanisms for sequence processing"
+  },
+  {
+    "id": "block-0338",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "Mayan astronomers developed accurate calendars tracking celestial movements"
+  },
+  {
+    "id": "block-0199",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "The Hubble Space Telescope has captured images of galaxies billions of light years away"
+  },
+  {
+    "id": "block-0012",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Convolutional neural networks excel at image classification tasks"
+  },
+  {
+    "id": "block-0337",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "The Terracotta Army was buried with China first emperor Qin Shi Huang"
+  },
+  {
+    "id": "block-0182",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "The Milky Way galaxy contains an estimated two hundred billion stars"
+  },
+  {
+    "id": "block-0051",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "React components use JSX syntax to define user interface elements"
+  },
+  {
+    "id": "block-0281",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "Major scales follow the pattern of whole and half steps in specific intervals"
+  },
+  {
+    "id": "block-0286",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "Counterpoint involves two or more independent melodic lines played together"
+  },
+  {
+    "id": "block-0068",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "Progressive web apps combine web and native app features for mobile users"
+  },
+  {
+    "id": "block-0193",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "Exoplanets orbiting distant stars are detected through the transit method"
+  },
+  {
+    "id": "block-0017",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Recurrent neural networks process sequential data like text and time series"
+  },
+  {
+    "id": "block-0249",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "Tracking macros helps athletes meet their nutritional goals for performance"
+  },
+  {
+    "id": "block-0165",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "Neutron stars are incredibly dense remnants of supernova explosions"
+  },
+  {
+    "id": "block-0405",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "The human immune system uses antibodies to identify and neutralize pathogens"
+  },
+  {
+    "id": "block-0343",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "The Silk Road facilitated trade and cultural exchange between East and West"
+  },
+  {
+    "id": "block-0303",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "The Silk Road facilitated trade and cultural exchange between East and West"
+  },
+  {
+    "id": "block-0079",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "Authentication with JWT tokens secures API endpoints and user sessions"
+  },
+  {
+    "id": "block-0180",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "Solar flares release massive amounts of energy affecting Earth communications"
+  },
+  {
+    "id": "block-0152",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "The Milky Way galaxy contains an estimated two hundred billion stars"
+  },
+  {
+    "id": "block-0104",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "Reducing a sauce concentrates its flavors by evaporating excess liquid"
+  },
+  {
+    "id": "block-0500",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "Point of view affects how much information the reader receives about the story"
+  },
+  {
+    "id": "block-0110",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "Tempering chocolate requires precise temperature control for a glossy finish"
+  },
+  {
+    "id": "block-0189",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "The Hubble Space Telescope has captured images of galaxies billions of light years away"
+  },
+  {
+    "id": "block-0099",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "Authentication with JWT tokens secures API endpoints and user sessions"
+  },
+  {
+    "id": "block-0393",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Index funds provide broad market exposure with lower fees than active management"
+  },
+  {
+    "id": "block-0301",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "The pyramids of Giza were constructed as monumental tombs for Egyptian pharaohs"
+  },
+  {
+    "id": "block-0190",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "Solar flares release massive amounts of energy affecting Earth communications"
+  },
+  {
+    "id": "block-0001",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Neural networks use backpropagation to update weights during training"
+  },
+  {
+    "id": "block-0161",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "Black holes form when massive stars collapse at the end of their life cycle"
+  },
+  {
+    "id": "block-0085",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "Webpack bundles JavaScript modules and assets for production deployment"
+  },
+  {
+    "id": "block-0233",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "High intensity interval training burns more calories than steady state cardio"
+  },
+  {
+    "id": "block-0172",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "The Milky Way galaxy contains an estimated two hundred billion stars"
+  },
+  {
+    "id": "block-0144",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "Reducing a sauce concentrates its flavors by evaporating excess liquid"
+  },
+  {
+    "id": "block-0155",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "Neutron stars are incredibly dense remnants of supernova explosions"
+  },
+  {
+    "id": "block-0234",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "Protein intake of one gram per pound of body weight supports muscle recovery"
+  },
+  {
+    "id": "block-0038",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Regularization techniques like dropout prevent model overfitting"
+  },
+  {
+    "id": "block-0240",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "Sleep quality directly impacts muscle growth and athletic recovery rates"
+  },
+  {
+    "id": "block-0098",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "Progressive web apps combine web and native app features for mobile users"
+  },
+  {
+    "id": "block-0491",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "Character development reveals personality through actions dialogue and inner thoughts"
+  },
+  {
+    "id": "block-0127",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "Blanching vegetables in boiling water preserves their color and nutrients"
+  },
+  {
+    "id": "block-0356",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Dollar cost averaging involves investing fixed amounts at regular time intervals"
+  },
+  {
+    "id": "block-0019",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Hyperparameter tuning is essential for achieving optimal model performance"
+  },
+  {
+    "id": "block-0053",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "REST APIs use HTTP methods like GET POST PUT and DELETE for data operations"
+  },
+  {
+    "id": "block-0049",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Hyperparameter tuning is essential for achieving optimal model performance"
+  },
+  {
+    "id": "block-0105",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "Fresh herbs like basil and cilantro should be added at the end of cooking"
+  },
+  {
+    "id": "block-0390",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Estate planning ensures assets are distributed according to your specific wishes"
+  },
+  {
+    "id": "block-0061",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "React components use JSX syntax to define user interface elements"
+  },
+  {
+    "id": "block-0034",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Gradient descent optimizes the loss function by adjusting model parameters"
+  },
+  {
+    "id": "block-0142",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "Bread dough requires kneading to develop gluten structure and elasticity"
+  },
+  {
+    "id": "block-0107",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "Blanching vegetables in boiling water preserves their color and nutrients"
+  },
+  {
+    "id": "block-0388",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Budgeting with the fifty thirty twenty rule allocates income to needs wants savings"
+  },
+  {
+    "id": "block-0219",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "Tracking macros helps athletes meet their nutritional goals for performance"
+  },
+  {
+    "id": "block-0024",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Gradient descent optimizes the loss function by adjusting model parameters"
+  },
+  {
+    "id": "block-0082",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "CSS Grid and Flexbox enable responsive layouts for modern web pages"
+  },
+  {
+    "id": "block-0160",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "Solar flares release massive amounts of energy affecting Earth communications"
+  },
+  {
+    "id": "block-0447",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "Ecosystems maintain balance through food webs connecting producers and consumers"
+  },
+  {
+    "id": "block-0232",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "Progressive overload gradually increases resistance to build muscle strength"
+  },
+  {
+    "id": "block-0139",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "A roux made from butter and flour thickens sauces and gravies smoothly"
+  },
+  {
+    "id": "block-0480",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "Point of view affects how much information the reader receives about the story"
+  },
+  {
+    "id": "block-0342",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "Roman aqueducts transported water across vast distances using gravity flow"
+  },
+  {
+    "id": "block-0457",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "Dialogue tags should be minimal letting the conversation carry the scene naturally"
+  },
+  {
+    "id": "block-0023",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Transformer models use self-attention mechanisms for sequence processing"
+  },
+  {
+    "id": "block-0420",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "Enzyme catalysts lower the activation energy needed for biochemical reactions"
+  },
+  {
+    "id": "block-0121",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "Sauteing onions in olive oil creates a flavorful base for many dishes"
+  },
+  {
+    "id": "block-0311",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "The pyramids of Giza were constructed as monumental tombs for Egyptian pharaohs"
+  },
+  {
+    "id": "block-0328",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "Mayan astronomers developed accurate calendars tracking celestial movements"
+  },
+  {
+    "id": "block-0461",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "Character development reveals personality through actions dialogue and inner thoughts"
+  },
+  {
+    "id": "block-0178",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "Gravitational lensing bends light around massive objects like galaxy clusters"
+  },
+  {
+    "id": "block-0119",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "A roux made from butter and flour thickens sauces and gravies smoothly"
+  },
+  {
+    "id": "block-0124",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "Reducing a sauce concentrates its flavors by evaporating excess liquid"
+  },
+  {
+    "id": "block-0106",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "Caramelizing sugar creates complex flavors through the Maillard reaction"
+  },
+  {
+    "id": "block-0436",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "Cell division through mitosis produces two identical daughter cells for growth"
+  },
+  {
+    "id": "block-0198",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "Gravitational lensing bends light around massive objects like galaxy clusters"
+  },
+  {
+    "id": "block-0025",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Transfer learning allows pre-trained models to be fine-tuned on new tasks"
+  },
+  {
+    "id": "block-0427",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "Ecosystems maintain balance through food webs connecting producers and consumers"
+  },
+  {
+    "id": "block-0020",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Feature engineering transforms raw data into meaningful model inputs"
+  },
+  {
+    "id": "block-0116",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "Caramelizing sugar creates complex flavors through the Maillard reaction"
+  },
+  {
+    "id": "block-0221",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "Compound exercises like squats and deadlifts work multiple muscle groups simultaneously"
+  },
+  {
+    "id": "block-0005",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Transfer learning allows pre-trained models to be fine-tuned on new tasks"
+  },
+  {
+    "id": "block-0214",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "Protein intake of one gram per pound of body weight supports muscle recovery"
+  },
+  {
+    "id": "block-0469",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "Revision is where good writing becomes great through cutting and restructuring"
+  },
+  {
+    "id": "block-0361",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Compound interest grows savings exponentially by earning returns on previous returns"
+  },
+  {
+    "id": "block-0429",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "CRISPR gene editing technology enables precise modifications to DNA sequences"
+  },
+  {
+    "id": "block-0394",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Emergency funds should cover three to six months of essential living expenses"
+  },
+  {
+    "id": "block-0062",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "CSS Grid and Flexbox enable responsive layouts for modern web pages"
+  },
+  {
+    "id": "block-0021",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Neural networks use backpropagation to update weights during training"
+  },
+  {
+    "id": "block-0056",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "Server-side rendering improves SEO and initial page load performance"
+  },
+  {
+    "id": "block-0228",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "Core stability exercises improve posture and support the spine during lifting"
+  },
+  {
+    "id": "block-0091",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "React components use JSX syntax to define user interface elements"
+  },
+  {
+    "id": "block-0418",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "Meiosis produces gametes with half the chromosome number for sexual reproduction"
+  },
+  {
+    "id": "block-0006",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Batch normalization helps stabilize training of deep neural networks"
+  },
+  {
+    "id": "block-0011",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Neural networks use backpropagation to update weights during training"
+  },
+  {
+    "id": "block-0350",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "Viking explorers reached North America centuries before Columbus arrived"
+  },
+  {
+    "id": "block-0246",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "Stretching and mobility work improve flexibility and reduce injury risk"
+  },
+  {
+    "id": "block-0123",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "Marinating meat in acidic liquids tenderizes the fibers and adds flavor"
+  },
+  {
+    "id": "block-0080",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "WebSocket connections enable real-time bidirectional communication"
+  },
+  {
+    "id": "block-0316",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "Ancient Greek democracy in Athens allowed citizens to vote on laws directly"
+  },
+  {
+    "id": "block-0042",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Convolutional neural networks excel at image classification tasks"
+  },
+  {
+    "id": "block-0460",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "Point of view affects how much information the reader receives about the story"
+  },
+  {
+    "id": "block-0464",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "Unreliable narrators create suspense by presenting distorted versions of events"
+  },
+  {
+    "id": "block-0250",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "Sleep quality directly impacts muscle growth and athletic recovery rates"
+  },
+  {
+    "id": "block-0462",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "The three act structure organizes stories into setup confrontation and resolution"
+  },
+  {
+    "id": "block-0357",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Credit card debt carries high interest rates that compound monthly on balances"
+  },
+  {
+    "id": "block-0377",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Credit card debt carries high interest rates that compound monthly on balances"
+  },
+  {
+    "id": "block-0013",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Transformer models use self-attention mechanisms for sequence processing"
+  },
+  {
+    "id": "block-0171",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "Black holes form when massive stars collapse at the end of their life cycle"
+  },
+  {
+    "id": "block-0126",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "Caramelizing sugar creates complex flavors through the Maillard reaction"
+  },
+  {
+    "id": "block-0380",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Estate planning ensures assets are distributed according to your specific wishes"
+  },
+  {
+    "id": "block-0277",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "The circle of fifths shows relationships between all twelve musical keys"
+  },
+  {
+    "id": "block-0340",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "Viking explorers reached North America centuries before Columbus arrived"
+  },
+  {
+    "id": "block-0362",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Diversifying investments across asset classes reduces portfolio risk exposure"
+  },
+  {
+    "id": "block-0014",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Gradient descent optimizes the loss function by adjusting model parameters"
+  },
+  {
+    "id": "block-0204",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "Protein intake of one gram per pound of body weight supports muscle recovery"
+  },
+  {
+    "id": "block-0396",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Dollar cost averaging involves investing fixed amounts at regular time intervals"
+  },
+  {
+    "id": "block-0156",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "The cosmic microwave background radiation is evidence of the Big Bang origin"
+  },
+  {
+    "id": "block-0482",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "The three act structure organizes stories into setup confrontation and resolution"
+  },
+  {
+    "id": "block-0059",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "Authentication with JWT tokens secures API endpoints and user sessions"
+  },
+  {
+    "id": "block-0037",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Recurrent neural networks process sequential data like text and time series"
+  },
+  {
+    "id": "block-0141",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "Sauteing onions in olive oil creates a flavorful base for many dishes"
+  },
+  {
+    "id": "block-0308",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "Mayan astronomers developed accurate calendars tracking celestial movements"
+  },
+  {
+    "id": "block-0478",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "Conflict drives narrative tension whether internal external or between characters"
+  },
+  {
+    "id": "block-0200",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "Solar flares release massive amounts of energy affecting Earth communications"
+  },
+  {
+    "id": "block-0097",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "GraphQL provides a flexible query language for efficient API data fetching"
+  },
+  {
+    "id": "block-0432",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "Mitochondria generate ATP energy through cellular respiration processes"
+  },
+  {
+    "id": "block-0266",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "Counterpoint involves two or more independent melodic lines played together"
+  },
+  {
+    "id": "block-0410",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "Enzyme catalysts lower the activation energy needed for biochemical reactions"
+  },
+  {
+    "id": "block-0153",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "Exoplanets orbiting distant stars are detected through the transit method"
+  },
+  {
+    "id": "block-0128",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "Fermentation transforms cucumbers into pickles using beneficial bacteria"
+  },
+  {
+    "id": "block-0064",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "TypeScript adds static type checking to JavaScript for better code quality"
+  },
+  {
+    "id": "block-0344",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "Mesopotamian cuneiform is one of the earliest known systems of writing"
+  },
+  {
+    "id": "block-0264",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "Harmonic minor scales raise the seventh degree for a distinctive melodic sound"
+  },
+  {
+    "id": "block-0045",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Transfer learning allows pre-trained models to be fine-tuned on new tasks"
+  },
+  {
+    "id": "block-0242",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "Progressive overload gradually increases resistance to build muscle strength"
+  },
+  {
+    "id": "block-0148",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "Fermentation transforms cucumbers into pickles using beneficial bacteria"
+  },
+  {
+    "id": "block-0072",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "CSS Grid and Flexbox enable responsive layouts for modern web pages"
+  },
+  {
+    "id": "block-0406",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "Cell division through mitosis produces two identical daughter cells for growth"
+  },
+  {
+    "id": "block-0003",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Transformer models use self-attention mechanisms for sequence processing"
+  },
+  {
+    "id": "block-0401",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "DNA double helix structure stores genetic information in nucleotide base pairs"
+  },
+  {
+    "id": "block-0397",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Credit card debt carries high interest rates that compound monthly on balances"
+  },
+  {
+    "id": "block-0378",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Budgeting with the fifty thirty twenty rule allocates income to needs wants savings"
+  },
+  {
+    "id": "block-0417",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "Ecosystems maintain balance through food webs connecting producers and consumers"
+  },
+  {
+    "id": "block-0365",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Tax advantaged retirement accounts like a 401k reduce current taxable income"
+  },
+  {
+    "id": "block-0184",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "Dark matter makes up roughly twenty seven percent of the total universe mass"
+  },
+  {
+    "id": "block-0027",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Recurrent neural networks process sequential data like text and time series"
+  },
+  {
+    "id": "block-0133",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "Marinating meat in acidic liquids tenderizes the fibers and adds flavor"
+  },
+  {
+    "id": "block-0309",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "The Library of Alexandria was a major center of knowledge in the ancient world"
+  },
+  {
+    "id": "block-0358",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Budgeting with the fifty thirty twenty rule allocates income to needs wants savings"
+  },
+  {
+    "id": "block-0386",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Dollar cost averaging involves investing fixed amounts at regular time intervals"
+  },
+  {
+    "id": "block-0499",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "Revision is where good writing becomes great through cutting and restructuring"
+  },
+  {
+    "id": "block-0058",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "Progressive web apps combine web and native app features for mobile users"
+  },
+  {
+    "id": "block-0146",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "Caramelizing sugar creates complex flavors through the Maillard reaction"
+  },
+  {
+    "id": "block-0167",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "Jupiter has a powerful magnetic field and at least ninety five known moons"
+  },
+  {
+    "id": "block-0284",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "Harmonic minor scales raise the seventh degree for a distinctive melodic sound"
+  },
+  {
+    "id": "block-0103",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "Marinating meat in acidic liquids tenderizes the fibers and adds flavor"
+  },
+  {
+    "id": "block-0360",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Estate planning ensures assets are distributed according to your specific wishes"
+  },
+  {
+    "id": "block-0345",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "The fall of Rome in 476 AD marked a major transition in Western civilization"
+  },
+  {
+    "id": "block-0203",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "High intensity interval training burns more calories than steady state cardio"
+  },
+  {
+    "id": "block-0191",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "Black holes form when massive stars collapse at the end of their life cycle"
+  },
+  {
+    "id": "block-0339",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "The Library of Alexandria was a major center of knowledge in the ancient world"
+  },
+  {
+    "id": "block-0122",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "Bread dough requires kneading to develop gluten structure and elasticity"
+  },
+  {
+    "id": "block-0289",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "Modal scales like Dorian and Mixolydian offer different tonal colors for composition"
+  },
+  {
+    "id": "block-0306",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "Ancient Greek democracy in Athens allowed citizens to vote on laws directly"
+  },
+  {
+    "id": "block-0007",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Recurrent neural networks process sequential data like text and time series"
+  },
+  {
+    "id": "block-0272",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "Chord progressions in pop music commonly use the one four five pattern"
+  },
+  {
+    "id": "block-0076",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "Server-side rendering improves SEO and initial page load performance"
+  },
+  {
+    "id": "block-0065",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "Webpack bundles JavaScript modules and assets for production deployment"
+  },
+  {
+    "id": "block-0278",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "Augmented and diminished chords create tension that resolves to stable chords"
+  },
+  {
+    "id": "block-0332",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "Roman aqueducts transported water across vast distances using gravity flow"
+  },
+  {
+    "id": "block-0495",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "World building establishes consistent rules for fictional settings and cultures"
+  },
+  {
+    "id": "block-0166",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "The cosmic microwave background radiation is evidence of the Big Bang origin"
+  },
+  {
+    "id": "block-0479",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "Revision is where good writing becomes great through cutting and restructuring"
+  },
+  {
+    "id": "block-0231",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "Compound exercises like squats and deadlifts work multiple muscle groups simultaneously"
+  },
+  {
+    "id": "block-0325",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "The fall of Rome in 476 AD marked a major transition in Western civilization"
+  },
+  {
+    "id": "block-0273",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "Syncopation creates rhythmic interest by accenting unexpected beats in a measure"
+  },
+  {
+    "id": "block-0074",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "TypeScript adds static type checking to JavaScript for better code quality"
+  },
+  {
+    "id": "block-0022",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Convolutional neural networks excel at image classification tasks"
+  },
+  {
+    "id": "block-0151",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "Black holes form when massive stars collapse at the end of their life cycle"
+  },
+  {
+    "id": "block-0026",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Batch normalization helps stabilize training of deep neural networks"
+  },
+  {
+    "id": "block-0120",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "Tempering chocolate requires precise temperature control for a glossy finish"
+  },
+  {
+    "id": "block-0484",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "Unreliable narrators create suspense by presenting distorted versions of events"
+  },
+  {
+    "id": "block-0341",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "The pyramids of Giza were constructed as monumental tombs for Egyptian pharaohs"
+  },
+  {
+    "id": "block-0387",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Credit card debt carries high interest rates that compound monthly on balances"
+  },
+  {
+    "id": "block-0305",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "The fall of Rome in 476 AD marked a major transition in Western civilization"
+  },
+  {
+    "id": "block-0226",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "Stretching and mobility work improve flexibility and reduce injury risk"
+  },
+  {
+    "id": "block-0494",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "Unreliable narrators create suspense by presenting distorted versions of events"
+  },
+  {
+    "id": "block-0135",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "Fresh herbs like basil and cilantro should be added at the end of cooking"
+  },
+  {
+    "id": "block-0294",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "Harmonic minor scales raise the seventh degree for a distinctive melodic sound"
+  },
+  {
+    "id": "block-0081",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "React components use JSX syntax to define user interface elements"
+  },
+  {
+    "id": "block-0113",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "Marinating meat in acidic liquids tenderizes the fibers and adds flavor"
+  },
+  {
+    "id": "block-0070",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "WebSocket connections enable real-time bidirectional communication"
+  },
+  {
+    "id": "block-0138",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "Fermentation transforms cucumbers into pickles using beneficial bacteria"
+  },
+  {
+    "id": "block-0275",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "Time signatures like four four and three four define the rhythmic structure"
+  },
+  {
+    "id": "block-0179",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "The Hubble Space Telescope has captured images of galaxies billions of light years away"
+  },
+  {
+    "id": "block-0018",
+    "page_id": "page-machine_learning-1",
+    "cluster": "machine_learning",
+    "content": "Regularization techniques like dropout prevent model overfitting"
+  },
+  {
+    "id": "block-0389",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Real estate investment trusts provide exposure to property without direct ownership"
+  },
+  {
+    "id": "block-0467",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "Dialogue tags should be minimal letting the conversation carry the scene naturally"
+  },
+  {
+    "id": "block-0477",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "Dialogue tags should be minimal letting the conversation carry the scene naturally"
+  },
+  {
+    "id": "block-0077",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "GraphQL provides a flexible query language for efficient API data fetching"
+  },
+  {
+    "id": "block-0090",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "WebSocket connections enable real-time bidirectional communication"
+  },
+  {
+    "id": "block-0258",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "Augmented and diminished chords create tension that resolves to stable chords"
+  },
+  {
+    "id": "block-0089",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "Authentication with JWT tokens secures API endpoints and user sessions"
+  },
+  {
+    "id": "block-0268",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "Augmented and diminished chords create tension that resolves to stable chords"
+  },
+  {
+    "id": "block-0297",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "The circle of fifths shows relationships between all twelve musical keys"
+  },
+  {
+    "id": "block-0265",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "Time signatures like four four and three four define the rhythmic structure"
+  },
+  {
+    "id": "block-0225",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "Rest days are essential for muscle repair and preventing overtraining injuries"
+  },
+  {
+    "id": "block-0322",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "Roman aqueducts transported water across vast distances using gravity flow"
+  },
+  {
+    "id": "block-0129",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "A roux made from butter and flour thickens sauces and gravies smoothly"
+  },
+  {
+    "id": "block-0227",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "Creatine supplementation enhances power output during high intensity exercise"
+  },
+  {
+    "id": "block-0317",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "The Terracotta Army was buried with China first emperor Qin Shi Huang"
+  },
+  {
+    "id": "block-0428",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "Meiosis produces gametes with half the chromosome number for sexual reproduction"
+  },
+  {
+    "id": "block-0132",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "Bread dough requires kneading to develop gluten structure and elasticity"
+  },
+  {
+    "id": "block-0369",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Real estate investment trusts provide exposure to property without direct ownership"
+  },
+  {
+    "id": "block-0100",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "WebSocket connections enable real-time bidirectional communication"
+  },
+  {
+    "id": "block-0114",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "Reducing a sauce concentrates its flavors by evaporating excess liquid"
+  },
+  {
+    "id": "block-0237",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "Creatine supplementation enhances power output during high intensity exercise"
+  },
+  {
+    "id": "block-0441",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "DNA double helix structure stores genetic information in nucleotide base pairs"
+  },
+  {
+    "id": "block-0267",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "The circle of fifths shows relationships between all twelve musical keys"
+  },
+  {
+    "id": "block-0162",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "The Milky Way galaxy contains an estimated two hundred billion stars"
+  },
+  {
+    "id": "block-0449",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "CRISPR gene editing technology enables precise modifications to DNA sequences"
+  },
+  {
+    "id": "block-0463",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "Show don't tell conveys emotions through concrete details rather than exposition"
+  },
+  {
+    "id": "block-0004",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Gradient descent optimizes the loss function by adjusting model parameters"
+  },
+  {
+    "id": "block-0314",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "Mesopotamian cuneiform is one of the earliest known systems of writing"
+  },
+  {
+    "id": "block-0030",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Feature engineering transforms raw data into meaningful model inputs"
+  },
+  {
+    "id": "block-0412",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "Mitochondria generate ATP energy through cellular respiration processes"
+  },
+  {
+    "id": "block-0424",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "Photosynthesis converts sunlight carbon dioxide and water into glucose and oxygen"
+  },
+  {
+    "id": "block-0255",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "Time signatures like four four and three four define the rhythmic structure"
+  },
+  {
+    "id": "block-0300",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "Dynamic markings from pianissimo to fortissimo guide the performer volume levels"
+  },
+  {
+    "id": "block-0400",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Estate planning ensures assets are distributed according to your specific wishes"
+  },
+  {
+    "id": "block-0137",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "Blanching vegetables in boiling water preserves their color and nutrients"
+  },
+  {
+    "id": "block-0323",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "The Silk Road facilitated trade and cultural exchange between East and West"
+  },
+  {
+    "id": "block-0476",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "Foreshadowing plants subtle clues that prepare readers for later plot developments"
+  },
+  {
+    "id": "block-0197",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "Jupiter has a powerful magnetic field and at least ninety five known moons"
+  },
+  {
+    "id": "block-0437",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "Ecosystems maintain balance through food webs connecting producers and consumers"
+  },
+  {
+    "id": "block-0175",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "Neutron stars are incredibly dense remnants of supernova explosions"
+  },
+  {
+    "id": "block-0213",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "High intensity interval training burns more calories than steady state cardio"
+  },
+  {
+    "id": "block-0475",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "World building establishes consistent rules for fictional settings and cultures"
+  },
+  {
+    "id": "block-0307",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "The Terracotta Army was buried with China first emperor Qin Shi Huang"
+  },
+  {
+    "id": "block-0392",
+    "page_id": "page-personal_finance-4",
+    "cluster": "personal_finance",
+    "content": "Diversifying investments across asset classes reduces portfolio risk exposure"
+  },
+  {
+    "id": "block-0430",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "Enzyme catalysts lower the activation energy needed for biochemical reactions"
+  },
+  {
+    "id": "block-0245",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "Rest days are essential for muscle repair and preventing overtraining injuries"
+  },
+  {
+    "id": "block-0474",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "Unreliable narrators create suspense by presenting distorted versions of events"
+  },
+  {
+    "id": "block-0319",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "The Library of Alexandria was a major center of knowledge in the ancient world"
+  },
+  {
+    "id": "block-0257",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "The circle of fifths shows relationships between all twelve musical keys"
+  },
+  {
+    "id": "block-0456",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "Foreshadowing plants subtle clues that prepare readers for later plot developments"
+  },
+  {
+    "id": "block-0472",
+    "page_id": "page-creative_writing-2",
+    "cluster": "creative_writing",
+    "content": "The three act structure organizes stories into setup confrontation and resolution"
+  },
+  {
+    "id": "block-0067",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "GraphQL provides a flexible query language for efficient API data fetching"
+  },
+  {
+    "id": "block-0373",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Index funds provide broad market exposure with lower fees than active management"
+  },
+  {
+    "id": "block-0285",
+    "page_id": "page-music_theory-3",
+    "cluster": "music_theory",
+    "content": "Time signatures like four four and three four define the rhythmic structure"
+  },
+  {
+    "id": "block-0276",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "Counterpoint involves two or more independent melodic lines played together"
+  },
+  {
+    "id": "block-0459",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "Revision is where good writing becomes great through cutting and restructuring"
+  },
+  {
+    "id": "block-0291",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "Major scales follow the pattern of whole and half steps in specific intervals"
+  },
+  {
+    "id": "block-0355",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Tax advantaged retirement accounts like a 401k reduce current taxable income"
+  },
+  {
+    "id": "block-0452",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "The three act structure organizes stories into setup confrontation and resolution"
+  },
+  {
+    "id": "block-0330",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "Viking explorers reached North America centuries before Columbus arrived"
+  },
+  {
+    "id": "block-0489",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "Revision is where good writing becomes great through cutting and restructuring"
+  },
+  {
+    "id": "block-0185",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "Neutron stars are incredibly dense remnants of supernova explosions"
+  },
+  {
+    "id": "block-0136",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "Caramelizing sugar creates complex flavors through the Maillard reaction"
+  },
+  {
+    "id": "block-0327",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "The Terracotta Army was buried with China first emperor Qin Shi Huang"
+  },
+  {
+    "id": "block-0421",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "DNA double helix structure stores genetic information in nucleotide base pairs"
+  },
+  {
+    "id": "block-0440",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "Enzyme catalysts lower the activation energy needed for biochemical reactions"
+  },
+  {
+    "id": "block-0269",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "Modal scales like Dorian and Mixolydian offer different tonal colors for composition"
+  },
+  {
+    "id": "block-0195",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "Neutron stars are incredibly dense remnants of supernova explosions"
+  },
+  {
+    "id": "block-0033",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Transformer models use self-attention mechanisms for sequence processing"
+  },
+  {
+    "id": "block-0381",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Compound interest grows savings exponentially by earning returns on previous returns"
+  },
+  {
+    "id": "block-0118",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "Fermentation transforms cucumbers into pickles using beneficial bacteria"
+  },
+  {
+    "id": "block-0321",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "The pyramids of Giza were constructed as monumental tombs for Egyptian pharaohs"
+  },
+  {
+    "id": "block-0254",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "Harmonic minor scales raise the seventh degree for a distinctive melodic sound"
+  },
+  {
+    "id": "block-0354",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Emergency funds should cover three to six months of essential living expenses"
+  },
+  {
+    "id": "block-0140",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "Tempering chocolate requires precise temperature control for a glossy finish"
+  },
+  {
+    "id": "block-0063",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "REST APIs use HTTP methods like GET POST PUT and DELETE for data operations"
+  },
+  {
+    "id": "block-0376",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Dollar cost averaging involves investing fixed amounts at regular time intervals"
+  },
+  {
+    "id": "block-0465",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "World building establishes consistent rules for fictional settings and cultures"
+  },
+  {
+    "id": "block-0238",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "Core stability exercises improve posture and support the spine during lifting"
+  },
+  {
+    "id": "block-0351",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Compound interest grows savings exponentially by earning returns on previous returns"
+  },
+  {
+    "id": "block-0157",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "Jupiter has a powerful magnetic field and at least ninety five known moons"
+  },
+  {
+    "id": "block-0111",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "Sauteing onions in olive oil creates a flavorful base for many dishes"
+  },
+  {
+    "id": "block-0486",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "Foreshadowing plants subtle clues that prepare readers for later plot developments"
+  },
+  {
+    "id": "block-0248",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "Core stability exercises improve posture and support the spine during lifting"
+  },
+  {
+    "id": "block-0279",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "Modal scales like Dorian and Mixolydian offer different tonal colors for composition"
+  },
+  {
+    "id": "block-0054",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "TypeScript adds static type checking to JavaScript for better code quality"
+  },
+  {
+    "id": "block-0379",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Real estate investment trusts provide exposure to property without direct ownership"
+  },
+  {
+    "id": "block-0192",
+    "page_id": "page-astronomy-4",
+    "cluster": "astronomy",
+    "content": "The Milky Way galaxy contains an estimated two hundred billion stars"
+  },
+  {
+    "id": "block-0143",
+    "page_id": "page-cooking-4",
+    "cluster": "cooking",
+    "content": "Marinating meat in acidic liquids tenderizes the fibers and adds flavor"
+  },
+  {
+    "id": "block-0336",
+    "page_id": "page-ancient_history-3",
+    "cluster": "ancient_history",
+    "content": "Ancient Greek democracy in Athens allowed citizens to vote on laws directly"
+  },
+  {
+    "id": "block-0259",
+    "page_id": "page-music_theory-0",
+    "cluster": "music_theory",
+    "content": "Modal scales like Dorian and Mixolydian offer different tonal colors for composition"
+  },
+  {
+    "id": "block-0470",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "Point of view affects how much information the reader receives about the story"
+  },
+  {
+    "id": "block-0009",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Hyperparameter tuning is essential for achieving optimal model performance"
+  },
+  {
+    "id": "block-0158",
+    "page_id": "page-astronomy-0",
+    "cluster": "astronomy",
+    "content": "Gravitational lensing bends light around massive objects like galaxy clusters"
+  },
+  {
+    "id": "block-0414",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "Photosynthesis converts sunlight carbon dioxide and water into glucose and oxygen"
+  },
+  {
+    "id": "block-0262",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "Chord progressions in pop music commonly use the one four five pattern"
+  },
+  {
+    "id": "block-0176",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "The cosmic microwave background radiation is evidence of the Big Bang origin"
+  },
+  {
+    "id": "block-0086",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "Server-side rendering improves SEO and initial page load performance"
+  },
+  {
+    "id": "block-0029",
+    "page_id": "page-machine_learning-2",
+    "cluster": "machine_learning",
+    "content": "Hyperparameter tuning is essential for achieving optimal model performance"
+  },
+  {
+    "id": "block-0292",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "Chord progressions in pop music commonly use the one four five pattern"
+  },
+  {
+    "id": "block-0487",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "Dialogue tags should be minimal letting the conversation carry the scene naturally"
+  },
+  {
+    "id": "block-0299",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "Modal scales like Dorian and Mixolydian offer different tonal colors for composition"
+  },
+  {
+    "id": "block-0044",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Gradient descent optimizes the loss function by adjusting model parameters"
+  },
+  {
+    "id": "block-0382",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Diversifying investments across asset classes reduces portfolio risk exposure"
+  },
+  {
+    "id": "block-0230",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "Sleep quality directly impacts muscle growth and athletic recovery rates"
+  },
+  {
+    "id": "block-0274",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "Harmonic minor scales raise the seventh degree for a distinctive melodic sound"
+  },
+  {
+    "id": "block-0346",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "Ancient Greek democracy in Athens allowed citizens to vote on laws directly"
+  },
+  {
+    "id": "block-0073",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "REST APIs use HTTP methods like GET POST PUT and DELETE for data operations"
+  },
+  {
+    "id": "block-0293",
+    "page_id": "page-music_theory-4",
+    "cluster": "music_theory",
+    "content": "Syncopation creates rhythmic interest by accenting unexpected beats in a measure"
+  },
+  {
+    "id": "block-0368",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Budgeting with the fifty thirty twenty rule allocates income to needs wants savings"
+  },
+  {
+    "id": "block-0066",
+    "page_id": "page-web_development-1",
+    "cluster": "web_development",
+    "content": "Server-side rendering improves SEO and initial page load performance"
+  },
+  {
+    "id": "block-0481",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "Character development reveals personality through actions dialogue and inner thoughts"
+  },
+  {
+    "id": "block-0384",
+    "page_id": "page-personal_finance-3",
+    "cluster": "personal_finance",
+    "content": "Emergency funds should cover three to six months of essential living expenses"
+  },
+  {
+    "id": "block-0454",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "Unreliable narrators create suspense by presenting distorted versions of events"
+  },
+  {
+    "id": "block-0261",
+    "page_id": "page-music_theory-1",
+    "cluster": "music_theory",
+    "content": "Major scales follow the pattern of whole and half steps in specific intervals"
+  },
+  {
+    "id": "block-0407",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "Ecosystems maintain balance through food webs connecting producers and consumers"
+  },
+  {
+    "id": "block-0050",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Feature engineering transforms raw data into meaningful model inputs"
+  },
+  {
+    "id": "block-0433",
+    "page_id": "page-biology-3",
+    "cluster": "biology",
+    "content": "Natural selection drives evolution by favoring traits that improve survival rates"
+  },
+  {
+    "id": "block-0483",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "Show don't tell conveys emotions through concrete details rather than exposition"
+  },
+  {
+    "id": "block-0130",
+    "page_id": "page-cooking-2",
+    "cluster": "cooking",
+    "content": "Tempering chocolate requires precise temperature control for a glossy finish"
+  },
+  {
+    "id": "block-0349",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "The Library of Alexandria was a major center of knowledge in the ancient world"
+  },
+  {
+    "id": "block-0202",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "Progressive overload gradually increases resistance to build muscle strength"
+  },
+  {
+    "id": "block-0450",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "Enzyme catalysts lower the activation energy needed for biochemical reactions"
+  },
+  {
+    "id": "block-0348",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "Mayan astronomers developed accurate calendars tracking celestial movements"
+  },
+  {
+    "id": "block-0411",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "DNA double helix structure stores genetic information in nucleotide base pairs"
+  },
+  {
+    "id": "block-0444",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "Photosynthesis converts sunlight carbon dioxide and water into glucose and oxygen"
+  },
+  {
+    "id": "block-0247",
+    "page_id": "page-fitness-4",
+    "cluster": "fitness",
+    "content": "Creatine supplementation enhances power output during high intensity exercise"
+  },
+  {
+    "id": "block-0403",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "Natural selection drives evolution by favoring traits that improve survival rates"
+  },
+  {
+    "id": "block-0215",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "Rest days are essential for muscle repair and preventing overtraining injuries"
+  },
+  {
+    "id": "block-0329",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "The Library of Alexandria was a major center of knowledge in the ancient world"
+  },
+  {
+    "id": "block-0046",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Batch normalization helps stabilize training of deep neural networks"
+  },
+  {
+    "id": "block-0374",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Emergency funds should cover three to six months of essential living expenses"
+  },
+  {
+    "id": "block-0236",
+    "page_id": "page-fitness-3",
+    "cluster": "fitness",
+    "content": "Stretching and mobility work improve flexibility and reduce injury risk"
+  },
+  {
+    "id": "block-0497",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "Dialogue tags should be minimal letting the conversation carry the scene naturally"
+  },
+  {
+    "id": "block-0218",
+    "page_id": "page-fitness-1",
+    "cluster": "fitness",
+    "content": "Core stability exercises improve posture and support the spine during lifting"
+  },
+  {
+    "id": "block-0422",
+    "page_id": "page-biology-2",
+    "cluster": "biology",
+    "content": "Mitochondria generate ATP energy through cellular respiration processes"
+  },
+  {
+    "id": "block-0498",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "Conflict drives narrative tension whether internal external or between characters"
+  },
+  {
+    "id": "block-0131",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "Sauteing onions in olive oil creates a flavorful base for many dishes"
+  },
+  {
+    "id": "block-0187",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "Jupiter has a powerful magnetic field and at least ninety five known moons"
+  },
+  {
+    "id": "block-0492",
+    "page_id": "page-creative_writing-4",
+    "cluster": "creative_writing",
+    "content": "The three act structure organizes stories into setup confrontation and resolution"
+  },
+  {
+    "id": "block-0101",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "Sauteing onions in olive oil creates a flavorful base for many dishes"
+  },
+  {
+    "id": "block-0363",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Index funds provide broad market exposure with lower fees than active management"
+  },
+  {
+    "id": "block-0488",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "Conflict drives narrative tension whether internal external or between characters"
+  },
+  {
+    "id": "block-0052",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "CSS Grid and Flexbox enable responsive layouts for modern web pages"
+  },
+  {
+    "id": "block-0048",
+    "page_id": "page-machine_learning-4",
+    "cluster": "machine_learning",
+    "content": "Regularization techniques like dropout prevent model overfitting"
+  },
+  {
+    "id": "block-0057",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "GraphQL provides a flexible query language for efficient API data fetching"
+  },
+  {
+    "id": "block-0312",
+    "page_id": "page-ancient_history-1",
+    "cluster": "ancient_history",
+    "content": "Roman aqueducts transported water across vast distances using gravity flow"
+  },
+  {
+    "id": "block-0115",
+    "page_id": "page-cooking-1",
+    "cluster": "cooking",
+    "content": "Fresh herbs like basil and cilantro should be added at the end of cooking"
+  },
+  {
+    "id": "block-0092",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "CSS Grid and Flexbox enable responsive layouts for modern web pages"
+  },
+  {
+    "id": "block-0468",
+    "page_id": "page-creative_writing-1",
+    "cluster": "creative_writing",
+    "content": "Conflict drives narrative tension whether internal external or between characters"
+  },
+  {
+    "id": "block-0002",
+    "page_id": "page-machine_learning-0",
+    "cluster": "machine_learning",
+    "content": "Convolutional neural networks excel at image classification tasks"
+  },
+  {
+    "id": "block-0359",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Real estate investment trusts provide exposure to property without direct ownership"
+  },
+  {
+    "id": "block-0134",
+    "page_id": "page-cooking-3",
+    "cluster": "cooking",
+    "content": "Reducing a sauce concentrates its flavors by evaporating excess liquid"
+  },
+  {
+    "id": "block-0372",
+    "page_id": "page-personal_finance-2",
+    "cluster": "personal_finance",
+    "content": "Diversifying investments across asset classes reduces portfolio risk exposure"
+  },
+  {
+    "id": "block-0206",
+    "page_id": "page-fitness-0",
+    "cluster": "fitness",
+    "content": "Stretching and mobility work improve flexibility and reduce injury risk"
+  },
+  {
+    "id": "block-0173",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "Exoplanets orbiting distant stars are detected through the transit method"
+  },
+  {
+    "id": "block-0087",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "GraphQL provides a flexible query language for efficient API data fetching"
+  },
+  {
+    "id": "block-0096",
+    "page_id": "page-web_development-4",
+    "cluster": "web_development",
+    "content": "Server-side rendering improves SEO and initial page load performance"
+  },
+  {
+    "id": "block-0188",
+    "page_id": "page-astronomy-3",
+    "cluster": "astronomy",
+    "content": "Gravitational lensing bends light around massive objects like galaxy clusters"
+  },
+  {
+    "id": "block-0170",
+    "page_id": "page-astronomy-1",
+    "cluster": "astronomy",
+    "content": "Solar flares release massive amounts of energy affecting Earth communications"
+  },
+  {
+    "id": "block-0302",
+    "page_id": "page-ancient_history-0",
+    "cluster": "ancient_history",
+    "content": "Roman aqueducts transported water across vast distances using gravity flow"
+  },
+  {
+    "id": "block-0413",
+    "page_id": "page-biology-1",
+    "cluster": "biology",
+    "content": "Natural selection drives evolution by favoring traits that improve survival rates"
+  },
+  {
+    "id": "block-0109",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "A roux made from butter and flour thickens sauces and gravies smoothly"
+  },
+  {
+    "id": "block-0223",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "High intensity interval training burns more calories than steady state cardio"
+  },
+  {
+    "id": "block-0224",
+    "page_id": "page-fitness-2",
+    "cluster": "fitness",
+    "content": "Protein intake of one gram per pound of body weight supports muscle recovery"
+  },
+  {
+    "id": "block-0485",
+    "page_id": "page-creative_writing-3",
+    "cluster": "creative_writing",
+    "content": "World building establishes consistent rules for fictional settings and cultures"
+  },
+  {
+    "id": "block-0370",
+    "page_id": "page-personal_finance-1",
+    "cluster": "personal_finance",
+    "content": "Estate planning ensures assets are distributed according to your specific wishes"
+  },
+  {
+    "id": "block-0055",
+    "page_id": "page-web_development-0",
+    "cluster": "web_development",
+    "content": "Webpack bundles JavaScript modules and assets for production deployment"
+  },
+  {
+    "id": "block-0409",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "CRISPR gene editing technology enables precise modifications to DNA sequences"
+  },
+  {
+    "id": "block-0174",
+    "page_id": "page-astronomy-2",
+    "cluster": "astronomy",
+    "content": "Dark matter makes up roughly twenty seven percent of the total universe mass"
+  },
+  {
+    "id": "block-0353",
+    "page_id": "page-personal_finance-0",
+    "cluster": "personal_finance",
+    "content": "Index funds provide broad market exposure with lower fees than active management"
+  },
+  {
+    "id": "block-0108",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "Fermentation transforms cucumbers into pickles using beneficial bacteria"
+  },
+  {
+    "id": "block-0280",
+    "page_id": "page-music_theory-2",
+    "cluster": "music_theory",
+    "content": "Dynamic markings from pianissimo to fortissimo guide the performer volume levels"
+  },
+  {
+    "id": "block-0031",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Neural networks use backpropagation to update weights during training"
+  },
+  {
+    "id": "block-0083",
+    "page_id": "page-web_development-3",
+    "cluster": "web_development",
+    "content": "REST APIs use HTTP methods like GET POST PUT and DELETE for data operations"
+  },
+  {
+    "id": "block-0443",
+    "page_id": "page-biology-4",
+    "cluster": "biology",
+    "content": "Natural selection drives evolution by favoring traits that improve survival rates"
+  },
+  {
+    "id": "block-0347",
+    "page_id": "page-ancient_history-4",
+    "cluster": "ancient_history",
+    "content": "The Terracotta Army was buried with China first emperor Qin Shi Huang"
+  },
+  {
+    "id": "block-0324",
+    "page_id": "page-ancient_history-2",
+    "cluster": "ancient_history",
+    "content": "Mesopotamian cuneiform is one of the earliest known systems of writing"
+  },
+  {
+    "id": "block-0458",
+    "page_id": "page-creative_writing-0",
+    "cluster": "creative_writing",
+    "content": "Conflict drives narrative tension whether internal external or between characters"
+  },
+  {
+    "id": "block-0035",
+    "page_id": "page-machine_learning-3",
+    "cluster": "machine_learning",
+    "content": "Transfer learning allows pre-trained models to be fine-tuned on new tasks"
+  },
+  {
+    "id": "block-0402",
+    "page_id": "page-biology-0",
+    "cluster": "biology",
+    "content": "Mitochondria generate ATP energy through cellular respiration processes"
+  },
+  {
+    "id": "block-0102",
+    "page_id": "page-cooking-0",
+    "cluster": "cooking",
+    "content": "Bread dough requires kneading to develop gluten structure and elasticity"
+  },
+  {
+    "id": "block-0075",
+    "page_id": "page-web_development-2",
+    "cluster": "web_development",
+    "content": "Webpack bundles JavaScript modules and assets for production deployment"
+  }
+]

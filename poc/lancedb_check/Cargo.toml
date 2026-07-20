@@ -1,0 +1,13 @@
+[package]
+name = "synapse-lancedb-check"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+lancedb = "0.27"
+arrow-array = "57"
+arrow-schema = "57"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+rand = "0.9"
+futures = "0.3"

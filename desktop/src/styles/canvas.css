@@ -1,0 +1,83 @@
+/* ReactFlow dark theme overrides */
+.canvas-area {
+  background-color: var(--bg-surface-1);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--accent-blue-bright) 15%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.react-flow__controls button {
+  background-color: var(--bg-surface-2) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-panel) !important;
+}
+.react-flow__controls button:hover {
+  background-color: var(--bg-surface-3) !important;
+}
+.canvas-minimap {
+  overflow: hidden;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  box-shadow: var(--glow-panel);
+}
+.react-flow__edge-path { stroke: var(--border-panel); }
+.canvas-edge.is-selected .react-flow__edge-path {
+  stroke: var(--accent-blue-bright);
+  stroke-width: 2;
+}
+.react-flow__edge-textbg {
+  fill: var(--bg-surface-2);
+  stroke: var(--border-panel);
+}
+.react-flow__edge-text {
+  fill: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.react-flow__handle {
+  background-color: var(--accent-blue-bright) !important;
+  border: 2px solid var(--bg-surface-1) !important;
+}
+.canvas-section-node {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  border: 1px dashed var(--border-panel);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-surface-2) 58%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-blue-bright) 12%, transparent);
+}
+.canvas-section-node.is-selected {
+  border-color: var(--accent-blue-bright);
+  box-shadow: var(--glow-panel), inset 0 0 0 1px color-mix(in srgb, var(--accent-blue-bright) 24%, transparent);
+}
+.canvas-section-title {
+  margin: 10px 12px 0;
+  width: calc(100% - 24px);
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+  padding-bottom: 6px;
+}
+.canvas-section-count {
+  margin-left: 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.canvas-node-resizer-handle {
+  height: 8px !important;
+  width: 8px !important;
+  border: 2px solid var(--bg-surface-1) !important;
+  background: var(--accent-blue-bright) !important;
+}
+.canvas-node-resizer-line {
+  border-color: var(--accent-blue-bright) !important;
+}

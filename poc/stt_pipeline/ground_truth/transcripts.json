@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TC-01",
+    "filename": "tc01_create_task.wav",
+    "utterance": "Create a task to review chapter three with high priority",
+    "expected_tool": "create_quest",
+    "expected_priority": "high",
+    "duration_seconds": 4.5
+  },
+  {
+    "id": "TC-02",
+    "filename": "tc02_schedule_block.wav",
+    "utterance": "Block two hours of deep work starting at two PM today for writing my thesis",
+    "expected_tool": "create_time_block",
+    "expected_category": "deep_work",
+    "duration_seconds": 5.5
+  },
+  {
+    "id": "TC-03",
+    "filename": "tc03_check_calendar.wav",
+    "utterance": "What does my schedule look like today",
+    "expected_tool": "read_calendar",
+    "expected_priority": null,
+    "duration_seconds": 3.0
+  },
+  {
+    "id": "TC-04",
+    "filename": "tc04_urgent_task.wav",
+    "utterance": "I need to submit my draft by next Friday it is urgent",
+    "expected_tool": "create_quest",
+    "expected_priority": "urgent",
+    "duration_seconds": 4.8
+  },
+  {
+    "id": "TC-05",
+    "filename": "tc05_gym_session.wav",
+    "utterance": "Schedule a forty five minute gym session at six PM today",
+    "expected_tool": "create_time_block",
+    "expected_category": "exercise",
+    "duration_seconds": 5.0
+  }
+]

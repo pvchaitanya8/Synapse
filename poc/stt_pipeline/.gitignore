@@ -1,0 +1,5 @@
+/target
+/models/*.bin
+/models/*.gguf
+/results/*.json
+/test_audio/*.wav

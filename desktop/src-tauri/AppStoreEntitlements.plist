@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- App Sandbox — required for Mac App Store distribution -->
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+  <!-- Network access for sync, API calls, and auto-updater -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+  <!-- User-selected file access for Export Data dialog and attachment upload -->
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+  <!-- Downloads folder for export zip default location -->
+  <key>com.apple.security.files.downloads.read-write</key>
+  <true/>
+  <!-- Microphone for Synix voice mode -->
+  <key>com.apple.security.device.microphone</key>
+  <true/>
+  <!--
+    Allow unsigned executable memory for the Gemma 4 LLM sidecar.
+    Required due to JIT-like memory allocation patterns during inference.
+    Apple has accepted this entitlement for AI/ML apps.
+    Fallback if rejected: disable local LLM in MAS builds; show tooltip
+    directing users to the direct-download version for AI features.
+  -->
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+</dict>
+</plist>
