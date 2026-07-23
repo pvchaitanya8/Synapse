@@ -26,11 +26,14 @@
   <a href="https://synapse-landing-page-theta.vercel.app/">
     <img src="https://img.shields.io/badge/Explore_Synapse-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Explore Synapse">
   </a>
-  <a href="https://youtu.be/ajm6zHvQOw4">
+  <a href="https://youtu.be/i0I9nQWFYDE">
     <img src="https://img.shields.io/badge/Watch_Trailer-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch Trailer">
   </a>
   <a href="https://chaitanya-p-v-portfolio.vercel.app/">
-    <img src="https://img.shields.io/badge/View_Portfolio-111827?style=for-the-badge&logo=googlechrome&logoColor=white" alt="View Portfolio">
+    <img
+    src="https://img.shields.io/badge/View_Portfolio-FFFFFF?style=for-the-badge&logo=circle&logoColor=111827"
+    alt="View Portfolio"
+  />
   </a>
 </p>
 
