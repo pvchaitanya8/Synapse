@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <title>Synapse</title>
+  </head>
+  <body>
+    <main id="startup" class="startup-surface" aria-labelledby="startup-title" aria-busy="true">
+      <section class="startup-content">
+        <p class="startup-brand">Synapse</p>
+        <h1 id="startup-title">Opening Synapse</h1>
+        <p id="startup-detail" role="status">If your workspace does not appear, check your connection and reload Synapse.</p>
+        <a id="startup-reload" class="research-primary" href="" tabindex="0">Reload Synapse</a>
+        <noscript><p>Enable JavaScript to open your workspace. Saved recovery drafts are not applied automatically.</p></noscript>
+      </section>
+    </main>
+    <div id="root" hidden></div>
+    <script type="module" src="/src/bootstrap.ts"></script>
+  </body>
+</html>

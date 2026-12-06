@@ -1,0 +1,222 @@
+.sapphire-lock {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  flex: 1 0 auto;
+  justify-items: center;
+  min-height: min(49rem, calc(100svh - 3.25rem));
+  padding: 1rem 1rem clamp(3rem, 10vh, 7rem);
+  background:
+    radial-gradient(ellipse at 50% 56%, color-mix(in srgb, var(--sapphire-halo) 42%, transparent), transparent 52%),
+    linear-gradient(180deg, var(--sapphire-background) 36%, var(--sapphire-surface) 115%);
+}
+
+.sapphire-lock-geometry {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sapphire-lock-geometry path {
+  fill: none;
+  stroke: var(--sapphire-beam);
+  stroke-width: 32px;
+  opacity: .43;
+}
+
+.sapphire-lock-geometry path:first-child { opacity: .68; }
+.sapphire-lock-curves-verifying { display: none; transform-origin: center; }
+.sapphire-lock-curves-verifying path:last-child { stroke: var(--sapphire-light); stroke-width: 1.2px; opacity: .65; }
+.sapphire-lock[data-verifying="true"] .sapphire-lock-curves-locked { display: none; }
+.sapphire-lock[data-verifying="true"] .sapphire-lock-curves-verifying { display: inline; }
+
+.sapphire-lock-date {
+  position: absolute;
+  inset-block-start: 22%;
+  margin: 0;
+  text-align: center;
+  color: var(--sapphire-ink);
+  font: 600 clamp(.82rem, 1.6vw, 1.05rem)/1.35 var(--sapphire-display-font);
+  letter-spacing: .15em;
+}
+
+.sapphire-lock-date [role="status"] {
+  display: block;
+  padding-block-start: .85rem;
+  border-block-start: 1px solid var(--sapphire-light);
+}
+
+.sapphire-lock[data-verifying="true"] .sapphire-lock-date { inset-block-start: 16%; }
+
+.sapphire-lock-dial {
+  position: absolute;
+  inset-block-start: 48%;
+  width: clamp(10rem, 23vw, 18rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  color: var(--sapphire-ink);
+  font: 600 clamp(.85rem, 1.7vw, 1.3rem) / 1 var(--sapphire-display-font);
+}
+
+.sapphire-lock-dial .sapphire-orbit-core {
+  width: 59%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.sapphire-lock-hands {
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 47deg, var(--sapphire-beam) 47deg 63deg, transparent 63deg 146deg, var(--sapphire-light) 146deg 149deg, transparent 149deg 298deg, var(--sapphire-ink) 298deg 313deg, transparent 313deg 360deg);
+}
+
+.sapphire-lock[data-verifying="true"] .sapphire-lock-hands { transform: rotate(4deg); }
+.sapphire-lock-dial > span { position: absolute; }
+.sapphire-lock-dial [data-tick="12"] { inset-block-start: 5%; }
+.sapphire-lock-dial [data-tick="3"] { inset-inline-end: 5%; }
+.sapphire-lock-dial [data-tick="6"] { inset-block-end: 5%; }
+.sapphire-lock-dial [data-tick="9"] { inset-inline-start: 5%; }
+
+.sapphire-lock-controls {
+  grid-row: 2;
+  z-index: 1;
+  width: min(100%, 28rem);
+  max-width: 100%;
+  min-width: 0;
+  position: relative;
+  border-radius: 1.1rem;
+  padding: 1rem 1.15rem;
+}
+
+.sapphire-lock-controls h1 { margin: 0 0 .55rem; font-size: clamp(1.16rem, 2vw, 1.4rem); line-height: 1.24; font-weight: 650; }
+.sapphire-lock:not([data-expanded]) .sapphire-lock-controls {
+  width: min(100%, 22rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.sapphire-lock:not([data-expanded]) .sapphire-lock-controls h1 {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  border-radius: .3rem;
+  outline-offset: .3rem;
+}
+
+.sapphire-lock:not([data-expanded]) .sapphire-lock-controls form {
+  padding: .4rem;
+  border: 1px solid var(--sapphire-line);
+  border-radius: 1.6rem;
+  background: linear-gradient(165deg, var(--sapphire-elevated), var(--sapphire-background) 90%);
+  box-shadow: inset 0 1px var(--sapphire-specular), 0 .8rem 1.6rem -.85rem var(--sapphire-shadow);
+}
+
+.sapphire-lock:not([data-expanded]) .sapphire-lock-controls label {
+  padding-inline-start: .2rem;
+  text-align: start;
+  font-size: .8rem;
+}
+
+.sapphire-lock:not([data-expanded]) .sapphire-lock-controls > .synapse-button {
+  border-color: transparent;
+  color: var(--sapphire-signal);
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.sapphire-lock-controls form { display: flex; gap: .6rem; align-items: end; margin: .45rem 0; }
+.sapphire-lock-controls label { flex: 1; display: grid; gap: .4rem; min-width: 0; font-size: .92rem; color: var(--sapphire-muted); }
+.sapphire .sapphire-lock-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: .45rem .85rem;
+  border: 1px solid var(--sapphire-line);
+  border-radius: 1.3rem;
+  background: var(--sapphire-background);
+  color: var(--sapphire-ink);
+  font-size: 1rem;
+  box-shadow: inset 0 .18rem .65rem var(--sapphire-shadow);
+}
+.sapphire .sapphire-lock-controls input[inputmode="numeric"] {
+  font-family: var(--font-mono, monospace);
+  font-size: 1.15rem;
+  letter-spacing: .22em;
+}
+.sapphire-lock-controls form .synapse-button { min-height: 3.25rem; min-width: 5.5rem; font-weight: 650; }
+
+.sapphire-lock-controls .synapse-button { min-height: 2.75rem; }
+.sapphire-lock-controls .synapse-button.btn-primary {
+  border: 1px solid var(--sapphire-line);
+  border-radius: 1.3rem;
+  color: var(--sapphire-ink);
+  background: linear-gradient(150deg, var(--sapphire-elevated), var(--sapphire-surface));
+  box-shadow: inset 0 1px var(--sapphire-specular);
+}
+.sapphire-lock-controls p { margin-block: .45rem; }
+.sapphire-lock-date-rail {
+  position: absolute;
+  inset: auto 0 8%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  border-block-end: 1px solid var(--sapphire-line);
+  color: var(--sapphire-muted);
+  text-align: center;
+  font: 600 .7rem/1.5 var(--font-mono, monospace);
+}
+.sapphire-lock-date-rail > div:not([data-today="true"])::after {
+  content: '';
+  display: block;
+  width: .6rem;
+  height: .6rem;
+  margin: .4rem auto -.3rem;
+  border-radius: 50%;
+  border: 1px solid var(--sapphire-line);
+  background: var(--sapphire-light);
+}
+.sapphire-lock-date-rail strong { display: block; color: var(--sapphire-ink); font-size: 1.1rem; }
+.sapphire-lock-date-rail [data-today="true"] {
+  justify-self: center;
+  width: min(100%, 11.5rem);
+  padding: .85rem .5rem;
+  border: 1px solid var(--sapphire-line);
+  border-radius: 1.2rem;
+  background: radial-gradient(ellipse at 50% 40%, var(--sapphire-elevated), var(--sapphire-surface) 82%);
+  box-shadow: inset 0 1px var(--sapphire-specular), 0 .4rem 1.8rem var(--sapphire-shadow);
+}
+.sapphire-lock-date-rail [data-today="true"] strong {
+  margin-block-start: .18rem;
+  font: 600 clamp(1.1rem, 2.65vw, 2.1rem)/1.2 var(--sapphire-display-font);
+}
+.sapphire-lock[data-verifying="true"] { padding-block-end: .5rem; }
+.sapphire-lock[data-verifying="true"] .sapphire-lock-controls { visibility: hidden; }
+
+.sapphire-lock[data-expanded="true"] { display: grid; grid-template-rows: auto; align-content: center; padding-block: 3rem; }
+.sapphire-lock[data-expanded="true"] .sapphire-lock-dial,
+.sapphire-lock[data-expanded="true"] .sapphire-lock-date { display: none; }
+.sapphire-lock[data-expanded="true"] .sapphire-lock-controls { grid-row: 1; }
+.sapphire-lock[data-expanded="true"] .sapphire-lock-controls form { display: grid; align-items: stretch; }
+.sapphire-lock-controls .browser-recovery-key { overflow-wrap: anywhere; }
+
+.sapphire-lock-page { min-height: 100svh; display: flex; flex-direction: column; }
+.sapphire-lock-page > header { display: flex; align-items: center; gap: .55rem; border-block-end: 1px solid var(--sapphire-line); padding: .6rem 1rem; min-height: 3.25rem; }
+
+@media (max-width: 620px), (max-height: 610px) {
+  .sapphire-lock { min-height: max(26rem, calc(100svh - 3.25rem)); padding-block-end: 1rem; }
+  .sapphire-lock-date { inset-block-start: 12%; }
+  .sapphire-lock-dial { inset-block-start: 42%; }
+  .sapphire-lock-date-rail { display: none; }
+}
