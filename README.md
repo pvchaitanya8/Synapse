@@ -14,26 +14,26 @@
 
 <p align="center">
   <a href="CHANGELOG.md">
-    <img src="https://img.shields.io/badge/Web-0.1.1_Alpha-4F7CFF?style=flat" alt="Web Alpha">
+    <img src="assets/badges/version.svg" alt="Web Alpha">
   </a>
-  <img src="https://img.shields.io/badge/Status-Active_Development-0284C7?style=flat" alt="Active Development">
-  <img src="https://img.shields.io/badge/Desktop-Tauri_2-0891B2?style=flat" alt="Tauri 2">
-  <img src="https://img.shields.io/badge/Mobile-Expo-1E40AF?style=flat" alt="Expo">
+  <img src="assets/badges/status.svg" alt="Active Development">
+  <img src="assets/badges/desktop.svg" alt="Tauri 2">
+  <img src="assets/badges/mobile.svg" alt="Expo">
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-PolyForm_Noncommercial-6366F1?style=flat" alt="License">
+    <img src="assets/badges/license.svg" alt="License">
   </a>
 </p>
 
 <p align="center">
   <a href="https://synapse-landing-page-theta.vercel.app/">
-    <img src="https://img.shields.io/badge/Explore_Synapse-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Explore Synapse">
+    <img src="assets/badges/explore.svg" alt="Explore Synapse">
   </a>
   <a href="https://youtu.be/i0I9nQWFYDE">
-    <img src="https://img.shields.io/badge/Watch_Trailer-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch Trailer">
+    <img src="assets/badges/trailer.svg" alt="Watch Trailer">
   </a>
   <a href="https://chaitanya-p-v-portfolio.vercel.app/">
     <img
-    src="https://img.shields.io/badge/View__Portfolio-FFFFFF?style=for-the-badge&logo=circle&logoColor=111827"
+    src="assets/badges/portfolio.svg"
     alt="View Dev Portfolio"
   />
   </a>
