@@ -13,11 +13,15 @@
 > **Capture what you learn. Connect what you know. Act on what matters.**
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/web-0.1.1%20Alpha-4f7cff" alt="Web 0.1.1 Alpha"></a>
-  <img src="https://img.shields.io/badge/status-active%20development-0284c7" alt="Active development">
-  <img src="https://img.shields.io/badge/desktop-Tauri%202-0891b2" alt="Tauri 2 desktop">
-  <img src="https://img.shields.io/badge/mobile-Expo-1e40af" alt="Expo mobile">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-6366f1" alt="PolyForm Noncommercial license"></a>
+  <a href="CHANGELOG.md">
+    <img src="https://img.shields.io/badge/Web-0.1.1_Alpha-4F7CFF?style=flat" alt="Web Alpha">
+  </a>
+  <img src="https://img.shields.io/badge/Status-Active_Development-0284C7?style=flat" alt="Active Development">
+  <img src="https://img.shields.io/badge/Desktop-Tauri_2-0891B2?style=flat" alt="Tauri 2">
+  <img src="https://img.shields.io/badge/Mobile-Expo-1E40AF?style=flat" alt="Expo">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-PolyForm_Noncommercial-6366F1?style=flat" alt="License">
+  </a>
 </p>
 
 <p align="center">
