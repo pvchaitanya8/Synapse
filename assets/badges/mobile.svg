@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="20" viewBox="0 0 92 20" role="img" aria-label="Mobile: Expo">
+  <title>Mobile: Expo</title>
+  <defs><clipPath id="clip"><rect width="92" height="20" rx="3"/></clipPath></defs>
+  <g clip-path="url(#clip)">
+    <rect width="50" height="20" fill="#374151"/>
+    <rect x="50" width="42" height="20" fill="#1E40AF"/>
+  </g>
+  <g font-family="Verdana, Arial, sans-serif" font-size="11" text-anchor="middle">
+    <text x="25" y="14" fill="#fff">Mobile</text>
+    <text x="71" y="14" fill="#fff">Expo</text>
+  </g>
+</svg>
