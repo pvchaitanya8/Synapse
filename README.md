@@ -1,484 +1,168 @@
 # Synapse 💠
 
 <div align="center">
-  <img
-    src="https://res.cloudinary.com/dwco7vfgp/image/upload/v1784475765/1_ax3mbm.gif"
-    alt="Synapse — Version 0.1.0 Alpha"
-    width="100%"
-  />
+  <img src="web/docs/images/dashboard.png" alt="Synapse Web 0.1.1 Alpha dashboard with a Quest rail, orbital navigation, and productivity instruments" width="100%">
 </div>
 
-> From scattered information to a connected workspace. Synapse is a local-first research workspace that connects knowledge, tasks, time, visual thinking, and review-gated AI within one cohesive system.
+> Capture what you learn, connect it to your knowledge, and decide what to do next. Synapse brings notes, planning, visual thinking, and reviewable AI into one workspace.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0%20Alpha-4f7cff" alt="Version 0.1.0 Alpha">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/web-0.1.1%20Alpha-4f7cff" alt="Web 0.1.1 Alpha"></a>
   <img src="https://img.shields.io/badge/status-active%20development-f59e0b" alt="Active development">
   <img src="https://img.shields.io/badge/desktop-Tauri%202-24c8db" alt="Tauri 2 desktop">
   <img src="https://img.shields.io/badge/mobile-Expo-111827" alt="Expo mobile">
-  <img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-7c4dff" alt="PolyForm Noncommercial license">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-7c4dff" alt="PolyForm Noncommercial license"></a>
 </p>
 
 ---
 
-**Version 0.1.0 Alpha is an early preview under active development.** Use test data and avoid relying on this build for critical information or production deployments.
+**Web 0.1.1 Alpha** is an early preview for local use with synthetic data. Desktop and mobile retain their own release and build paths.
 
 <p align="center">
-  <a href="https://synapse-landing-page-theta.vercel.app/">
-    <img src="https://img.shields.io/badge/Explore_Synapse-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Explore Synapse">
-  </a>
-  <a href="https://youtu.be/i0I9nQWFYDE">
-    <img src="https://img.shields.io/badge/Watch_Trailer-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch Trailer">
-  </a>
-  <a href="https://chaitanya-p-v-portfolio.vercel.app/">
-    <img
-    src="https://img.shields.io/badge/View_Portfolio-FFFFFF?style=for-the-badge&logo=circle&logoColor=111827"
-    alt="View Portfolio"
-  />
-  </a>
+  <a href="https://synapse-landing-page-theta.vercel.app/"><img src="https://img.shields.io/badge/Explore_Synapse-2563EB?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Explore Synapse"></a>
+  <a href="https://youtu.be/ajm6zHvQOw4"><img src="https://img.shields.io/badge/Watch_Trailer-FF0000?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="Watch Trailer"></a>
+  <a href="https://chaitanya-p-v-portfolio.vercel.app/"><img src="https://img.shields.io/badge/View_Portfolio-111827?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="View Portfolio"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">🚀 Quick start</a> ·
+  <a href="#product-preview">📸 Screenshots</a> ·
+  <a href="#architecture">🏗️ Architecture</a> ·
+  <a href="web/WORKSPACE_GUIDE.md">📖 Workspace guide</a>
 </p>
 
 ---
 
 ## 🌌 Why Synapse?
 
-Collecting information is easy. Maintaining context across notes, tasks, schedules, sources, and unfinished thoughts is harder.
+A bench observation can become a note, a linked Page, a follow-up Quest, and a date on your calendar. Synapse keeps the original record within reach as the work moves forward.
 
-Synapse is designed to reduce that fragmentation by bringing together:
+- 📚 Capture observations and organize them into Pages and Collections.
+- 🕸️ Follow references across Canvas and the Knowledge Graph.
+- ✅ Track Quests and habits, and plan time in Chrono.
+- 🔒 Keep on-device Vaults in the native Desktop app and sync eligible Cloud Vault records.
+- ✨ Ask Synix about selected sources, inspect its citations, and approve each change you want to save.
 
-- 📚 long-form knowledge and quick capture;
-- ✅ tasks, habits, and personal planning;
-- 🕸️ spatial canvases and knowledge graphs;
-- 💻 local-first storage with optional cloud services;
-- ✨ AI assistance with explicit human approval.
+The Web alpha brings these research and planning workflows to the browser. The native Mobile app offers selected cloud-backed workflows for capture and review on the go.
 
-The desktop application is the primary creation environment. The mobile companion focuses on capture, review, and lightweight access while away from the desk.
+## Product preview
 
----
-## 🖼️ Product Preview
+These screenshots show the running Web application with a synthetic research workspace. Select any image to view it at full size.
 
-### Desktop Workspace
+<table>
+  <tr>
+    <th scope="col" width="50%">File a Capture</th>
+    <th scope="col" width="50%">Follow a connection</th>
+  </tr>
+  <tr>
+    <td><a href="web/docs/images/databank-filing.png"><img src="web/docs/images/databank-filing.png" alt="Databank filing review with a record title, content, typed properties, and source archive choice"></a></td>
+    <td><a href="web/docs/images/knowledge-graph.png"><img src="web/docs/images/knowledge-graph.png" alt="Knowledge Graph list view with a selected Page and its incoming Canvas reference"></a></td>
+  </tr>
+  <tr>
+    <td>Review the record and its properties before filing it in a Collection.</td>
+    <td>Open a linked Page and trace the Canvas reference back to it.</td>
+  </tr>
+  <tr>
+    <th scope="col">Inspect a Synix citation</th>
+    <th scope="col">Confirm a time block</th>
+  </tr>
+  <tr>
+    <td><a href="web/docs/images/synix-sources.png"><img src="web/docs/images/synix-sources.png" alt="Synix in light mode showing source selection and a simulated answer with a citation"></a></td>
+    <td><a href="web/docs/images/chrono-time-block.png"><img src="web/docs/images/chrono-time-block.png" alt="Chrono calendar showing a time-block confirmation with explicit start and end times"></a></td>
+  </tr>
+  <tr>
+    <td>Choose the sources and inspect the cited answer. This example uses simulated model output.</td>
+    <td>Check the exact schedule and time zone before saving.</td>
+  </tr>
+</table>
 
-<img
-  src="https://res.cloudinary.com/dwco7vfgp/image/upload/v1784478576/2_bcmz3x.png"
-  alt="Placeholder for the Synapse desktop workspace"
-  width="100%"
-/>
+<details>
+  <summary>See the dashboard on a narrow browser screen</summary>
+  <br>
+  <a href="web/docs/images/dashboard-narrow.png"><img src="web/docs/images/dashboard-narrow.png" width="300" alt="Narrow Synapse Web layout with the next-action list and Quick Capture orbit"></a>
+</details>
 
-### Knowledge and AI Workflows
+## ✨ Alpha highlights
 
-<img
-  src="https://res.cloudinary.com/dwco7vfgp/image/upload/v1784478576/3_wudoex.png"
-  alt="Placeholder for Synapse knowledge and AI workflows"
-  width="100%"
-/>
+| Area | What you can do |
+| --- | --- |
+| **Capture and Databank** | File observations into Collections, edit typed properties, and revisit them in saved Table, Board, and Calendar views. |
+| **Pages, Canvas, and Knowledge Graph** | Edit knowledge in Pages and follow links from Canvas references or graph relationships. |
+| **Quests and Chrono** | Track next actions and deadlines, review time blocks, and see eligible Vault activity on the Dashboard. |
+| **Synix** | Select eligible sources, inspect citations, and edit, approve, or reject individual suggestions. |
+| **Workspace protection** | Use App Lock and supported browser draft recovery. The [security guide](web/SECURITY.md) covers prerequisites and recovery limits. |
 
+## Quick start
 
-### Mobile Companion
+The Web edition uses Git, Node.js 22 or 24, Python 3.11 or 3.12, and an isolated PostgreSQL 16 or 18 database.
 
-<img
-  src="https://res.cloudinary.com/dwco7vfgp/image/upload/v1784477701/Screenshot_1784468615_pvszh7.png"
-  alt="Placeholder for the Synapse mobile companion"
-  width="100%"
-/>
+```sh
+git clone --branch web-0.1.1-alpha https://github.com/pvchaitanya8/Synapse.git
+cd Synapse/web
+```
 
+1. Create the disposable database and separate migration and runtime logins.
+2. Install dependencies, run migrations, and start FastAPI and Vite.
+3. Use the local synthetic identity to open the workspace and follow the connected workflow.
 
----
-## ✨ Alpha Highlights
+[Setup commands and verification](web/SETUP.md) · [Workspace walkthrough](web/WORKSPACE_GUIDE.md)
 
-| Area | What it provides |
-|---|---|
-| **📂 Databank and Vaults** | Organize long-term knowledge using Pages, folders, tags, backlinks, and privacy-aware Vault boundaries. |
-| **⚡ Q Cards** | Capture fleeting text, checklists, reminders, and ideas before organizing them into durable knowledge or tasks. |
-| **🎨 Canvas** | Explore ideas spatially using notes, shapes, connectors, sections, drawings, and linked content. |
-| **🕸️ Knowledge Graph** | Navigate explicit and inferred relationships across connected knowledge. |
-| **✅ Quests and Habits** | Plan work using tasks, subtasks, reminders, recurrence, My Day, and reviewable AI suggestions. |
-| **⌛ Chrono View** | Coordinate calendar events, personal time blocks, reminders, and the radial Sectograph day view. |
-| **✨ Synix AI** | Retrieve information with citations, propose actions, and require approval before durable changes. |
-| **💻 Local-first desktop** | Keep the desktop usable through a local SQLite cache with an atomic synchronization outbox. |
-| **📱 Mobile companion** | Capture, review, and access selected cloud-backed workflows on the go. |
-| **🔒 Privacy controls** | Combine application locking, local Vault boundaries, per-entity AI exclusion, and user-scoped backend access. |
+Local verification exercises the browser, PostgreSQL, and genuine in-process MCP messages with deterministic model responses. Hosted sign-in, live inference, and native installers have separate qualification requirements. [Verification and limitations](web/README.md#verification-and-limitations)
 
----
-## 🧭 Product Principles
+## Architecture
 
-### 💻 Local-first where it matters
+Synapse has three clients. The Web alpha has its own API entry point and migration tree. Desktop and Mobile use the native-generation API contract. Each service has its own PostgreSQL migration path in this repository.
 
-The desktop application remains usable through a local cache. Cloud synchronization and provider-backed AI are enabled only for workflows that require them.
-
-### 🤝 AI proposes; the user decides
-
-Synix can retrieve, reason, and prepare actions, but durable changes remain visible and reviewable.
-
-### 🔒 Privacy is enforced as behavior
-
-Local Vault content and AI-excluded entities are prevented from entering cloud-AI workflows.
-
-### 🧩 One workspace, specialized tools
-
-Pages, Q Cards, Quests, calendars, canvases, and graph views share a common knowledge model instead of becoming isolated applications.
-
----
-
-## 🏗️ Architecture
+### Web application
 
 ```mermaid
 flowchart TB
-    User(["User"])
-
-    subgraph DesktopClient["Desktop client - offline-first"]
-        DesktopUI["React + TypeScript UI"]
-        Tauri["Tauri 2 / Rust command layer"]
-        AppLock["App lock + key lifecycle"]
-        LocalVault["Local Vault storage"]
-        CloudCache["SQLite cloud cache"]
-        Outbox["Atomic sync outbox + HLC clock"]
-        LocalIndex["Local semantic index"]
-
-        DesktopUI <--> Tauri
-        Tauri --> AppLock
-        Tauri <--> LocalVault
-        Tauri <--> CloudCache
-        CloudCache --> Outbox
-        Tauri <--> LocalIndex
-    end
-
-    subgraph MobileClient["Mobile client - cloud companion"]
-        MobileUI["Expo + React Native UI"]
-        SecureStore["OS secure token storage"]
-        MobileCache["MMKV response cache"]
-
-        MobileUI <--> SecureStore
-        MobileUI <--> MobileCache
-    end
-
-    subgraph CloudBoundary["Cloud service boundary"]
-        API["FastAPI REST API"]
-        Auth["Google OAuth + JWT sessions"]
-        Sync["Push / pull sync protocol"]
-        Synix["Synix retrieval + review actions"]
-        Postgres[("PostgreSQL + row-level security")]
-        Redis[("Redis - optional")]
-        Storage[("R2 object storage - optional")]
-
-        API <--> Auth
-        API <--> Sync
-        API <--> Synix
-        API <--> Postgres
-        API -.-> Redis
-        API -.-> Storage
-    end
-
-    Gemini["Gemini API - optional live provider"]
-    AirGap["Local Vault air gap - no cloud route"]
-
-    User --> DesktopUI
-    User --> MobileUI
-    Outbox <-->|"HTTPS batches + tombstones"| Sync
-    MobileUI <-->|"Authenticated REST"| API
-    Synix -.->|"Eligible cloud context only"| Gemini
-    LocalVault --- AirGap
+    Browser["Browser<br/>React + Vite"] -->|"Same-origin API"| WebAPI["FastAPI<br/>Session, App Lock, Vault"]
+    Browser --> Drafts[("IndexedDB<br/>Encrypted drafts")]
+    WebAPI --> WebDB[("PostgreSQL<br/>RLS and operation receipts")]
+    WebAPI --> Synix["Synix<br/>Grants, citations, proposals"]
+    Synix --> MCPWeb["Private MCP<br/>Scoped, read-only retrieval"]
+    Synix --> Provider["OpenAI adapter<br/>Fixtures in local tests"]
+    MCPWeb --> WebDB
 ```
 
-Synapse deliberately uses two client models. The desktop application is a thick,
-offline-first client whose local mutations are committed before synchronization.
-The mobile application is a thinner cloud companion that reads and writes through
-the authenticated API while retaining a lightweight response cache.
+### Desktop and Mobile
 
-### Client Responsibilities
-
-| Boundary | Responsibilities | Data authority |
-|---|---|---|
-| **Desktop client** | Full workspace editing, local Vaults, app lock, native file access, local search/indexing, and background synchronization. | SQLite is the immediate authority for desktop cloud-cache writes; local Vault data remains device-only. |
-| **Mobile client** | Capture, review, notifications, and focused CRUD for supported cloud workflows. | The cloud API is authoritative; MMKV stores lightweight cached responses, not a second sync database. |
-| **FastAPI service** | Authentication, validation, user-scoped APIs, sync reconciliation, attachments, notifications, and Synix orchestration. | PostgreSQL is authoritative for cloud Vault entities. |
-| **Optional services** | Redis-backed rate limiting, R2 attachments, Gemini inference, Sentry diagnostics, and LangSmith traces. | Enabled only when their server-side configuration is present. |
-
-### Critical Data Paths
-
-| Flow | Path | Guarantee |
-|---|---|---|
-| **Desktop cloud write** | React -> Tauri -> SQLite entity write + outbox row -> sync push -> FastAPI -> PostgreSQL | The entity mutation and outbox record commit atomically, so a successful local write cannot be omitted from sync. |
-| **Cloud pull** | PostgreSQL -> FastAPI sync pull -> HLC comparison -> SQLite cache | Hybrid logical clocks order competing updates; tombstones propagate deletions without unsafe hard deletes. |
-| **Mobile write** | React Native -> authenticated REST API -> PostgreSQL | Validation and row-level user context are applied before persistence. |
-| **Synix request** | Eligible cloud Vault context -> retrieval -> Gemini or deterministic mock -> citations and review actions | Local Vaults and AI-excluded entities are filtered out; durable actions are not applied until the user approves them. |
-| **Attachment** | Client -> presigned R2 transfer -> metadata API | Object storage is optional and attachment metadata remains user-scoped. |
-
-### Security and Consistency Boundaries
-
-- **Local Vault air gap:** local Vault content remains on the desktop and is not
-  available to cloud sync, mobile, or provider-backed Synix flows.
-- **Review before write:** AI output is treated as a proposal. Durable mutations
-  require an explicit acceptance action through a typed tool contract.
-- **User-scoped persistence:** authenticated backend transactions inject the user
-  identifier into PostgreSQL row-level security context.
-- **Offline-safe mutation:** desktop entity writes and outbox inserts share one
-  SQLite transaction; retries are idempotent and HLC ordered.
-- **Deletion propagation:** synced entities use soft-delete tombstones. Physical
-  erasure is reserved for the account-deletion workflow.
-- **Server-side secrets:** OAuth credentials, JWT signing material, Gemini keys,
-  R2 credentials, and observability tokens never enter public client bundles.
-
-### 🧰 Technology Stack
-
-| Layer | Technologies |
-|---|---|
-| **Backend** | Python 3.12, FastAPI, Pydantic, SQLModel, SQLAlchemy, asyncpg, PostgreSQL, Alembic |
-| **Desktop** | Tauri 2, Rust, React 19, TypeScript, Zustand, TipTap, React Flow |
-| **Mobile** | Expo 56, React Native, React Navigation, MMKV, OS secure storage |
-| **AI** | Gemini integration, retrieval citations, redaction, review-gated actions |
-| **Data and sync** | SQLite, PostgreSQL RLS, hybrid logical clocks, atomic outbox synchronization, tombstones |
-| **Optional infrastructure** | Redis rate limiting, Cloudflare R2 attachments, Google OAuth |
-| **Observability** | Sentry and LangSmith when explicitly configured |
-
-Deeper implementation contracts are documented in the
-[data schema](docs/architecture/LLD_1_Data_Schema.md),
-[golden path](docs/architecture/LLD_2_Golden_Path.md),
-[app lock and crypto design](docs/architecture/LLD_3_App_Lock_Crypto.md),
-[sync engine](docs/architecture/LLD_4_Sync_Engine.md), and
-[Synix contracts](docs/architecture/LLD_8_Synix_Contracts.md).
-
----
-## 📁 Repository Structure
-
-```text
-backend/        FastAPI service, data models, migrations, sync, and AI APIs
-desktop/        Tauri/Rust desktop runtime and React application
-mobile/         Expo/React Native companion application
-landing/        Astro project website, privacy pages, and release information
-poc/            Isolated proof-of-concept experiments
-scripts/        Repository quality and architecture audits
+```mermaid
+flowchart TB
+    Desktop["Desktop<br/>React + Tauri"] -->|"Tauri IPC"| Rust["Rust commands<br/>and sync worker"]
+    Rust <-->|"Cloud Vault sync"| NativeAPI["Native FastAPI"]
+    Rust --> DesktopDB[("SQLite / SQLCipher<br/>Vaults and sync outbox")]
+    NativeMCP["Desktop MCP<br/>Loopback server"] --> DesktopDB
+    Mobile["Mobile<br/>Expo + React Native"] -->|"Authenticated REST"| NativeAPI
+    Mobile --> MobileStore[("SecureStore and MMKV<br/>Credentials and cache")]
+    NativeAPI --> NativeDB[("Native PostgreSQL<br/>Vault records")]
 ```
 
----
-## 🚀 Quick Start
+- **Web data flow.** Collection records can link to canonical Pages. Canvas and Graph follow those references. Quests, Chrono, and the Dashboard read eligible persisted records. User-approved AI actions return through the Web API, which revalidates authority and records the outcome.
+- **Device storage.** Browser draft recovery uses a user-held key. Native desktop maintains its own Vault records and outbox. Mobile stores credentials in SecureStore and uses a separate MMKV cache.
+- **MCP boundaries.** The Web evaluator uses a request-local MCP exchange. Desktop MCP is a separate loopback server. Its handlers deny Local Vault access, and it rejects requests while the app is locked.
+- **Project site.** The Astro landing site presents the project and download links independently of the application request paths.
 
-<details>
-<summary><strong>Prerequisites</strong></summary>
+[Web API and migrations](web/backend) · [Desktop native code](desktop/src-tauri/src) · [Mobile client](mobile/src) · [Native API and migrations](backend) · [Project site](landing)
 
-- Git
-- Python 3.12
-- Node.js 20 or newer with npm
-- Rust stable toolchain
-- PostgreSQL 16 or a compatible hosted PostgreSQL service
-- Tauri build prerequisites for your operating system
-- Android Studio for native Android development
+[AI and MCP protocol](web/SYNIX_PROTOCOL.md) · [Architecture decisions](web/AI_EXECUTION_DECISIONS.md) · [Security model and reporting](web/SECURITY.md)
 
-Redis, object storage, Sentry, LangSmith, and a Gemini API key are optional. Features that depend on them remain unavailable until configured.
+## 📁 Repository layout
 
-</details>
+| Path | Contents |
+| --- | --- |
+| [web/desktop](web/desktop) | Web client, browser custody, and Playwright workflows |
+| [web/backend](web/backend) | Web API, migrations, Synix, and integration tests |
+| [desktop](desktop) | Native desktop client and Tauri runtime |
+| [mobile](mobile) | Expo mobile companion |
+| [backend](backend) | API and migrations for the earlier native line |
+| [landing](landing) · [poc](poc) | Project site and early prototypes |
 
-### 1. Clone the repository
+## 🤝 Contributing
 
-```bash
-git clone https://github.com/pvchaitanya8/Synapse.git
-cd Synapse
-```
+Include the source revision, platform, steps to reproduce, and expected behavior in bug reports. Use synthetic examples and run the focused checks for the area you change. Report security issues through the private channel described in the security policy. [Engineering guide](web/AGENTS.md) · [Security policy](SECURITY.md)
 
-Create the environment file:
+## 📄 License
 
-```powershell
-Copy-Item .env.example .env
-```
-
-On macOS or Linux:
-
-```bash
-cp .env.example .env
-```
-
-Never commit `.env`.
-
-### 2. Configure the environment
-
-| Variable | Required | Purpose |
-|---|---:|---|
-| `DATABASE_URL` | Yes | PostgreSQL application-role connection |
-| `GOOGLE_CLIENT_ID` | Yes | Google OAuth client identifier |
-| `GOOGLE_CLIENT_SECRET` | Yes | Google OAuth client secret |
-| `JWT_SECRET_KEY` | Yes | JWT signing secret |
-| `CORS_ORIGINS` | Yes | Allowed desktop and development origins |
-| `MIGRATION_DATABASE_URL` | Recommended | Migration-owner connection for Alembic |
-| `LLM_MOCK_ENABLED` | No | Enables deterministic local AI behavior |
-| `GEMINI_API_KEY` | No | Enables live Synix responses |
-| `GEMINI_MODEL` | No | Selects the configured Gemini model |
-
-Generate a signing secret:
-
-```bash
-python -c "import secrets; print(secrets.token_urlsafe(64))"
-```
-
-### 3. Run the backend
-
-<details>
-<summary><strong>Windows PowerShell</strong></summary>
-
-```powershell
-py -3.12 -m venv backend\venv
-.\backend\venv\Scripts\python.exe -m pip install --upgrade pip
-.\backend\venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-
-Push-Location backend
-.\venv\Scripts\python.exe -m alembic upgrade head
-Pop-Location
-
-.\backend\venv\Scripts\python.exe -m uvicorn backend.main:app --reload --port 8000
-```
-
-</details>
-
-<details>
-<summary><strong>macOS or Linux</strong></summary>
-
-```bash
-python3.12 -m venv backend/venv
-backend/venv/bin/python -m pip install --upgrade pip
-backend/venv/bin/python -m pip install -r backend/requirements.txt
-
-cd backend
-venv/bin/python -m alembic upgrade head
-cd ..
-
-backend/venv/bin/python -m uvicorn backend.main:app --reload --port 8000
-```
-
-</details>
-
-Verify the API at:
-
-```text
-http://127.0.0.1:8000/health
-```
-
-Expected response:
-
-```json
-{"status": "ok"}
-```
-
-### 4. Run the desktop application
-
-Open a second terminal:
-
-```powershell
-cd desktop
-npm ci
-$env:VITE_API_BASE_URL="http://127.0.0.1:8000"
-npm run tauri dev
-```
-
-Use `npm run dev` only for the browser-based Vite frontend. Native storage, cryptography, notifications, and synchronization require the Tauri runtime.
-
-### 5. Run the mobile companion
-
-```powershell
-cd mobile
-npm ci
-$env:EXPO_PUBLIC_API_URL="http://10.0.2.2:8000"
-npm start
-```
-
-For a native Android development build:
-
-```powershell
-npm run android
-```
-
-### 6. Run the landing site
-
-```powershell
-cd landing
-npm ci
-npm run dev
-```
-
----
-## ✅ Verification
-
-Run the checks relevant to the code you changed.
-
-<details>
-<summary><strong>Backend, desktop, mobile, and landing checks</strong></summary>
-
-```powershell
-# Backend
-.\backend\venv\Scripts\python.exe -c "import backend.main; print('backend import ok')"
-.\backend\venv\Scripts\python.exe -m pytest backend\tests -q
-
-# Desktop frontend
-Push-Location desktop
-npx tsc --noEmit
-npm run lint
-npm run test
-npm run build
-Pop-Location
-
-# Tauri/Rust
-Push-Location desktop\src-tauri
-cargo check
-cargo test
-Pop-Location
-
-# Mobile
-Push-Location mobile
-npx tsc --noEmit
-npx expo-doctor
-Pop-Location
-
-# Landing site
-Push-Location landing
-npm run build
-Pop-Location
-```
-
-</details>
-
-> [!WARNING]
-> Backend tests must use disposable databases through `TEST_DATABASE_URL` and `TEST_MIGRATION_DATABASE_URL`. Never run the test suite against a production database.
-
----
-## 🧱 Engineering Invariants
-
-1. Desktop styling uses shared design tokens instead of scattered hardcoded values.
-2. Local SQLite mutations use an atomic entity-write and outbox transaction.
-3. Synced deletion uses tombstones; physical deletion is reserved for account erasure.
-4. Hybrid logical clock values follow `<13-digit-ms>:<6-digit-counter>:<node_id>`.
-5. Backend data access establishes an authenticated PostgreSQL row-level security context.
-6. Locked desktop sessions do not render Vault data.
-7. Synix cannot send Local Vault or AI-excluded content to a cloud provider.
-
----
-## 🧪 Alpha Status
-
-Synapse is an early preview rather than a production-ready release.
-
-Expect:
-
-- evolving or incomplete workflows;
-- breaking changes between Alpha builds;
-- environment-dependent integrations;
-- limited mobile coverage compared with desktop;
-- additional testing before broader availability.
-
----
-
-## 💖 Support
-
-Consider supporting by:
-
-<p align="center">
-  <a href="https://patreon.com/Chaitanya888"><img src="https://img.shields.io/badge/Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon" /></a>
-  &nbsp;
-  <a href="https://buymeacoffee.com/chaitanya888"><img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" /></a>
-</p>
-
-<br/>
-
----
-## 📜 License
-
-Synapse is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
-
-Personal, educational, hobby, nonprofit, and research use are permitted under the license terms. Commercial hosting, resale, paid integration, or internal for-profit operational use requires a separate commercial agreement.
-
----
+Synapse is distributed under the [PolyForm Noncommercial License 1.0.0](LICENSE).

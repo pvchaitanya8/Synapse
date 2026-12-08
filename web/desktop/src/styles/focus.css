@@ -1,0 +1,26 @@
+.focus-content { color: var(--sapphire-ink); }
+.focus-console { display: grid; grid-template-columns: minmax(140px, 200px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.focus-dial { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+.focus-dial svg { position: absolute; width: 100%; height: 100%; transform: rotate(-90deg); }
+.focus-dial circle { fill: none; stroke: var(--sapphire-line); stroke-width: 2; }
+.focus-dial .focus-dial-progress { stroke: var(--sapphire-light); stroke-width: 4; stroke-linecap: round; transition: stroke-dasharray 120ms linear; }
+.focus-dial > div { display: grid; gap: 8px; text-align: center; }
+.focus-dial small { color: var(--sapphire-muted); font: var(--text-sm) var(--font-ui); }
+.focus-dial strong { font: 500 clamp(28px, 4vw, 42px) var(--font-mono); font-variant-numeric: tabular-nums; }
+.focus-settings { min-width: 0; display: grid; gap: 12px; }
+.focus-settings > p { margin: 0; }
+.focus-durations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.focus-durations > label { display: grid; gap: 6px; font-size: var(--text-sm); }
+.focus-durations > label input { min-width: 0; width: 100%; min-height: var(--touch-control-size); padding: 8px 10px; color: var(--sapphire-ink); background: var(--sapphire-surface); border: 1px solid var(--sapphire-line); border-radius: var(--radius-control); }
+.focus-durations > label input:focus-visible { outline: 2px solid var(--sapphire-focus); outline-offset: 2px; }
+.focus-durations > label input[aria-invalid="true"] { border-color: var(--color-danger); }
+.focus-note, .focus-history > p { font-size: var(--text-sm); line-height: 1.6; color: var(--sapphire-muted); }
+.focus-history { display: grid; gap: 12px; border-top: 1px solid var(--sapphire-line); padding-top: 20px; }
+.focus-history h3, .focus-history p { margin: 0; }
+.focus-history ul { padding: 0; margin: 0; list-style: none; }
+.focus-history li { padding: 12px 0; border-bottom: 1px solid var(--sapphire-line); }
+.focus-history li span { min-width: 0; display: grid; gap: 5px; overflow-wrap: anywhere; }
+.focus-history li small { color: var(--sapphire-muted); }
+.focus-toolbar-clock { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .focus-console { grid-template-columns: minmax(0, 1fr); gap: 16px; } .focus-dial { width: 160px; justify-self: center; } }
+@media (prefers-reduced-motion: reduce) { .focus-dial .focus-dial-progress { transition: none; } }

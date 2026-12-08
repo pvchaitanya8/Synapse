@@ -4,6 +4,43 @@
 @import './styles/canvas.css';
 @import "tailwindcss";
 
+/* Theme picker previews keep each palette visible across active themes. */
+[data-theme-preview="blue"] {
+  --preview-stop-1: #C7D8FF;
+  --preview-stop-2: #7FA8FF;
+  --preview-stop-3: #4080FF;
+  --preview-stop-4: #1E55E0;
+  --preview-stop-5: #0D2D9A;
+  --preview-stop-6: #060E3A;
+}
+
+[data-theme-preview="purple"] {
+  --preview-stop-1: #E9D5FF;
+  --preview-stop-2: #C084FC;
+  --preview-stop-3: #A855F7;
+  --preview-stop-4: #7C3AED;
+  --preview-stop-5: #5B21B6;
+  --preview-stop-6: #2E1065;
+}
+
+[data-theme-preview="pink"] {
+  --preview-stop-1: #FBCFE8;
+  --preview-stop-2: #F472B6;
+  --preview-stop-3: #EC4899;
+  --preview-stop-4: #DB2777;
+  --preview-stop-5: #9D174D;
+  --preview-stop-6: #500724;
+}
+
+[data-theme-preview="teal"] {
+  --preview-stop-1: #CCFBF1;
+  --preview-stop-2: #5EEAD4;
+  --preview-stop-3: #14B8A6;
+  --preview-stop-4: #0D9488;
+  --preview-stop-5: #115E59;
+  --preview-stop-6: #042F2E;
+}
+
 /* ─── Design Tokens ─── */
 :root {
   --bg-void: #000000;
@@ -89,7 +126,7 @@
   --transition-base: 200ms ease;
   --transition-slow: 300ms ease;
 
-  --accent-purple: #8b5cf6; /* sync with TOKEN_ACCENT_PURPLE in utils/tokens.ts */
+  --accent-purple: #8b5cf6;
   --accent-cyan: #06b6d4;
   --accent-pink: #ec4899;
   --accent-orange: #f97316;

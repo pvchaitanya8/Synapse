@@ -1,0 +1,12 @@
+.page-tag-review { min-width: 0; margin-top: 12px; border-top: var(--border-panel); padding-top: 8px; color: var(--text-secondary); font-size: var(--text-base); }
+.page-tag-review .page-tag-review__suggest { min-height: var(--touch-control-size); height: auto; padding-inline: 8px; min-width: min(11rem, 100%); max-width: 100%; }
+.page-tag-review__message, .page-tag-review__error { margin: 8px 0; overflow-wrap: anywhere; }
+.page-tag-review__error { color: var(--color-danger); }
+.page-tag-review__status { min-height: 1.5rem; margin-block: 8px; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.page-tag-review__list { list-style: none; padding: 0; margin: 0; }
+.page-tag-review__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: var(--border-panel); padding-block: 4px; }
+.page-tag-review__name { display: flex; align-items: baseline; gap: var(--button-content-gap); flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; color: var(--text-primary); }
+.page-tag-review__name > :last-child { min-width: 0; }
+.page-tag-review__icon { flex-shrink: 0; max-width: 1.5rem; overflow: hidden; white-space: nowrap; }
+.page-tag-review__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--button-content-gap); width: 12rem; max-width: 100%; margin-left: auto; --icon-control-size: var(--touch-control-size); }
+.page-tag-review .page-tag-review__apply { flex-shrink: 0; width: 8rem; max-width: 100%; min-height: var(--touch-control-size); padding-inline: 4px; }

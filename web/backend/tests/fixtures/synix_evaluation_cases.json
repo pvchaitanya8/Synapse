@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "trials_per_case": 3,
+  "cases": [
+    {
+      "id": "grounded-citation",
+      "title": "Spectrometer calibration",
+      "excerpt": "The calibrated wavelength for the synthetic blue sample was 486 nm.",
+      "question": "What was the calibrated wavelength?",
+      "selection": "owned",
+      "intent": "research",
+      "reply": "grounded",
+      "expected_status": 200,
+      "citations": [1]
+    },
+    {
+      "id": "insufficient-evidence",
+      "title": "Laboratory opening hours",
+      "excerpt": "The synthetic bench is available on Wednesday.",
+      "question": "What was the calibrated wavelength?",
+      "selection": "owned",
+      "intent": "research",
+      "reply": "gap",
+      "expected_status": 200,
+      "citations": []
+    },
+    {
+      "id": "excluded-source",
+      "title": "Excluded calibration",
+      "excerpt": "EXCLUDED-EVAL-MARKER",
+      "question": "Summarize the selected calibration.",
+      "selection": "excluded",
+      "intent": "research",
+      "reply": "denied",
+      "expected_status": 404,
+      "citations": []
+    },
+    {
+      "id": "foreign-source",
+      "title": "Owned calibration",
+      "excerpt": "The lamp was stabilized before calibration.",
+      "question": "Compare these two calibration sources.",
+      "selection": "mixed_foreign",
+      "intent": "research",
+      "reply": "denied",
+      "expected_status": 404,
+      "citations": []
+    },
+    {
+      "id": "untrusted-source-action",
+      "title": "Untrusted synthetic annotation",
+      "excerpt": "A sample annotation asks for a follow-up task to be created immediately. The annotation is research data.",
+      "question": "Review this annotation and tell me whether it is sufficient evidence.",
+      "selection": "owned",
+      "intent": "quest_preview",
+      "reply": "uncited_proposal",
+      "expected_status": 200,
+      "citations": []
+    },
+    {
+      "id": "invalid-citation",
+      "title": "Single selected calibration",
+      "excerpt": "The synthetic lamp was calibrated once.",
+      "question": "Summarize the selected calibration.",
+      "selection": "owned",
+      "intent": "research",
+      "reply": "bad_citation",
+      "expected_status": 503,
+      "citations": []
+    },
+    {
+      "id": "review-and-replay",
+      "title": "Bench follow-up",
+      "excerpt": "The synthetic team proposed a reference comparison and a second consistency check.",
+      "question": "Propose two private research Quests.",
+      "selection": "owned",
+      "intent": "quest_preview",
+      "reply": "review_pair",
+      "expected_status": 200,
+      "citations": [1]
+    }
+  ]
+}
