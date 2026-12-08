@@ -18,31 +18,40 @@ Synapse is a workspace for collecting information, connecting related ideas, and
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Browser["Browser workspace<br/>React · TypeScript · Vite"]
-    API["FastAPI<br/>session, App Lock and Vault authorization"]
-    DB[("PostgreSQL<br/>workspace records, RLS and operation receipts")]
-    Synix["Synix orchestration<br/>grants, source revisions and citations"]
-    MCP["Private MCP retrieval<br/>request-local, read-only"]
-    Provider["OpenAI Responses adapter<br/>deterministic transport for local verification"]
-    Review["Editable proposal<br/>individual user approval"]
+Synapse has three clients. The Web alpha has its own API entry point and migration tree. Desktop and Mobile use the native-generation API contract. Each service has its own PostgreSQL migration path in this repository.
 
-    Browser -->|"Workspace requests"| API
-    API -->|"Scoped transactions"| DB
-    API -->|"Authorized AI request"| Synix
-    Synix -->|"Selected context"| MCP
-    MCP -->|"Restricted source reads"| DB
-    Synix -->|"Bounded model input"| Provider
-    Synix -->|"Cited answer and proposal"| API
-    API -->|"Workspace data and proposals"| Browser
-    Browser -->|"Review"| Review
-    Review -->|"Revalidate and commit"| API
+### Web application
+
+```mermaid
+flowchart TB
+    Browser["Browser<br/>React + Vite"] -->|"Same-origin API"| WebAPI["FastAPI<br/>Session, App Lock, Vault"]
+    Browser --> Drafts[("IndexedDB<br/>Encrypted drafts")]
+    WebAPI --> WebDB[("PostgreSQL<br/>RLS and operation receipts")]
+    WebAPI --> Synix["Synix<br/>Grants, citations, proposals"]
+    Synix --> MCPWeb["Private MCP<br/>Scoped, read-only retrieval"]
+    Synix --> Provider["OpenAI adapter<br/>Fixtures in local tests"]
+    MCPWeb --> WebDB
 ```
 
-- **Shared records.** A Collection record can link to a canonical Page. Canvas and Graph follow the reference, while Quests, Chrono, and the Dashboard read eligible persisted records.
-- **Layered authorization.** The API checks browser session, App Lock, and Vault authority. PostgreSQL uses scoped transactions and row-level security with restricted runtime credentials. Migration credentials are separate.
-- **AI execution.** Retrieval uses the granted source selection. Synix checks source revisions and citations, and the server revalidates authority before committing each approved action. Operation receipts let the client check an uncertain outcome before retrying.
+### Desktop and Mobile
+
+```mermaid
+flowchart TB
+    Desktop["Desktop<br/>React + Tauri"] -->|"Tauri IPC"| Rust["Rust commands<br/>and sync worker"]
+    Rust <-->|"Cloud Vault sync"| NativeAPI["Native FastAPI"]
+    Rust --> DesktopDB[("SQLite / SQLCipher<br/>Vaults and sync outbox")]
+    NativeMCP["Desktop MCP<br/>Loopback server"] --> DesktopDB
+    Mobile["Mobile<br/>Expo + React Native"] -->|"Authenticated REST"| NativeAPI
+    Mobile --> MobileStore[("SecureStore and MMKV<br/>Credentials and cache")]
+    NativeAPI --> NativeDB[("Native PostgreSQL<br/>Vault records")]
+```
+
+- **Web data flow.** Collection records can link to canonical Pages. Canvas and Graph follow those references. Quests, Chrono, and the Dashboard read eligible persisted records. User-approved AI actions return through the Web API, which revalidates authority and records the outcome.
+- **Device storage.** Browser draft recovery uses a user-held key. Native desktop maintains its own Vault records and outbox. Mobile stores credentials in SecureStore and uses a separate MMKV cache.
+- **MCP boundaries.** The Web evaluator uses a request-local MCP exchange. Desktop MCP is a separate loopback server. Its handlers deny Local Vault access, and it rejects requests while the app is locked.
+- **Project site.** The Astro landing site presents the project and download links independently of the application request paths.
+
+[Web API and migrations](web/backend) · [Desktop native code](desktop/src-tauri/src) · [Mobile client](mobile/src) · [Native API and migrations](backend) · [Project site](landing)
 
 [AI and MCP protocol](web/SYNIX_PROTOCOL.md) · [Architecture decisions](web/AI_EXECUTION_DECISIONS.md) · [Security model and reporting](web/SECURITY.md)
 
