@@ -1,29 +1,49 @@
+# Synapse 💠
+
+<div align="center">
+  <img src="web/docs/images/dashboard.png" alt="Synapse Web 0.1.1 Alpha dashboard with a Quest rail, orbital navigation, and productivity instruments" width="100%">
+</div>
+
+> Capture what you learn, connect it to your knowledge, and decide what to do next. Synapse brings notes, planning, visual thinking, and reviewable AI into one workspace.
+
 <p align="center">
-  <img src="web/desktop/public/favicon.svg" width="72" height="72" alt="Synapse logo">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/web-0.1.1%20Alpha-4f7cff" alt="Web 0.1.1 Alpha"></a>
+  <img src="https://img.shields.io/badge/status-active%20development-f59e0b" alt="Active development">
+  <img src="https://img.shields.io/badge/desktop-Tauri%202-24c8db" alt="Tauri 2 desktop">
+  <img src="https://img.shields.io/badge/mobile-Expo-111827" alt="Expo mobile">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-7c4dff" alt="PolyForm Noncommercial license"></a>
 </p>
 
-<h1 align="center">Synapse</h1>
+---
 
-<p align="center"><strong>A workspace for research, planning, and reviewable AI.</strong></p>
+**Web 0.1.1 Alpha** is an early preview for local use with synthetic data. Desktop and mobile retain their own release and build paths.
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#product-preview">Screenshots</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="web/WORKSPACE_GUIDE.md">Workspace guide</a> ·
-  <a href="CHANGELOG.md">Release notes</a>
+  <a href="https://synapse-landing-page-theta.vercel.app/"><img src="https://img.shields.io/badge/Explore_Synapse-2563EB?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Explore Synapse"></a>
+  <a href="https://youtu.be/ajm6zHvQOw4"><img src="https://img.shields.io/badge/Watch_Trailer-FF0000?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="Watch Trailer"></a>
+  <a href="https://chaitanya-p-v-portfolio.vercel.app/"><img src="https://img.shields.io/badge/View_Portfolio-111827?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="View Portfolio"></a>
 </p>
 
-![Synapse Web dashboard with a Quest rail, orbital navigation, and Vault-scoped productivity instruments](web/docs/images/dashboard.png)
+<p align="center">
+  <a href="#quick-start">🚀 Quick start</a> ·
+  <a href="#product-preview">📸 Screenshots</a> ·
+  <a href="#architecture">🏗️ Architecture</a> ·
+  <a href="web/WORKSPACE_GUIDE.md">📖 Workspace guide</a>
+</p>
 
-> [!NOTE]
-> **Web 0.1.1 Alpha** is available for local use with synthetic data. The desktop and mobile projects retain their earlier release and build paths.
+---
 
-## Why Synapse?
+## 🌌 Why Synapse?
 
-A bench observation can become a note, a linked Page, a follow-up Quest, and a date on your calendar. Synapse keeps those steps connected so you can return to the original record and see how it became a decision.
+A bench observation can become a note, a linked Page, a follow-up Quest, and a date on your calendar. Synapse keeps the original record within reach as the work moves forward.
 
-Capture first, organize in Databank, and explore links in Canvas or the Knowledge Graph. When you ask Synix about selected sources, you can inspect its citations and decide which proposed changes to save.
+- 📚 Capture observations and organize them into Pages and Collections.
+- 🕸️ Follow references across Canvas and the Knowledge Graph.
+- ✅ Track Quests and habits, and plan time in Chrono.
+- 🔒 Keep on-device Vaults in the native Desktop app and sync eligible Cloud Vault records.
+- ✨ Ask Synix about selected sources, inspect its citations, and approve each change you want to save.
+
+The Web alpha brings these research and planning workflows to the browser. The native Mobile app offers selected cloud-backed workflows for capture and review on the go.
 
 ## Product preview
 
@@ -62,7 +82,7 @@ These screenshots show the running Web application with a synthetic research wor
   <a href="web/docs/images/dashboard-narrow.png"><img src="web/docs/images/dashboard-narrow.png" width="300" alt="Narrow Synapse Web layout with the next-action list and Quick Capture orbit"></a>
 </details>
 
-## Alpha highlights
+## ✨ Alpha highlights
 
 | Area | What you can do |
 | --- | --- |
@@ -128,7 +148,7 @@ flowchart TB
 
 [AI and MCP protocol](web/SYNIX_PROTOCOL.md) · [Architecture decisions](web/AI_EXECUTION_DECISIONS.md) · [Security model and reporting](web/SECURITY.md)
 
-## Repository layout
+## 📁 Repository layout
 
 | Path | Contents |
 | --- | --- |
@@ -139,10 +159,10 @@ flowchart TB
 | [backend](backend) | API and migrations for the earlier native line |
 | [landing](landing) · [poc](poc) | Project site and early prototypes |
 
-## Contributing
+## 🤝 Contributing
 
 Include the source revision, platform, steps to reproduce, and expected behavior in bug reports. Use synthetic examples and run the focused checks for the area you change. Report security issues through the private channel described in the security policy. [Engineering guide](web/AGENTS.md) · [Security policy](SECURITY.md)
 
-## License
+## 📄 License
 
 Synapse is distributed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
