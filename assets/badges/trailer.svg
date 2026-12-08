@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="145" height="28" viewBox="0 0 145 28" role="img" aria-label="Watch Trailer">
+  <title>Watch Trailer</title>
+  <rect width="145" height="28" rx="2" fill="#C90000"/>
+  <g transform="translate(10 7)" fill="#fff"><rect y="2" width="15" height="11" rx="3"/><path d="M6 4.5 10.5 7.5 6 10.5Z" fill="#C90000"/></g>
+  <text x="30" y="18" fill="#fff" font-family="Verdana, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing=".6">WATCH TRAILER</text>
+</svg>

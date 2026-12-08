@@ -1,0 +1,93 @@
+[
+  {
+    "id": "blank",
+    "name": "Blank",
+    "emoji": "📄",
+    "description": "Start with an empty page and a single writing block.",
+    "content": {
+      "type": "doc",
+      "content": [
+
+      ]
+    }
+  },
+  {
+    "id": "meeting-notes",
+    "name": "Meeting Notes",
+    "emoji": "📋",
+    "description": "Capture context, agenda, decisions, and follow-ups.",
+    "content": {
+      "type": "doc",
+      "content": [
+        {"type": "heading", "attrs": {"level": 1}, "content": [{"type": "text", "text": "Meeting Notes"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "Date: "}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "Attendees: "}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Agenda"}]},
+        {"type": "bulletList", "content": [{"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Topic one"}]}]}, {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Topic two"}]}]}, {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Topic three"}]}]}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Decisions"}]},
+        {"type": "bulletList", "content": [{"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Decision owner and rationale"}]}]}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Action Items"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "[ ] Owner - next step"}]}
+      ]
+    }
+  },
+  {
+    "id": "project-brief",
+    "name": "Project Brief",
+    "emoji": "🎯",
+    "description": "Frame goals, scope, milestones, risks, and owners.",
+    "content": {
+      "type": "doc",
+      "content": [
+        {"type": "heading", "attrs": {"level": 1}, "content": [{"type": "text", "text": "Project Brief"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "Overview: "}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Goals"}]},
+        {"type": "bulletList", "content": [{"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Primary outcome"}]}]}, {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Success metric"}]}]}, {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Key constraint"}]}]}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Timeline"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "Milestones and target dates: "}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Risks"}]},
+        {"type": "bulletList", "content": [{"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Risk, impact, mitigation"}]}]}]}
+      ]
+    }
+  },
+  {
+    "id": "daily-journal",
+    "name": "Daily Journal",
+    "emoji": "📅",
+    "description": "Plan the day, track commitments, and close the loop.",
+    "content": {
+      "type": "doc",
+      "content": [
+        {"type": "heading", "attrs": {"level": 1}, "content": [{"type": "text", "text": "Daily Journal"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "Date: "}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Morning Focus"}]},
+        {"type": "bulletList", "content": [{"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Top priority"}]}]}, {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Energy check"}]}]}, {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "One thing to avoid"}]}]}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Tasks"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "[ ] First task"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "[ ] Second task"}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Evening Review"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "What worked, what changed, what carries forward: "}]}
+      ]
+    }
+  },
+  {
+    "id": "research-notes",
+    "name": "Research Notes",
+    "emoji": "🔬",
+    "description": "Structure sources, findings, quotes, and references.",
+    "content": {
+      "type": "doc",
+      "content": [
+        {"type": "heading", "attrs": {"level": 1}, "content": [{"type": "text", "text": "Research Notes"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "Source: "}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "Question: "}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Key Findings"}]},
+        {"type": "bulletList", "content": [{"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Finding with evidence"}]}]}, {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Open question"}]}]}, {"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Contradiction or caveat"}]}]}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "Quotes"}]},
+        {"type": "paragraph", "content": [{"type": "text", "text": "Quote - source/page"}]},
+        {"type": "heading", "attrs": {"level": 2}, "content": [{"type": "text", "text": "References"}]},
+        {"type": "bulletList", "content": [{"type": "listItem", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Reference link or citation"}]}]}]}
+      ]
+    }
+  }
+]
