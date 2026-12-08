@@ -1,20 +1,93 @@
-# Synapse
+<p align="center">
+  <img src="web/desktop/public/favicon.svg" width="72" height="72" alt="Synapse logo">
+</p>
 
-Synapse is a workspace for collecting information, connecting related ideas, and turning them into decisions you can follow through on. Capture a note, file it in a Collection, connect it to related Pages, and review Synix suggestions with citations before saving them as Quests or scheduled work.
+<h1 align="center">Synapse</h1>
 
-**Web 0.1.1 Alpha** · [Set up locally](web/SETUP.md) · [Use the workspace](web/WORKSPACE_GUIDE.md) · [Release notes](CHANGELOG.md)
+<p align="center"><strong>A workspace for research, planning, and reviewable AI.</strong></p>
 
-![Synapse Dashboard with the Quest rail, workspace navigation, and productivity instruments](web/docs/images/dashboard.png)
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#product-preview">Screenshots</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="web/WORKSPACE_GUIDE.md">Workspace guide</a> ·
+  <a href="CHANGELOG.md">Release notes</a>
+</p>
 
-## What you can do
+![Synapse Web dashboard with a Quest rail, orbital navigation, and Vault-scoped productivity instruments](web/docs/images/dashboard.png)
 
-| Area | Workflow |
+> [!NOTE]
+> **Web 0.1.1 Alpha** is available for local use with synthetic data. The desktop and mobile projects retain their earlier release and build paths.
+
+## Why Synapse?
+
+A bench observation can become a note, a linked Page, a follow-up Quest, and a date on your calendar. Synapse keeps those steps connected so you can return to the original record and see how it became a decision.
+
+Capture first, organize in Databank, and explore links in Canvas or the Knowledge Graph. When you ask Synix about selected sources, you can inspect its citations and decide which proposed changes to save.
+
+## Product preview
+
+These screenshots show the running Web application with a synthetic research workspace. Select any image to view it at full size.
+
+<table>
+  <tr>
+    <th scope="col" width="50%">File a Capture</th>
+    <th scope="col" width="50%">Follow a connection</th>
+  </tr>
+  <tr>
+    <td><a href="web/docs/images/databank-filing.png"><img src="web/docs/images/databank-filing.png" alt="Databank filing review with a record title, content, typed properties, and source archive choice"></a></td>
+    <td><a href="web/docs/images/knowledge-graph.png"><img src="web/docs/images/knowledge-graph.png" alt="Knowledge Graph list view with a selected Page and its incoming Canvas reference"></a></td>
+  </tr>
+  <tr>
+    <td>Review the record and its properties before filing it in a Collection.</td>
+    <td>Open a linked Page and trace the Canvas reference back to it.</td>
+  </tr>
+  <tr>
+    <th scope="col">Inspect a Synix citation</th>
+    <th scope="col">Confirm a time block</th>
+  </tr>
+  <tr>
+    <td><a href="web/docs/images/synix-sources.png"><img src="web/docs/images/synix-sources.png" alt="Synix in light mode showing source selection and a simulated answer with a citation"></a></td>
+    <td><a href="web/docs/images/chrono-time-block.png"><img src="web/docs/images/chrono-time-block.png" alt="Chrono calendar showing a time-block confirmation with explicit start and end times"></a></td>
+  </tr>
+  <tr>
+    <td>Choose the sources and inspect the cited answer. This example uses simulated model output.</td>
+    <td>Check the exact schedule and time zone before saving.</td>
+  </tr>
+</table>
+
+<details>
+  <summary>See the dashboard on a narrow browser screen</summary>
+  <br>
+  <a href="web/docs/images/dashboard-narrow.png"><img src="web/docs/images/dashboard-narrow.png" width="300" alt="Narrow Synapse Web layout with the next-action list and Quick Capture orbit"></a>
+</details>
+
+## Alpha highlights
+
+| Area | What you can do |
 | --- | --- |
-| Capture and Databank | File a Capture into a Collection. Open its linked Page and work with typed properties and saved Table, Board, and Calendar views. |
-| Canvas and Knowledge Graph | Connect Pages to Canvas material, follow references, and reopen the underlying records. |
-| Quests and Chrono | Track next actions and deadlines, schedule time blocks, and see eligible activity on the Dashboard. |
-| Synix | Select eligible workspace sources, read cited answers, and edit, approve, or reject suggested actions individually. |
-| Protected workspace | Use App Lock and supported browser draft recovery. Review the prerequisites and limitations before relying on recovery. |
+| **Capture and Databank** | File observations into Collections, edit typed properties, and revisit them in saved Table, Board, and Calendar views. |
+| **Pages, Canvas, and Knowledge Graph** | Edit knowledge in Pages and follow links from Canvas references or graph relationships. |
+| **Quests and Chrono** | Track next actions and deadlines, review time blocks, and see eligible Vault activity on the Dashboard. |
+| **Synix** | Select eligible sources, inspect citations, and edit, approve, or reject individual suggestions. |
+| **Workspace protection** | Use App Lock and supported browser draft recovery. The [security guide](web/SECURITY.md) covers prerequisites and recovery limits. |
+
+## Quick start
+
+The Web edition uses Git, Node.js 22 or 24, Python 3.11 or 3.12, and an isolated PostgreSQL 16 or 18 database.
+
+```sh
+git clone --branch web-0.1.1-alpha https://github.com/pvchaitanya8/Synapse.git
+cd Synapse/web
+```
+
+1. Create the disposable database and separate migration and runtime logins.
+2. Install dependencies, run migrations, and start FastAPI and Vite.
+3. Use the local synthetic identity to open the workspace and follow the connected workflow.
+
+[Setup commands and verification](web/SETUP.md) · [Workspace walkthrough](web/WORKSPACE_GUIDE.md)
+
+Local verification exercises the browser, PostgreSQL, and genuine in-process MCP messages with deterministic model responses. Hosted sign-in, live inference, and native installers have separate qualification requirements. [Verification and limitations](web/README.md#verification-and-limitations)
 
 ## Architecture
 
@@ -55,23 +128,21 @@ flowchart TB
 
 [AI and MCP protocol](web/SYNIX_PROTOCOL.md) · [Architecture decisions](web/AI_EXECUTION_DECISIONS.md) · [Security model and reporting](web/SECURITY.md)
 
-## Run locally
-
-Start in `web/` with Node.js 22 or 24, Python 3.11 or 3.12, and isolated PostgreSQL 16 or 18. The setup guide covers creating the two database roles, running migrations, starting FastAPI and Vite, and signing in with a synthetic identity. It also walks through a real-browser run with disposable records. [Local setup and verification](web/SETUP.md)
-
-The alpha package is intended for local use with synthetic data. Its tests exercise browser workflows, database persistence, and genuine in-process MCP messages using deterministic model output. Hosted sign-in, live inference, and native installers have separate qualification requirements. [Verification and limitations](web/README.md#verification-and-limitations)
-
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | [web/desktop](web/desktop) | Web client, browser custody, and Playwright workflows |
-| [web/backend](web/backend) | FastAPI services, PostgreSQL migrations, Synix, and integration tests |
-| [desktop](desktop) · [backend](backend) · [mobile](mobile) | Earlier native, service, and mobile projects with separate build paths |
+| [web/backend](web/backend) | Web API, migrations, Synix, and integration tests |
+| [desktop](desktop) | Native desktop client and Tauri runtime |
+| [mobile](mobile) | Expo mobile companion |
+| [backend](backend) | API and migrations for the earlier native line |
 | [landing](landing) · [poc](poc) | Project site and early prototypes |
 
 ## Contributing
 
-For ordinary bugs, include the source revision, platform, steps to reproduce, and expected behavior. Use synthetic examples in reports and pull requests. Run the focused frontend, backend, or browser checks for the area you change. Report security issues through the private channel described in the policy. [Engineering guide](web/AGENTS.md) · [Security policy](SECURITY.md)
+Include the source revision, platform, steps to reproduce, and expected behavior in bug reports. Use synthetic examples and run the focused checks for the area you change. Report security issues through the private channel described in the security policy. [Engineering guide](web/AGENTS.md) · [Security policy](SECURITY.md)
 
-Distributed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+## License
+
+Synapse is distributed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
