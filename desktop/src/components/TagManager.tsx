@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTagStore } from '../store/tagStore'
 import type { EntityTag, Tag } from '../types/workspace'
-import { TOKEN_ACCENT_PURPLE } from '../utils/tokens'
 
 type EntityType = 'page' | 'canvas' | 'quest' | 'calendar_event'
 
@@ -43,7 +42,9 @@ export default function TagManager({ entityType, entityId, vaultId }: TagManager
 
   const [isOpen, setIsOpen] = useState(false)
   const [newTagName, setNewTagName] = useState('')
-  const [newTagColor, setNewTagColor] = useState(TOKEN_ACCENT_PURPLE)
+  const [newTagColor, setNewTagColor] = useState(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--accent-purple').trim(),
+  )
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [applyingTagId, setApplyingTagId] = useState<string | null>(null)
   const [removingEntityTagId, setRemovingEntityTagId] = useState<string | null>(null)
@@ -124,7 +125,7 @@ export default function TagManager({ entityType, entityId, vaultId }: TagManager
     setErrorMessage(null)
     setIsCreatingTag(true)
     try {
-      const tag = await createTag(vaultId, normalizedNewTagName, newTagColor)
+      const tag = await createTag(vaultId, normalizedNewTagName, newTagColor || null)
       await applyTag(tag.id, entityType, entityId)
       setNewTagName('')
     } catch (error) {

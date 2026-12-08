@@ -1,21 +1,23 @@
 # Synapse Web
 
-A field note, a graph edge, an approved Quest and a deadline can all refer back to the same research record. This Web edition includes the React client, FastAPI service, PostgreSQL migrations and local synthetic evaluator.
+This directory contains the browser workspace, its API, and the local development environment for Synapse Web. Use the [workspace guide](WORKSPACE_GUIDE.md) to explore the application and the [setup guide](SETUP.md) to run it locally.
 
-| Directory | Purpose |
+## Where to start
+
+| Path | Purpose |
 | --- | --- |
-| [desktop/src](desktop/src) | React and TypeScript workspace, browser custody and Midnight Sapphire interface |
-| [backend/api/v1](backend/api/v1) | Authenticated application endpoints and review-gated writes |
-| [backend/ai](backend/ai) | Provider contracts, MCP integration and evaluation logic |
-| [backend/alembic](backend/alembic) | Versioned database migrations |
-| [backend/tests](backend/tests) and [desktop/e2e](desktop/e2e) | Authorization, persistence and browser workflow coverage |
+| [desktop/src](desktop/src) | React and TypeScript workspace, browser custody, and the Midnight Sapphire interface |
+| [backend/api/v1](backend/api/v1) | Authenticated endpoints, canonical records, and review-gated writes |
+| [backend/ai](backend/ai) | Synix orchestration, provider contracts, and private MCP retrieval |
+| [backend/alembic](backend/alembic) | Versioned PostgreSQL migrations |
+| [backend/tests](backend/tests) · [desktop/e2e](desktop/e2e) | Authorization, persistence, and browser workflow coverage |
 
-Start with the [interview walkthrough](INTERVIEW_GUIDE.md) or [local setup](SETUP.md). Run setup commands from this directory wherever the guide refers to the repository root.
+The client calls FastAPI through relative `/api` URLs. FastAPI checks current session and Vault authority before accessing scoped data. PostgreSQL persists canonical records, relationships, and operation receipts. The hosted app boundary and the native clients have separate configuration. [Architecture overview](../README.md#architecture)
 
 ## Verification and limitations
 
-The evaluator uses synthetic identities and model output. The MCP client and server exchange protocol messages, PostgreSQL enforces scoped reads, and each AI-proposed durable change requires individual approval. These components can be inspected and exercised without a paid model key. Live model quality, hosted sign-in and deployment need separate qualification. Cross-engine accessibility of recovery dialogs remains under evaluation.
+The local verification path uses synthetic identities and deterministic model responses. The MCP client and server exchange real protocol messages. PostgreSQL participates in persistence and scoped authorization, and durable AI proposals require individual approval. You can run this path without a paid model key. Hosted sign-in, live inference, and deployment require separate qualification. Cross-engine accessibility of recovery dialogs remains under evaluation.
 
-![Synix Calendar showing a permitted event, a scheduling request and its simulated answer](docs/images/calendar-review.png)
+![Synix Calendar showing eligible context, a scheduling request, and a simulated answer](docs/images/calendar-review.png)
 
-[Evaluation cases](AI_EVALUATION.md) · [Orchestration decisions](AI_EXECUTION_DECISIONS.md) · [Protocol](SYNIX_PROTOCOL.md) · [Security model](SECURITY.md)
+[Local verification](SETUP.md) · [AI evaluation](AI_EVALUATION.md) · [Protocol](SYNIX_PROTOCOL.md) · [Architecture decisions](AI_EXECUTION_DECISIONS.md) · [Security model](SECURITY.md)

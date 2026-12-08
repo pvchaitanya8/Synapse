@@ -1,50 +1,18 @@
 import { useThemeStore } from '../store/themeStore'
 
 const THEME_ROWS = [
-  {
-    id: 'blue' as const,
-    label: 'Blue',
-    swatches: [
-      'linear-gradient(135deg, #C7D8FF, #7FA8FF)',
-      'linear-gradient(135deg, #7FA8FF, #4080FF)',
-      'linear-gradient(135deg, #4080FF, #1E55E0)',
-      'linear-gradient(135deg, #1E55E0, #0D2D9A)',
-      'linear-gradient(135deg, #0D2D9A, #060E3A)',
-    ],
-  },
-  {
-    id: 'purple' as const,
-    label: 'Purple',
-    swatches: [
-      'linear-gradient(135deg, #E9D5FF, #C084FC)',
-      'linear-gradient(135deg, #C084FC, #A855F7)',
-      'linear-gradient(135deg, #A855F7, #7C3AED)',
-      'linear-gradient(135deg, #7C3AED, #5B21B6)',
-      'linear-gradient(135deg, #5B21B6, #2E1065)',
-    ],
-  },
-  {
-    id: 'pink' as const,
-    label: 'Pink',
-    swatches: [
-      'linear-gradient(135deg, #FBCFE8, #F472B6)',
-      'linear-gradient(135deg, #F472B6, #EC4899)',
-      'linear-gradient(135deg, #EC4899, #DB2777)',
-      'linear-gradient(135deg, #DB2777, #9D174D)',
-      'linear-gradient(135deg, #9D174D, #500724)',
-    ],
-  },
-  {
-    id: 'teal' as const,
-    label: 'Teal',
-    swatches: [
-      'linear-gradient(135deg, #CCFBF1, #5EEAD4)',
-      'linear-gradient(135deg, #5EEAD4, #14B8A6)',
-      'linear-gradient(135deg, #14B8A6, #0D9488)',
-      'linear-gradient(135deg, #0D9488, #115E59)',
-      'linear-gradient(135deg, #115E59, #042F2E)',
-    ],
-  },
+  { id: 'blue', label: 'Blue' },
+  { id: 'purple', label: 'Purple' },
+  { id: 'pink', label: 'Pink' },
+  { id: 'teal', label: 'Teal' },
+] as const
+
+const SWATCHES = [
+  'linear-gradient(135deg, var(--preview-stop-1), var(--preview-stop-2))',
+  'linear-gradient(135deg, var(--preview-stop-2), var(--preview-stop-3))',
+  'linear-gradient(135deg, var(--preview-stop-3), var(--preview-stop-4))',
+  'linear-gradient(135deg, var(--preview-stop-4), var(--preview-stop-5))',
+  'linear-gradient(135deg, var(--preview-stop-5), var(--preview-stop-6))',
 ]
 
 export default function ThemePicker({ onClose }: { onClose: () => void }) {
@@ -78,6 +46,7 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
           return (
             <div
               key={row.id}
+              data-theme-preview={row.id}
               onClick={() => {
                 setTheme(row.id)
                 onClose()
@@ -95,7 +64,7 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
               }}
             >
               <div style={{ display: 'flex', gap: '4px' }}>
-                {row.swatches.map((swatch, i) => (
+                {SWATCHES.map((swatch, i) => (
                   <div
                     key={i}
                     style={{
